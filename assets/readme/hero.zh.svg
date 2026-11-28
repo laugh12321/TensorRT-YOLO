@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">使用 TensorRT-YOLO 从 ONNX 走向生产</title>
+  <desc id="desc">从 ONNX 导出、TensorRT 优化到 C++ 与 Python 推理的动画部署流程。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity=".55"/></filter>
+    <style>
+      text{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}
+      .flow{stroke-dasharray:7 10;animation:flow 1.8s linear infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}.rise{animation:rise .8s ease-out both}
+      @keyframes flow{to{stroke-dashoffset:-34}}@keyframes pulse{50%{opacity:.35}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+      @media(prefers-reduced-motion:reduce){.flow,.pulse,.rise{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="500" rx="24" fill="url(#bg)"/>
+  <circle cx="1120" cy="30" r="210" fill="#0074d9" opacity=".09"/><circle cx="40" cy="490" r="170" fill="#76B900" opacity=".06"/>
+  <rect x="48" y="42" width="274" height="30" rx="15" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".12"/>
+  <circle class="pulse" cx="65" cy="57" r="4" fill="#76B900"/><text x="79" y="62" fill="#b8b8bd" font-size="12" font-weight="700" letter-spacing="1.3">NVIDIA GPU · C++ / PYTHON</text>
+  <text x="48" y="125" fill="#f5f5f7" font-size="43" font-weight="800" letter-spacing="-1.4">从 ONNX 到生产环境。</text>
+  <text x="48" y="176" fill="#3dd3ff" font-size="43" font-weight="800" letter-spacing="-1.4">一套简洁的推理接口。</text>
+  <text x="50" y="216" fill="#9a9aa0" font-size="17">五类 YOLO 任务，共享同一套 CUDA + TensorRT 原生核心。</text>
+
+  <g class="rise">
+    <path d="M126 284h450" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+    <path class="flow" d="M126 284h450" stroke="url(#line)" stroke-width="2"/>
+    <g transform="translate(48 252)"><rect width="170" height="86" rx="14" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/><text x="18" y="27" fill="#0074d9" font-size="11" font-weight="800" letter-spacing="1.2">01 · 导出</text><text x="18" y="53" fill="#f5f5f7" font-size="18" font-weight="700">ONNX</text><text x="18" y="72" fill="#86868b" font-size="12">Ultralytics 模型</text></g>
+    <g transform="translate(242 252)"><rect width="170" height="86" rx="14" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/><text x="18" y="27" fill="#0074d9" font-size="11" font-weight="800" letter-spacing="1.2">02 · 优化</text><text x="18" y="53" fill="#f5f5f7" font-size="18" font-weight="700">TensorRT</text><text x="18" y="72" fill="#86868b" font-size="12">插件 · FP16</text></g>
+    <g transform="translate(436 252)"><rect width="170" height="86" rx="14" fill="#0a0a0a" stroke="#3dd3ff" stroke-opacity=".38"/><text x="18" y="27" fill="#3dd3ff" font-size="11" font-weight="800" letter-spacing="1.2">03 · 部署</text><text x="18" y="53" fill="#f5f5f7" font-size="18" font-weight="700">predict()</text><text x="18" y="72" fill="#86868b" font-size="12">C++ / Python</text></g>
+  </g>
+
+  <g transform="translate(660 42)" filter="url(#shadow)">
+    <rect width="492" height="416" rx="20" fill="#0a0a0a" stroke="#fff" stroke-opacity=".14"/>
+    <circle cx="24" cy="24" r="4" fill="#ff5f57"/><circle cx="40" cy="24" r="4" fill="#febc2e"/><circle cx="56" cy="24" r="4" fill="#28c840"/>
+    <text class="mono" x="468" y="28" text-anchor="end" fill="#86868b" font-size="11">inference.py</text>
+    <line x1="0" y1="46" x2="492" y2="46" stroke="#fff" stroke-opacity=".08"/>
+    <text class="mono" x="26" y="82" fill="#3dd3ff" font-size="14">from trtyolo import TRTYOLO</text>
+    <text class="mono" x="26" y="114" fill="#f5f5f7" font-size="14">model = TRTYOLO(</text>
+    <text class="mono" x="42" y="140" fill="#9a9aa0" font-size="14">"yolo11n.engine", task="detect"</text>
+    <text class="mono" x="26" y="166" fill="#f5f5f7" font-size="14">)</text>
+    <text class="mono" x="26" y="198" fill="#f5f5f7" font-size="14">result = model.predict(image)</text>
+    <rect x="22" y="224" width="448" height="84" rx="12" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".08"/>
+    <rect class="pulse" x="40" y="244" width="108" height="44" rx="8" fill="none" stroke="#76B900" stroke-width="2"/>
+    <rect x="40" y="228" width="62" height="18" rx="5" fill="#76B900"/><text x="49" y="241" fill="#000" font-size="10" font-weight="800">car 0.96</text>
+    <path d="M40 286h108" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="168" y="258" fill="#f5f5f7" font-size="14" font-weight="700">sv.Detections</text>
+    <text x="168" y="281" fill="#86868b" font-size="12">检测框 · 掩码 · 关键点 · 类别</text>
+    <rect x="22" y="330" width="448" height="58" rx="12" fill="#0074d9" fill-opacity=".1" stroke="#0074d9" stroke-opacity=".32"/>
+    <text x="42" y="356" fill="#3dd3ff" font-size="12" font-weight="800" letter-spacing="1">一次调用</text><text x="42" y="376" fill="#d7d7db" font-size="13">预处理 → 推理 → 后处理</text>
+    <circle class="pulse" cx="442" cy="359" r="5" fill="#76B900"/>
+  </g>
+</svg>

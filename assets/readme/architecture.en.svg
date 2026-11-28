@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">TensorRT-YOLO architecture</title>
+  <desc id="desc">Image input flows through CUDA preprocessing, a TensorRT engine, and task postprocessing before returning structured C++ or Python results.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="engine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#0059a5"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#5b5b60"/></marker>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}
+      .flow{stroke-dasharray:6 9;animation:flow 1.6s linear infinite}.pulse{animation:pulse 2.2s ease-in-out infinite}.delay{animation-delay:.6s}.delay2{animation-delay:1.2s}
+      @keyframes flow{to{stroke-dashoffset:-30}}@keyframes pulse{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="url(#bg)"/>
+  <circle cx="1140" cy="30" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="56" fill="#f5f5f7" font-size="27" font-weight="800">One core. Two interfaces.</text>
+  <text x="48" y="84" fill="#86868b" font-size="14">C++ and Python share the same CUDA + TensorRT execution path.</text>
+  <rect x="48" y="106" width="184" height="24" rx="12" fill="#fff" fill-opacity=".04"/><text x="140" y="122" text-anchor="middle" fill="#86868b" font-size="10" font-weight="800" letter-spacing="1.2">INPUT</text>
+  <rect x="258" y="106" width="694" height="24" rx="12" fill="#0074d9" fill-opacity=".1"/><text x="605" y="122" text-anchor="middle" fill="#3dd3ff" font-size="10" font-weight="800" letter-spacing="1.2">TENSORRT-YOLO NATIVE CORE</text>
+  <rect x="978" y="106" width="174" height="24" rx="12" fill="#fff" fill-opacity=".04"/><text x="1065" y="122" text-anchor="middle" fill="#86868b" font-size="10" font-weight="800" letter-spacing="1.2">OUTPUT</text>
+
+  <g transform="translate(48 144)">
+    <rect width="184" height="160" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="18" y="20" width="44" height="44" rx="12" fill="#fff" fill-opacity=".05"/><path d="M28 44h24v16H28zM34 44l7-8 7 8" fill="none" stroke="#3dd3ff" stroke-width="2" stroke-linejoin="round"/>
+    <text x="18" y="88" fill="#f5f5f7" font-size="16" font-weight="750">Image input</text>
+    <text x="18" y="113" fill="#86868b" font-size="12">NumPy / OpenCV</text>
+    <text class="mono" x="18" y="137" fill="#86868b" font-size="11">cv::Mat / raw buffer</text>
+  </g>
+
+  <path class="flow" d="M232 224h26" stroke="#5b5b60" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(258 144)">
+    <rect width="214" height="160" rx="16" fill="#0a0a0a" stroke="#0074d9" stroke-opacity=".36"/>
+    <text x="18" y="35" fill="#3dd3ff" font-size="11" font-weight="800" letter-spacing="1">CUDA KERNEL</text>
+    <text x="18" y="71" fill="#f5f5f7" font-size="17" font-weight="750">Preprocessing</text>
+    <text x="18" y="99" fill="#86868b" font-size="12">Resize · LetterBox</text>
+    <text x="18" y="122" fill="#86868b" font-size="12">SwapRB · Normalize</text>
+    <rect class="pulse" x="18" y="140" width="74" height="3" rx="1.5" fill="#3dd3ff"/>
+  </g>
+
+  <path class="flow" d="M472 224h26" stroke="#5b5b60" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(498 144)">
+    <rect width="214" height="160" rx="16" fill="url(#engine)"/>
+    <text x="18" y="35" fill="#bfe6ff" font-size="11" font-weight="800" letter-spacing="1">TENSORRT</text>
+    <text x="18" y="71" fill="#fff" font-size="17" font-weight="750">Inference engine</text>
+    <text x="18" y="99" fill="#d7edff" font-size="12">FP16 · Plugins</text>
+    <text x="18" y="122" fill="#d7edff" font-size="12">CUDA Graph</text>
+    <circle class="pulse delay" cx="186" cy="30" r="4" fill="#76B900"/>
+  </g>
+
+  <path class="flow" d="M712 224h26" stroke="#5b5b60" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(738 144)">
+    <rect width="214" height="160" rx="16" fill="#0a0a0a" stroke="#0074d9" stroke-opacity=".36"/>
+    <text x="18" y="35" fill="#3dd3ff" font-size="11" font-weight="800" letter-spacing="1">PLUGINS</text>
+    <text x="18" y="71" fill="#f5f5f7" font-size="17" font-weight="750">Postprocessing</text>
+    <text x="18" y="99" fill="#86868b" font-size="12">Boxes · Masks</text>
+    <text x="18" y="122" fill="#86868b" font-size="12">Keypoints · Classes</text>
+    <rect class="pulse delay2" x="18" y="140" width="74" height="3" rx="1.5" fill="#76B900"/>
+  </g>
+
+  <path class="flow" d="M952 224h26" stroke="#5b5b60" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(978 144)">
+    <rect width="174" height="160" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="18" y="20" width="44" height="44" rx="12" fill="#76B900" fill-opacity=".12"/><path d="m30 42 8 8 16-18" fill="none" stroke="#76B900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="18" y="88" fill="#f5f5f7" font-size="16" font-weight="750">Results</text>
+    <text x="18" y="113" fill="#86868b" font-size="12">C++ structs</text>
+    <text x="18" y="137" fill="#86868b" font-size="12">supervision</text>
+  </g>
+
+  <rect x="48" y="338" width="1104" height="54" rx="14" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".08"/>
+  <text x="70" y="370" fill="#d7d7db" font-size="13">clone() multi-context</text><circle cx="276" cy="365" r="2.5" fill="#4b4b50"/>
+  <text x="298" y="370" fill="#d7d7db" font-size="13">Built-in profiling</text><circle cx="470" cy="365" r="2.5" fill="#4b4b50"/>
+  <text x="492" y="370" fill="#d7d7db" font-size="13">Five task APIs</text><circle cx="630" cy="365" r="2.5" fill="#4b4b50"/>
+  <text x="652" y="370" fill="#d7d7db" font-size="13">Linux · Windows · x86_64 · ARM</text>
+  <circle class="pulse delay2" cx="1122" cy="365" r="5" fill="#76B900"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">TensorRT-YOLO use cases</title>
+  <desc id="desc">Four ways to deploy TensorRT-YOLO: Python applications, C++ services, video analytics, and concurrent or edge inference.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}
+      .pulse{animation:pulse 2.8s ease-in-out infinite}.delay{animation-delay:.7s}.delay2{animation-delay:1.4s}
+      @keyframes pulse{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="url(#bg)"/>
+  <circle cx="1150" cy="20" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="56" fill="#f5f5f7" font-size="27" font-weight="800">Built for real applications</text>
+  <text x="48" y="84" fill="#86868b" font-size="14">From a quick model check to a long-lived inference service.</text>
+
+  <g transform="translate(48 112)">
+    <rect width="536" height="140" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="20" y="20" width="48" height="48" rx="13" fill="#0074d9" fill-opacity=".14" stroke="#0074d9" stroke-opacity=".35"/>
+    <text class="mono" x="44" y="51" text-anchor="middle" fill="#3dd3ff" font-size="17" font-weight="800">Py</text>
+    <text x="84" y="43" fill="#f5f5f7" font-size="18" font-weight="750">Python vision apps</text>
+    <text x="84" y="66" fill="#86868b" font-size="12">NumPy / OpenCV in, supervision results out.</text>
+    <rect x="20" y="84" width="496" height="36" rx="9" fill="#fff" fill-opacity=".035"/>
+    <text class="mono" x="34" y="107" fill="#3dd3ff" font-size="12">result = model.predict(image)</text>
+    <circle class="pulse" cx="494" cy="102" r="4" fill="#76B900"/>
+  </g>
+
+  <g transform="translate(616 112)">
+    <rect width="536" height="140" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="20" y="20" width="48" height="48" rx="13" fill="#76B900" fill-opacity=".12" stroke="#76B900" stroke-opacity=".3"/>
+    <text class="mono" x="44" y="51" text-anchor="middle" fill="#76B900" font-size="15" font-weight="800">C++</text>
+    <text x="84" y="43" fill="#f5f5f7" font-size="18" font-weight="750">Native C++ services</text>
+    <text x="84" y="66" fill="#86868b" font-size="12">Single-header API with explicit resource control.</text>
+    <rect x="20" y="84" width="496" height="36" rx="9" fill="#fff" fill-opacity=".035"/>
+    <text class="mono" x="34" y="107" fill="#76B900" font-size="12">auto result = detector-&gt;predict(image);</text>
+    <circle class="pulse delay" cx="494" cy="102" r="4" fill="#76B900"/>
+  </g>
+
+  <g transform="translate(48 278)">
+    <rect width="536" height="112" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="20" y="20" width="48" height="48" rx="13" fill="#0074d9" fill-opacity=".14" stroke="#0074d9" stroke-opacity=".35"/>
+    <path d="M32 40h24v16H32zM40 40l4-6h8l-4 6" fill="none" stroke="#3dd3ff" stroke-width="2" stroke-linejoin="round"/>
+    <text x="84" y="43" fill="#f5f5f7" font-size="18" font-weight="750">Video analytics</text>
+    <text x="84" y="66" fill="#86868b" font-size="12">Detection, tracking, and alerting with VideoPipe.</text>
+    <path class="pulse delay2" d="M34 90h462" stroke="url(#accent)" stroke-width="2" stroke-dasharray="8 10"/>
+  </g>
+
+  <g transform="translate(616 278)">
+    <rect width="536" height="112" rx="16" fill="#0a0a0a" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="20" y="20" width="48" height="48" rx="13" fill="#0074d9" fill-opacity=".14" stroke="#0074d9" stroke-opacity=".35"/>
+    <circle cx="36" cy="36" r="5" fill="none" stroke="#3dd3ff" stroke-width="2"/><circle cx="52" cy="52" r="5" fill="none" stroke="#76B900" stroke-width="2"/><path d="m40 40 8 8" stroke="#3dd3ff" stroke-width="2"/>
+    <text x="84" y="43" fill="#f5f5f7" font-size="18" font-weight="750">Concurrent &amp; edge inference</text>
+    <text x="84" y="66" fill="#86868b" font-size="12">Shared engines with clone(), built for Jetson.</text>
+    <g fill="#3dd3ff"><circle class="pulse" cx="36" cy="90" r="3"/><circle class="pulse delay" cx="52" cy="90" r="3"/><circle class="pulse delay2" cx="68" cy="90" r="3"/><circle class="pulse delay" cx="84" cy="90" r="3"/></g>
+  </g>
+</svg>

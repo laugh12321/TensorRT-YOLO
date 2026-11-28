@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">社区版与专业版吞吐对比</title>
+  <desc id="desc">在 RTX 3080 上实测 YOLO11n 检测与分割吞吐。专业版双帧流水线相较社区版，检测提升 26.2%，分割提升 20.1%。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
+    <style>
+      text{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.pulse{animation:pulse 2.4s ease-in-out infinite}
+      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="url(#bg)"/>
+  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="56" fill="#f5f5f7" font-size="27" font-weight="800">实测墙钟吞吐</text>
+  <text x="48" y="84" fill="#86868b" font-size="14">YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · 越高越好</text>
+  <circle cx="56" cy="116" r="5" fill="#86868b"/><text x="70" y="121" fill="#c7c7cb" font-size="12">社区版 6.4</text>
+  <circle cx="220" cy="116" r="5" fill="#3dd3ff"/><text x="234" y="121" fill="#c7c7cb" font-size="12">专业版 · 双帧流水线</text>
+
+  <text x="48" y="177" fill="#f5f5f7" font-size="18" font-weight="750">目标检测</text>
+  <rect x="190" y="148" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar" x="190" y="148" width="556.6" height="28" rx="8" fill="url(#community)"/>
+  <text x="736.6" y="168" text-anchor="end" fill="#fff" font-size="12" font-weight="700">877.7 qps</text>
+  <rect x="190" y="188" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d1" x="190" y="188" width="701.4" height="28" rx="8" fill="url(#pro)"/>
+  <text x="881.4" y="208" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1107.5 qps</text>
+  <rect x="1064" y="163" width="88" height="40" rx="20" fill="#0074d9" fill-opacity=".14" stroke="#3dd3ff" stroke-opacity=".3"/>
+  <text x="1108" y="189" text-anchor="middle" fill="#3dd3ff" font-size="15" font-weight="800">+26.2%</text>
+
+  <text x="48" y="278" fill="#f5f5f7" font-size="18" font-weight="750">实例分割</text>
+  <rect x="190" y="249" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d2" x="190" y="249" width="173.3" height="28" rx="8" fill="url(#community)"/>
+  <text x="353.3" y="269" text-anchor="end" fill="#fff" font-size="12" font-weight="700">273.1 qps</text>
+  <rect x="190" y="289" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d3" x="190" y="289" width="207.9" height="28" rx="8" fill="url(#pro)"/>
+  <text x="387.9" y="309" text-anchor="end" fill="#fff" font-size="12" font-weight="700">328.1 qps</text>
+  <rect x="1064" y="264" width="88" height="40" rx="20" fill="#0074d9" fill-opacity=".14" stroke="#3dd3ff" stroke-opacity=".3"/>
+  <text x="1108" y="290" text-anchor="middle" fill="#3dd3ff" font-size="15" font-weight="800">+20.1%</text>
+
+  <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
+  <text x="48" y="380" fill="#86868b" font-size="12">Warmup 100 次 · iterations 1000 · 每组 3 次取中位数 · CUDA Graph 开启</text>
+  <text x="48" y="402" fill="#5f5f64" font-size="11">数据来源：仓库内社区版与专业版对比。性能会随硬件、软件版本与输入变化。</text>
+  <circle class="pulse d4" cx="1147" cy="397" r="5" fill="#76B900"/>
+</svg>
