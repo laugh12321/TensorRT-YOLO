@@ -22,6 +22,7 @@
   </p>
 
   <p>
+    <a href="#性能对比">性能对比</a> ·
     <a href="#核心优势">核心优势</a> ·
     <a href="#使用场景">使用场景</a> ·
     <a href="#架构设计">架构设计</a> ·
@@ -43,6 +44,33 @@
 > **当前仓库为社区版 6.4，采用 GPL-3.0 许可证。** 社区版推理接口已冻结，不再引入新的运行时架构。
 >
 > 专业版将独立发布，源码不包含在本仓库中；购买入口尚未开放，详见[社区版与专业版](#社区版与专业版)。
+
+<!-- BENCHMARK:START -->
+## 性能对比
+
+<div align="center">
+  <img src="assets/readme/benchmark-compare.zh.gif" alt="三方案端到端延迟与 QPS 对比" width="100%" style="display:block;margin:0 auto;">
+</div>
+
+<sub>动图展示；静态版见 <a href="assets/readme/benchmark-compare.zh.png">assets/readme/benchmark-compare.zh.png</a></sub>
+
+在单台机器上以独立进程测量同一份 YOLO11n Detect 权重（FP16、batch 1、640×640）的端到端单帧延迟（预处理 + 推理 + 后处理）。所有数字均由 [`benchmarks/`](benchmarks/README.md) 脚本生成，可追溯至 `benchmarks/results/summary.json`。
+
+<div align="center">
+
+| 方案 | 版本 / commit | 平均延迟 (ms) | 平均 QPS | 标准差 (ms) | 延迟降低幅度 |
+|---|---|---|---|---|---|
+| Ultralytics | 8.4.220 | 3.21 | 311.6 | 0.015 | 基线 |
+| TensorRT-Alpha | v2.0 f7e92a5 | 2.12 | 471.8 | 0.050 | +34.0%（1.51×） |
+| TensorRT-YOLO | 6.4 8682096 | 1.69 | 592.8 | 0.004 | +47.4%（1.90×） |
+
+</div>
+
+- **测试条件**：NVIDIA GeForce RTX 2080 Ti, 22527 MiB, SM 7.5；驱动 560.94；CUDA 12.6；TensorRT 10.3.0；Windows 10 19045；YOLO11n Detect，FP16，batch 1，640×640。
+- **测量协议**：预热 100 帧后，每方案测 5 轮 × 1000 帧，每轮为独立进程；取 5 轮均值的算术平均，标准差按轮均值计算。
+- **统计范围**：端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；TensorRT-YOLO 使用默认 CUDA Graph 路径。
+- 复现脚本、固定输入与原始结果见 [`benchmarks/`](benchmarks/README.md)；结果随硬件、驱动与软件版本变化。
+<!-- BENCHMARK:END -->
 
 ## 核心优势
 

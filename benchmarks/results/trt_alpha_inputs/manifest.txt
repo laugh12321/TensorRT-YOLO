@@ -1,0 +1,2 @@
+D:\Projects\TensorRT-YOLO\benchmarks\results\trt_alpha_inputs\bus.bin 810 1080
+D:\Projects\TensorRT-YOLO\benchmarks\results\trt_alpha_inputs\zidane.bin 1280 720

@@ -1,0 +1,46 @@
+{
+  "schemes": {
+    "ultralytics": {
+      "version": "Ultralytics 8.4.220",
+      "mean_ms": 3.2095718199903787,
+      "qps": 311.5680396281015,
+      "sd_ms": 0.015462394282732328,
+      "min_ms": 3.1948629000107758,
+      "max_ms": 3.2276941999880364,
+      "delta_lat_pct": -0.0,
+      "stage_ms": {
+        "preprocess": 0.8369906599909882,
+        "inference": 1.1383332199708094,
+        "postprocess": 1.050325559986959
+      }
+    },
+    "tensorrt-alpha": {
+      "version": "TensorRT-Alpha f7e92a5",
+      "mean_ms": 2.1194926,
+      "qps": 471.8110362829292,
+      "sd_ms": 0.05031971903041579,
+      "min_ms": 2.092288,
+      "max_ms": 2.208963,
+      "delta_lat_pct": 33.96338456117322,
+      "stage_ms": {
+        "preprocess": 0.3912252,
+        "inference": 1.6162708000000001,
+        "postprocess": 0.1119964,
+        "setbatch": 0.3696236
+      }
+    },
+    "tensorrt-yolo": {
+      "version": "TensorRT-YOLO 6.4 8682096",
+      "mean_ms": 1.6870106400121585,
+      "qps": 592.7644890211202,
+      "sd_ms": 0.00368777547963538,
+      "min_ms": 1.6820649000255798,
+      "max_ms": 1.6905544999572157,
+      "delta_lat_pct": 47.4381402059663,
+      "stage_ms": {
+        "gpu_pipeline": 1.623376,
+        "cpu_pipeline": 1.634478
+      }
+    }
+  }
+}

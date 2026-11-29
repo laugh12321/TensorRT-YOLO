@@ -26,3 +26,7 @@ models/
 workspace/
 cmake/tensorrt-yolo-config.cmake
 trtyolo/c_lib_wrap.py
+
+# Benchmark fixed inputs stay tracked although they live in an "images" folder
+!benchmarks/inputs/images/
+!benchmarks/inputs/images/**

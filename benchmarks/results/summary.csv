@@ -1,0 +1,4 @@
+scheme,engine_sha256,round1_ms,round2_ms,round3_ms,round4_ms,round5_ms,mean_ms,sd_round_ms,min_round_ms,max_round_ms,qps,delta_vs_ultralytics_pct
+ultralytics,b431c98796b2512e,3.2017,3.2248,3.2277,3.1949,3.1988,3.2096,0.0155,3.1949,3.2277,311.57,0.00
+tensorrt-alpha,9d984c70efb1928a,2.2090,2.0923,2.0970,2.1062,2.0930,2.1195,0.0503,2.0923,2.2090,471.81,-33.96
+tensorrt-yolo,a25d9879d141dca6,1.6895,1.6888,1.6842,1.6906,1.6821,1.6870,0.0037,1.6821,1.6906,592.76,-47.44

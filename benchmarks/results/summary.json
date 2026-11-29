@@ -1,0 +1,218 @@
+{
+  "schemes": {
+    "ultralytics": {
+      "scheme": "ultralytics",
+      "engine": "D:\\Projects\\TensorRT-YOLO\\benchmarks\\engines\\ultralytics\\yolo11n.engine",
+      "engine_sha256": "b431c98796b2512e52482e128084599f5e461a4f6909496f4dd11c39cff3b614",
+      "round_means_ms": [
+        3.201671200004057,
+        3.2248361999809276,
+        3.2276941999880364,
+        3.1948629000107758,
+        3.198794599968096
+      ],
+      "mean_ms": 3.2095718199903787,
+      "sd_round_ms": 0.015462394282732328,
+      "min_round_ms": 3.1948629000107758,
+      "max_round_ms": 3.2276941999880364,
+      "qps": 311.5680396281015,
+      "stage_ms": {
+        "preprocess": 0.8369906599909882,
+        "inference": 1.1383332199708094,
+        "postprocess": 1.050325559986959
+      },
+      "round_sd_ms": [
+        0.1579697966735357,
+        0.15065525630562757,
+        0.14620712097261016,
+        0.14863077585383117,
+        0.14807688999162016
+      ],
+      "round_qps": [
+        312.33688206294664,
+        310.09326923516744,
+        309.8186934820859,
+        313.00247656843965,
+        312.6177592052874
+      ],
+      "iters": 1000,
+      "warmup": 100,
+      "environment": {
+        "timestamp_utc": "2026-11-28T17:10:55.416265+00:00",
+        "os": "Windows-10-10.0.19045-SP0",
+        "os_version": "10.0.19045",
+        "machine": "AMD64",
+        "python": "3.11.9",
+        "packages": {
+          "ultralytics": "8.4.220",
+          "torch": "2.14.1+cu126",
+          "torchvision": "0.29.0+cu126",
+          "tensorrt": "10.3.0",
+          "numpy": "2.4.6",
+          "opencv-python": "5.1.0",
+          "trtyolo-export": "2.0.1",
+          "supervision": "0.32.3"
+        },
+        "cuda_toolkit": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.6",
+        "tensorrt_root": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\TensorRT\\v10.3.0.26",
+        "tensorrt_yolo_commit": "86820961cc7ceae0b8d6ff20b0ec7b01060f6517",
+        "tensorrt_alpha_commit": "f7e92a581a2e09b1feab766c515278e8089c6378",
+        "gpu": {
+          "available": true,
+          "name": "NVIDIA GeForce RTX 2080 Ti",
+          "capability": "7.5",
+          "total_memory_mib": 22527
+        },
+        "nvidia_smi_gpus": [
+          "NVIDIA GeForce RTX 2080 Ti, 560.94, 22528 MiB, 7.5"
+        ]
+      },
+      "delta_ms_pct": 0.0,
+      "delta_qps_pct": 0.0,
+      "speedup_vs_baseline": 1.0
+    },
+    "tensorrt-alpha": {
+      "scheme": "tensorrt-alpha",
+      "engine": "D:\\Projects\\TensorRT-YOLO\\benchmarks\\engines\\tensorrt-alpha\\yolo11n.engine",
+      "engine_sha256": "9d984c70efb1928a0ec10103d59e0ed2497cd58120a1e18f6241333f1b7ca37f",
+      "round_means_ms": [
+        2.208963,
+        2.092288,
+        2.09701,
+        2.106175,
+        2.093027
+      ],
+      "mean_ms": 2.1194926,
+      "sd_round_ms": 0.05031971903041579,
+      "min_round_ms": 2.092288,
+      "max_round_ms": 2.208963,
+      "qps": 471.8110362829292,
+      "stage_ms": {
+        "preprocess": 0.3912252,
+        "inference": 1.6162708000000001,
+        "postprocess": 0.1119964,
+        "setbatch": 0.3696236
+      },
+      "round_sd_ms": [
+        0.209949,
+        0.049166,
+        0.051795,
+        0.049869,
+        0.050455
+      ],
+      "round_qps": [
+        452.701068,
+        477.945606,
+        476.869447,
+        474.7944,
+        477.777014
+      ],
+      "iters": 1000,
+      "warmup": 100,
+      "environment": {
+        "timestamp_utc": "2026-11-28T17:10:41.807604+00:00",
+        "os": "Windows-10-10.0.19045-SP0",
+        "os_version": "10.0.19045",
+        "machine": "AMD64",
+        "python": "3.11.9",
+        "packages": {
+          "ultralytics": "8.4.220",
+          "torch": "2.14.1+cu126",
+          "torchvision": "0.29.0+cu126",
+          "tensorrt": "10.3.0",
+          "numpy": "2.4.6",
+          "opencv-python": "5.1.0",
+          "trtyolo-export": "2.0.1",
+          "supervision": "0.32.3"
+        },
+        "cuda_toolkit": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.6",
+        "tensorrt_root": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\TensorRT\\v10.3.0.26",
+        "tensorrt_yolo_commit": "86820961cc7ceae0b8d6ff20b0ec7b01060f6517",
+        "tensorrt_alpha_commit": "f7e92a581a2e09b1feab766c515278e8089c6378",
+        "gpu": {
+          "available": true,
+          "name": "NVIDIA GeForce RTX 2080 Ti",
+          "capability": "7.5",
+          "total_memory_mib": 22527
+        },
+        "nvidia_smi_gpus": [
+          "NVIDIA GeForce RTX 2080 Ti, 560.94, 22528 MiB, 7.5"
+        ]
+      },
+      "delta_ms_pct": -33.96338456117322,
+      "delta_qps_pct": 51.43114064141475,
+      "speedup_vs_baseline": 1.5143114064141476
+    },
+    "tensorrt-yolo": {
+      "scheme": "tensorrt-yolo",
+      "engine": "D:\\Projects\\TensorRT-YOLO\\benchmarks\\engines\\tensorrt-yolo\\yolo11n.engine",
+      "engine_sha256": "a25d9879d141dca692d5e7447574df27becc36c6282e2cb9d5b88316c3cec23b",
+      "round_means_ms": [
+        1.6894800000554824,
+        1.6887911999947391,
+        1.6841626000277756,
+        1.6905544999572157,
+        1.6820649000255798
+      ],
+      "mean_ms": 1.6870106400121585,
+      "sd_round_ms": 0.00368777547963538,
+      "min_round_ms": 1.6820649000255798,
+      "max_round_ms": 1.6905544999572157,
+      "qps": 592.7644890211202,
+      "stage_ms": {
+        "gpu_pipeline": 1.623376,
+        "cpu_pipeline": 1.634478
+      },
+      "round_sd_ms": [
+        0.033350908884751944,
+        0.0321274704806782,
+        0.031740837513205264,
+        0.03256230342162818,
+        0.025075382613278678
+      ],
+      "round_qps": [
+        591.8980988038687,
+        592.1395137558244,
+        593.7668963694525,
+        591.5218941627187,
+        594.5073819593956
+      ],
+      "iters": 1000,
+      "warmup": 100,
+      "environment": {
+        "timestamp_utc": "2026-11-28T17:10:48.133954+00:00",
+        "os": "Windows-10-10.0.19045-SP0",
+        "os_version": "10.0.19045",
+        "machine": "AMD64",
+        "python": "3.11.9",
+        "packages": {
+          "ultralytics": "8.4.220",
+          "torch": "2.14.1+cu126",
+          "torchvision": "0.29.0+cu126",
+          "tensorrt": "10.3.0",
+          "numpy": "2.4.6",
+          "opencv-python": "5.1.0",
+          "trtyolo-export": "2.0.1",
+          "supervision": "0.32.3"
+        },
+        "cuda_toolkit": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.6",
+        "tensorrt_root": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\TensorRT\\v10.3.0.26",
+        "tensorrt_yolo_commit": "86820961cc7ceae0b8d6ff20b0ec7b01060f6517",
+        "tensorrt_alpha_commit": "f7e92a581a2e09b1feab766c515278e8089c6378",
+        "gpu": {
+          "available": true,
+          "name": "NVIDIA GeForce RTX 2080 Ti",
+          "capability": "7.5",
+          "total_memory_mib": 22527
+        },
+        "nvidia_smi_gpus": [
+          "NVIDIA GeForce RTX 2080 Ti, 560.94, 22528 MiB, 7.5"
+        ]
+      },
+      "delta_ms_pct": -47.4381402059663,
+      "delta_qps_pct": 90.25201998531834,
+      "speedup_vs_baseline": 1.9025201998531833
+    }
+  },
+  "rounds": 5
+}

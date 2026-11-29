@@ -1,0 +1,49 @@
++ D:\Tools\Python311\python.exe -c from ultralytics import YOLO;m = YOLO(r'D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.pt');p = m.export(format='engine', imgsz=640, batch=1, half=True, dynamic=False, device=0);print('EXPORTED', p)
+WARNING 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.220  Python-3.11.9 torch-2.14.1+cu126 CUDA:0 (NVIDIA GeForce RTX 2080 Ti, 22528MiB)
+YOLO11n summary (fused): 100 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 84, 8400) (5.4 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.19.1 opset 18...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.99...
+[34m[1mONNX:[0m export success  1.8s, saved as 'D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.onnx' (10.2 MB)
+
+[34m[1mTensorRT:[0m starting export with TensorRT 10.3.0...
+[11/29/2026-00:57:53] [TRT] [I] [MemUsageChange] Init CUDA: CPU +1, GPU +0, now: CPU 8055, GPU 1349 (MiB)
+[11/29/2026-00:57:57] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +1300, GPU +180, now: CPU 9689, GPU 1529 (MiB)
+[11/29/2026-00:57:57] [TRT] [I] ----------------------------------------------------------------
+[11/29/2026-00:57:57] [TRT] [I] Input filename:   D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.onnx
+[11/29/2026-00:57:57] [TRT] [I] ONNX IR version:  0.0.8
+[11/29/2026-00:57:57] [TRT] [I] Opset version:    18
+[11/29/2026-00:57:57] [TRT] [I] Producer name:    pytorch
+[11/29/2026-00:57:57] [TRT] [I] Producer version: 2.14.1
+[11/29/2026-00:57:57] [TRT] [I] Domain:           
+[11/29/2026-00:57:57] [TRT] [I] Model version:    0
+[11/29/2026-00:57:57] [TRT] [I] Doc string:       
+[11/29/2026-00:57:57] [TRT] [I] ----------------------------------------------------------------
+[34m[1mTensorRT:[0m input "images" with shape(1, 3, 640, 640) DataType.FLOAT
+[34m[1mTensorRT:[0m output "output0" with shape(1, 84, 8400) DataType.FLOAT
+[34m[1mTensorRT:[0m building FP16 engine as D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine
+[11/29/2026-00:57:57] [TRT] [I] BuilderFlag::kTF32 is set but hardware does not support TF32. Disabling TF32.
+[11/29/2026-00:57:57] [TRT] [I] BuilderFlag::kTF32 is set but hardware does not support TF32. Disabling TF32.
+[11/29/2026-00:57:57] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[11/29/2026-01:01:32] [TRT] [I] Detected 1 inputs and 3 output network tensors.
+[11/29/2026-01:01:34] [TRT] [I] Total Host Persistent Memory: 458640
+[11/29/2026-01:01:34] [TRT] [I] Total Device Persistent Memory: 854528
+[11/29/2026-01:01:34] [TRT] [I] Total Scratch Memory: 1382400
+[11/29/2026-01:01:34] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 175 steps to complete.
+[11/29/2026-01:01:34] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 8.2664ms to assign 11 blocks to 175 nodes requiring 10855424 bytes.
+[11/29/2026-01:01:34] [TRT] [I] Total Activation Memory: 10854400
+[11/29/2026-01:01:34] [TRT] [I] Total Weights Memory: 5455620
+[11/29/2026-01:01:34] [TRT] [I] Engine generation completed in 217.062 seconds.
+[11/29/2026-01:01:34] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 169 MiB
+[11/29/2026-01:01:34] [TRT] [I] [MemUsageStats] Peak memory usage during Engine building and serialization: CPU: 2917 MiB
+[34m[1mTensorRT:[0m export success  222.9s, saved as 'D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine' (7.8 MB)
+
+Export complete (223.3s)
+Results saved to [1mD:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine[0m
+Predict:         yolo predict task=detect model=D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine imgsz=640 quantize=16
+Validate:        yolo val task=detect model=D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine imgsz=640  quantize=16
+Visualize:       https://netron.app
+EXPORTED D:\Projects\TensorRT-YOLO\benchmarks\weights\yolo11n.engine
