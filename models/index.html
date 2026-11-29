@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{if(localStorage.getItem("trtyolo-lang")==="en")document.documentElement.lang="en";}catch(e){}})();</script>
-  <title data-zh="模型支持 · TensorRT-YOLO" data-en="Models · TensorRT-YOLO">模型支持 · TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 支持的 YOLO 系列与任务：Detect、Segment、Classify、Pose、OBB，以及 YOLO-World、YOLOE、YOLO-Master 等变体。" data-en="YOLO families and tasks supported by TensorRT-YOLO: Detect, Segment, Classify, Pose, OBB, plus variants such as YOLO-World, YOLOE, and YOLO-Master." content="TensorRT-YOLO 支持的 YOLO 系列与任务：Detect、Segment、Classify、Pose、OBB，以及 YOLO-World、YOLOE、YOLO-Master 等变体。">
+  <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
+  <title data-zh="模型支持，TensorRT-YOLO" data-en="Models, TensorRT-YOLO">Models, TensorRT-YOLO</title>
+  <meta name="description" data-zh="TensorRT-YOLO 支持的 YOLO 系列与任务：Detect、Segment、Classify、Pose、OBB，以及 YOLO-World、YOLOE、YOLO-Master 等变体。" data-en="YOLO families and tasks supported by TensorRT-YOLO: Detect, Segment, Classify, Pose, OBB, plus variants such as YOLO-World, YOLOE, and YOLO-Master." content="YOLO families and tasks supported by TensorRT-YOLO: Detect, Segment, Classify, Pose, OBB, plus variants such as YOLO-World, YOLOE, and YOLO-Master.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -38,7 +38,6 @@
 
   <section class="page-hero">
     <div class="wrap" data-reveal>
-      <p class="kicker kicker-easy"><span class="zh">模型支持 · 灵活易用</span><span class="en">Models · Easier</span></p>
       <h1><span class="zh">覆盖 YOLO 系列与任务</span><span class="en">YOLO families and tasks. Covered.</span></h1>
       <p class="lede">
         <span class="zh">
@@ -48,7 +47,7 @@
         </span>
         <span class="en">
           <a href="https://github.com/laugh12321/trtyolo-export">trtyolo-export</a>
-          converts an exported YOLO ONNX graph into an inference-ready structure. Detect, segment, classify, pose, OBB, plus variants such as YOLO-World, YOLOE, and YOLO-Master — one table, aligned with the
+          converts an exported YOLO ONNX graph into an inference-ready structure. Detect, segment, classify, pose, OBB, plus variants such as YOLO-World, YOLOE, and YOLO-Master, one table, aligned with the
           <a href="https://github.com/laugh12321/trtyolo-export/blob/main/README.md">converter docs</a>.
         </span>
       </p>
@@ -62,13 +61,13 @@
       <span class="zh">转换后会整理输出，并按任务挂上对应 TensorRT Plugin。各任务的图结构如下：</span>
       <span class="en">Conversion rearranges outputs and attaches the matching TensorRT plugin per task. Graph layouts:</span>
     </p>
-    <img class="banner banner-wide" src="https://raw.githubusercontent.com/laugh12321/TensorRT-YOLO/main/assets/model-banner.png" data-zh-alt="各任务转换后的 ONNX 结构" data-en-alt="Converted ONNX graphs by task" alt="各任务转换后的 ONNX 结构">
+    <img class="banner banner-wide" src="../assets/model-banner.png" width="2144" height="640" loading="lazy" decoding="async" data-zh-alt="各任务转换后的 ONNX 结构" data-en-alt="Converted ONNX graphs by task" alt="各任务转换后的 ONNX 结构">
 
     <h2 id="support-models"><span class="zh">模型支持列表</span><span class="en">Supported models</span></h2>
     <div class="legend">
-      <span><i class="mark mark-ok">✓</i> <span class="zh">可转换且可推理</span><span class="en">Convertible and runnable</span></span>
-      <span><i class="mark mark-up">●</i> <span class="zh">上游或仓库导出路径可直接推理</span><span class="en">Upstream or repo export can run directly</span></span>
-      <span><i class="mark mark-na">—</i> <span class="zh">该任务不提供</span><span class="en">Not offered for this task</span></span>
+      <span><span class="mark mark-ok">✓</span> <span class="zh">可转换且可推理</span><span class="en">Convertible and runnable</span></span>
+      <span><span class="mark mark-up">●</span> <span class="zh">上游或仓库导出路径可直接推理</span><span class="en">Upstream or repo export can run directly</span></span>
+      <span><span class="mark mark-na">N/A</span> <span class="zh">该任务不提供</span><span class="en">Not offered for this task</span></span>
     </div>
     <div class="table-wrap" data-reveal>
       <table class="support-table">
@@ -87,191 +86,191 @@
           <tr>
             <td>YOLOv3</td>
             <td><a href="https://github.com/ultralytics/yolov3">ultralytics/yolov3</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv3</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv5</td>
             <td><a href="https://github.com/ultralytics/yolov5">ultralytics/yolov5</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv5</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv6</td>
             <td><a href="https://github.com/meituan/YOLOv6">meituan/YOLOv6</a></td>
-            <td><i class="mark mark-up">●</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-up">●</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv6</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv7</td>
             <td><a href="https://github.com/WongKinYiu/yolov7">WongKinYiu/yolov7</a></td>
-            <td><i class="mark mark-up">●</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-up">●</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv8</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
           </tr>
           <tr>
             <td>YOLOv9</td>
             <td><a href="https://github.com/WongKinYiu/yolov9">WongKinYiu/yolov9</a></td>
-            <td><i class="mark mark-up">●</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-up">●</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv9</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv10</td>
             <td><a href="https://github.com/THU-MIG/yolov10">THU-MIG/yolov10</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOv10</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLO11</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
           </tr>
           <tr>
             <td>YOLO12</td>
             <td><a href="https://github.com/sunsmarterjie/yolov12">sunsmarterjie/yolov12</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLO12</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
           </tr>
           <tr>
             <td>YOLO13</td>
             <td><a href="https://github.com/iMoonLab/yolov13">iMoonLab/yolov13</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLO26</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
           </tr>
           <tr>
             <td>YOLO-World</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOE</td>
             <td><a href="https://github.com/THU-MIG/yoloe">THU-MIG/yoloe</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLOE</td>
             <td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
           <tr>
             <td>YOLO-Master</td>
             <td><a href="https://github.com/isLinXu/YOLO-Master">isLinXu/YOLO-Master</a></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-ok">✓</i></td>
-            <td><i class="mark mark-na">—</i></td>
-            <td><i class="mark mark-na">—</i></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-ok">✓</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
+            <td><span class="mark mark-na">N/A</span></td>
           </tr>
         </tbody>
       </table>
@@ -292,7 +291,7 @@
       <div class="footer-brand">
         <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
         <p>
-          <span class="zh">专为 NVIDIA · 灵活易用 · 极致速度</span>
+          <span class="zh">专为 NVIDIA，灵活易用，极致速度</span>
           <span class="en">Easier and faster YOLO deployment. Built for NVIDIA.</span>
         </p>
       </div>
@@ -316,7 +315,7 @@
         <span><span class="zh">专业版单独授权</span><span class="en">Pro licensed separately</span></span>
       </div>
     </div>
-    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0 · 专业版单独授权</span><span class="en">Community GPL-3.0 · Pro licensed separately</span></div>
+    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0，专业版单独授权</span><span class="en">Community GPL-3.0, Pro licensed separately</span></div>
   </footer>
   <script src="../assets/i18n.js"></script>
   <script src="../assets/site.js"></script>

@@ -18,3 +18,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local design audit and browser verification artifacts
+.hallmark/
