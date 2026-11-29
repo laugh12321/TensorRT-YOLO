@@ -38,7 +38,7 @@
 
   <section class="page-hero">
     <div class="wrap" data-reveal>
-      <p class="kicker kicker-nvidia"><span class="zh">专业版 · 极致速度</span><span class="en">Pro · Fastest</span></p>
+      <p class="kicker kicker-nvidia"><span class="zh">专业版 · 性能</span><span class="en">Pro · Performance</span></p>
       <h1><span class="zh">同卡更快，会话更干净</span><span class="en">Faster on the same GPU. Cleaner sessions.</span></h1>
       <p class="lede">
         <span class="zh">相对社区版吞吐更高。源码不在公开仓库。购买入口尚未开放，开放后会写在本页和仓库 README。</span>
@@ -67,6 +67,10 @@
     <p class="note">
       <span class="zh">条件：YOLO11n FP16，RTX 3080，batch=1，dummy 640×640，C++。warmup 100 次、iterations 1000，每组 3 次取墙钟吞吐中位数。<br>社区版同步 <code>predict()</code>；专业版 <code>submit</code>/<code>dequeue</code>，含同步与双帧流水线。只测了 Detect / Segment。</span>
       <span class="en">Setup: YOLO11n FP16, RTX 3080, batch=1, dummy 640×640, C++. warmup=100, iterations=1000, median of 3 wall-clock runs.<br>Community uses synchronous <code>predict()</code>; Pro uses <code>submit</code>/<code>dequeue</code>, both sync and dual-frame pipeline. Only Detect / Segment were measured.</span>
+    </p>
+    <p class="note">
+      <span class="zh">本页是专业版相对社区版的独立测试，与<a href="../#benchmark">首页三方案端到端实测</a>的硬件和协议不同，不直接横向比较。</span>
+      <span class="en">This is a separate Pro-vs-Community test. Its hardware and protocol differ from the <a href="../#benchmark">three-scheme end-to-end benchmark</a> on the home page, so the results are not directly comparable.</span>
     </p>
 
     <h2 class="compare-title"><span class="zh">吞吐对比</span><span class="en">Throughput</span></h2>

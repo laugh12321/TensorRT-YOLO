@@ -450,7 +450,7 @@ html:not([lang="en"]) .en { display: none !important; }
   background: radial-gradient(560px 300px at 10% 42%, rgba(118, 185, 0, 0.07) 0%, transparent 70%);
 }
 
-#fastest::before {
+#pro-performance::before {
   background: radial-gradient(720px 340px at 50% 28%, rgba(118, 185, 0, 0.08) 0%, transparent 68%);
 }
 
@@ -498,6 +498,116 @@ html:not([lang="en"]) .en { display: none !important; }
 }
 
 .chapter-split .section-lead { margin-bottom: 0; }
+
+.section-head {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-head .pillar-icon { margin-inline: auto; }
+.section-head .section-lead { margin-inline: auto; }
+
+.benchmark::before {
+  background:
+    radial-gradient(720px 360px at 50% 22%, rgba(118, 185, 0, 0.08) 0%, transparent 70%),
+    radial-gradient(620px 320px at 50% 76%, rgba(61, 211, 255, 0.05) 0%, transparent 72%);
+}
+
+.benchmark-visual {
+  max-width: 1040px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #050505;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+}
+
+.benchmark-visual picture { display: block; }
+
+.benchmark-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.benchmark-caption {
+  max-width: 52rem;
+  margin: 12px auto 32px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.benchmark-table {
+  max-width: 980px;
+  margin: 0 auto 24px;
+}
+
+.benchmark-table table {
+  border: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.benchmark-table th:first-child,
+.benchmark-table td:first-child { text-align: left; }
+
+.benchmark-table td:last-child {
+  color: var(--nvidia);
+  font-weight: 600;
+}
+
+.benchmark-table tbody tr:first-child td:last-child {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.benchmark-conditions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto 20px;
+}
+
+.condition-card {
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.condition-card h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.condition-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.benchmark-note {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
 
 .proof-list {
   list-style: none;
@@ -1084,6 +1194,7 @@ h2 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
   .edition-grid,
   .stats,
   .speed-stats,
+  .benchmark-conditions,
   .api-panels,
   .support-strip .wrap,
   .footer-grid { grid-template-columns: 1fr; }
