@@ -32,15 +32,54 @@
     }, COPIED_MS);
   }
 
+  var status = document.createElement("div");
+  status.className = "copy-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  document.body.appendChild(status);
+  var statusTimer;
+
+  function announce(en, failed) {
+    window.clearTimeout(statusTimer);
+    status.textContent = en ? (failed ? "Copy failed. Select the code and copy it manually." : "Copied.") : (failed ? "复制失败，请手动选择代码复制。" : "已复制。");
+    statusTimer = window.setTimeout(function () { status.textContent = ""; }, 4000);
+  }
+
+  function isEn() { return document.documentElement.lang === "en"; }
+
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    area.remove();
+    return ok;
+  }
+
   function copyFrom(btn) {
     var sel = btn.getAttribute("data-copy");
     var target = sel ? document.querySelector(sel) : btn.closest("pre");
     if (!target) return;
     var text = target.tagName === "CODE" || target.matches("code") ? target.textContent : (target.querySelector("code") || target).textContent;
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(text).then(function () {
+    function success() {
+      btn.classList.remove("is-error");
       markCopied(btn);
-    });
+      announce(isEn(), false);
+    }
+    function failure() {
+      btn.classList.add("is-error");
+      announce(isEn(), true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(success, function () {
+        if (legacyCopy(text)) success(); else failure();
+      });
+    } else if (legacyCopy(text)) success(); else failure();
   }
 
   document.addEventListener("click", function (e) {
@@ -56,11 +95,44 @@
     btn.type = "button";
     btn.className = "copy-btn copy-btn-pre";
     btn.setAttribute("data-copy", "");
-    btn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Copy" : "复制");
+    btn.setAttribute("data-zh-aria", "复制代码");
+    btn.setAttribute("data-en-aria", "Copy code");
+    btn.setAttribute("aria-label", isEn() ? "Copy code" : "复制代码");
     btn.appendChild(iconUse("copy"));
     btn.appendChild(iconUse("check"));
     pre.appendChild(btn);
   });
+
+  var motionPictures = document.querySelectorAll(".benchmark-motion");
+  var motionButton = document.querySelector(".motion-toggle");
+  var motionPlaying = false;
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setMotion(playing) {
+    motionPlaying = playing;
+    motionPictures.forEach(function (picture) {
+      var img = picture.querySelector("img");
+      img.src = playing ? picture.getAttribute("data-gif") : picture.getAttribute("data-png");
+    });
+    if (motionButton) {
+      motionButton.hidden = reduce;
+      motionButton.setAttribute("aria-pressed", playing ? "true" : "false");
+      motionButton.setAttribute("aria-label", isEn() ? (playing ? "Pause the benchmark animation" : "Play the benchmark animation") : (playing ? "暂停基准对比动画" : "播放基准对比动画"));
+      motionButton.replaceChildren();
+      var zh = document.createElement("span");
+      zh.className = "zh";
+      zh.textContent = playing ? "暂停动画" : "播放动画";
+      var en = document.createElement("span");
+      en.className = "en";
+      en.textContent = playing ? "Pause animation" : "Play animation";
+      motionButton.append(zh, document.createTextNode(" "), en);
+    }
+  }
+  if (motionPictures.length && motionButton && !reduce) {
+    setMotion(true);
+    motionButton.addEventListener("click", function () { setMotion(!motionPlaying); });
+  }
+  document.addEventListener("trtyolo:languagechange", setMotion.bind(null, motionPlaying));
 
   var scrolled = false;
   function onScroll() {

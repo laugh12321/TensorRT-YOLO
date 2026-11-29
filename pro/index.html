@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{if(localStorage.getItem("trtyolo-lang")==="en")document.documentElement.lang="en";}catch(e){}})();</script>
-  <title data-zh="专业版 · TensorRT-YOLO" data-en="Pro · TensorRT-YOLO">专业版 · TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版吞吐最高 +26.2%（Detect），支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers up to +26.2% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet." content="TensorRT-YOLO 专业版相对社区版吞吐最高 +26.2%（Detect），支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。">
+  <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
+  <title data-zh="专业版，TensorRT-YOLO" data-en="Pro, TensorRT-YOLO">Pro, TensorRT-YOLO</title>
+  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版Detect 吞吐 +26.2%（Detect），支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers up to +26.2% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet." content="TensorRT-YOLO Pro delivers up to +26.2% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -38,10 +38,9 @@
 
   <section class="page-hero">
     <div class="wrap" data-reveal>
-      <p class="kicker kicker-nvidia"><span class="zh">专业版 · 性能</span><span class="en">Pro · Performance</span></p>
       <h1><span class="zh">同卡更快，会话更干净</span><span class="en">Faster on the same GPU. Cleaner sessions.</span></h1>
       <p class="lede">
-        <span class="zh">相对社区版吞吐更高。源码不在公开仓库。购买入口尚未开放，开放后会写在本页和仓库 README。</span>
+        <span class="zh">相对社区版吞吐更高。源码不在公开仓库。购买入口尚未开放，开放后会写在本页和仓库 readme。</span>
         <span class="en">Higher throughput than Community. Source is not in the public repo. Purchase is not open yet; when it is, it will be listed here and in the repo README.</span>
       </p>
     </div>
@@ -74,7 +73,8 @@
     </p>
 
     <h2 class="compare-title"><span class="zh">吞吐对比</span><span class="en">Throughput</span></h2>
-    <table>
+    <div class="table-wrap" tabindex="0" role="region" data-zh-aria="专业版对比表，可横向滚动" data-en-aria="Pro comparison table, horizontally scrollable" aria-label="专业版对比表，可横向滚动">
+      <table>
       <thead>
         <tr>
           <th><span class="zh">任务</span><span class="en">Task</span></th>
@@ -100,14 +100,16 @@
           <td><strong class="pro-text">+20.1%</strong></td>
         </tr>
       </tbody>
-    </table>
+      </table>
+    </div>
     <p class="note">
       <span class="zh">*提升 = 社区版（同步）→ 专业版（双帧流水线）。<br>双帧流水线：先提交 2 帧，再交错取结果，让 GPU 前后帧重叠；社区版无此 API，本轮 CUDA Graph 全开。</span>
       <span class="en">*Gain = Community (sync) → Pro (dual-frame pipeline).<br>Dual-frame pipeline: submit 2 frames, then dequeue and submit in turn so the GPU overlaps consecutive frames; Community has no such API. CUDA Graph was on throughout.</span>
     </p>
 
     <h2 class="compare-title"><span class="zh">多模型 Ensemble（专业版独有）</span><span class="en">Multi-model Ensemble (Pro only)</span></h2>
-    <table>
+    <div class="table-wrap" tabindex="0" role="region" data-zh-aria="专业版对比表，可横向滚动" data-en-aria="Pro comparison table, horizontally scrollable" aria-label="专业版对比表，可横向滚动">
+      <table>
       <thead>
         <tr>
           <th><span class="zh">组合</span><span class="en">Combo</span></th>
@@ -136,14 +138,16 @@
           <td><strong class="pro-text">176.1 qps</strong></td>
         </tr>
       </tbody>
-    </table>
+      </table>
+    </div>
     <p class="note">
       <span class="zh">一次 <code>Executor::open</code> 装多个 member、共享前处理，社区版无 ensemble API。</span>
       <span class="en">One <code>Executor::open</code> loads multiple members with shared pre-process. Community has no ensemble API.</span>
     </p>
 
     <h2 class="compare-title"><span class="zh">能力对比</span><span class="en">Capabilities</span></h2>
-    <table>
+    <div class="table-wrap" tabindex="0" role="region" data-zh-aria="专业版对比表，可横向滚动" data-en-aria="Pro comparison table, horizontally scrollable" aria-label="专业版对比表，可横向滚动">
+      <table>
       <thead>
         <tr>
           <th></th>
@@ -174,7 +178,7 @@
           <td>
             <span class="pro-text">
               <span class="zh">一次 <code>Executor::open</code> 装多个 member、共享前处理，省一份输入显存</span>
-              <span class="en">One <code>Executor::open</code> loads multiple members with shared pre-process — saves input VRAM</span>
+              <span class="en">One <code>Executor::open</code> loads multiple members with shared pre-process, saves input VRAM</span>
             </span>
           </td>
         </tr>
@@ -252,7 +256,7 @@
           <td>
             <span class="pro-text">
               <span class="zh">构建步骤更简单；社区版 engine 不能直接用，需要重新导出</span>
-              <span class="en">Simpler build; Community engines cannot be reused — re-export is required</span>
+              <span class="en">Simpler build; Community engines cannot be reused, re-export is required</span>
             </span>
           </td>
         </tr>
@@ -288,7 +292,8 @@
           </td>
         </tr>
       </tbody>
-    </table>
+      </table>
+    </div>
 
     <div class="actions">
       <a class="btn btn-primary" href="../docs/"><span class="zh">先用社区版</span><span class="en">Start with Community</span></a>
@@ -301,7 +306,7 @@
       <div class="footer-brand">
         <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
         <p>
-          <span class="zh">专为 NVIDIA · 灵活易用 · 极致速度</span>
+          <span class="zh">专为 NVIDIA，灵活易用，极致速度</span>
           <span class="en">Easier and faster YOLO deployment. Built for NVIDIA.</span>
         </p>
       </div>
@@ -325,7 +330,7 @@
         <span><span class="zh">专业版单独授权</span><span class="en">Pro licensed separately</span></span>
       </div>
     </div>
-    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0 · 专业版单独授权</span><span class="en">Community GPL-3.0 · Pro licensed separately</span></div>
+    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0，专业版单独授权</span><span class="en">Community GPL-3.0, Pro licensed separately</span></div>
   </footer>
   <script src="../assets/i18n.js"></script>
   <script src="../assets/site.js"></script>

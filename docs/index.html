@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{if(localStorage.getItem("trtyolo-lang")==="en")document.documentElement.lang="en";}catch(e){}})();</script>
-  <title data-zh="社区文档 · TensorRT-YOLO" data-en="Docs · TensorRT-YOLO">社区文档 · TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 社区版安装与推理：依赖、编译、模型转换，以及 Python / C++ 示例。" data-en="TensorRT-YOLO Community install and inference: dependencies, build, model conversion, plus Python / C++ examples." content="TensorRT-YOLO 社区版安装与推理：依赖、编译、模型转换，以及 Python / C++ 示例。">
+  <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
+  <title data-zh="社区文档，TensorRT-YOLO" data-en="Docs, TensorRT-YOLO">Docs, TensorRT-YOLO</title>
+  <meta name="description" data-zh="TensorRT-YOLO 社区版安装与推理：依赖、编译、模型转换，以及 Python / C++ 示例。" data-en="TensorRT-YOLO Community install and inference: dependencies, build, model conversion, plus Python / C++ examples." content="TensorRT-YOLO Community install and inference: dependencies, build, model conversion, plus Python / C++ examples.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -38,11 +38,10 @@
 
   <section class="page-hero">
     <div class="wrap" data-reveal>
-      <p class="kicker kicker-easy"><span class="zh">社区文档 · 灵活易用</span><span class="en">Docs · Easier</span></p>
       <h1><span class="zh">一个头文件，一次 predict</span><span class="en">One header. One predict.</span></h1>
       <p class="lede">
-        <span class="zh">C++ 引入 <code>trtyolo.hpp</code>，Python 一次 <code>predict</code>。按依赖、编译、转换和示例往下走，在 <em class="accent-nvidia">NVIDIA</em> 设备上把 YOLO 跑起来。</span>
-        <span class="en">Include <code>trtyolo.hpp</code> in C++. Call <code>predict</code> once in Python. Follow dependencies, build, conversion, and examples to run YOLO on <em class="accent-nvidia">NVIDIA</em> hardware.</span>
+        <span class="zh">C++ 引入 <code>trtyolo.hpp</code>，Python 一次 <code>predict</code>。按依赖、编译、转换和示例往下走，在 <span class="accent-nvidia">NVIDIA</span> 设备上把 YOLO 跑起来。</span>
+        <span class="en">Include <code>trtyolo.hpp</code> in C++. Call <code>predict</code> once in Python. Follow dependencies, build, conversion, and examples to run YOLO on <span class="accent-nvidia">NVIDIA</span> hardware.</span>
       </p>
     </div>
   </section>
@@ -155,7 +154,7 @@ int main() {
     return 0;
 }</code></pre>
     <p>
-      <span class="zh">分类、分割、姿态、旋转框分别用 <code>ClassifyModel</code>、<code>SegmentModel</code>、<code>PoseModel</code>、<code>OBBModel</code>。更多示例见 <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/dev#readme">仓库 README</a>。</span>
+      <span class="zh">分类、分割、姿态、旋转框分别用 <code>ClassifyModel</code>、<code>SegmentModel</code>、<code>PoseModel</code>、<code>OBBModel</code>。更多示例见 <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/dev#readme">仓库 readme</a>。</span>
       <span class="en">Classify, segment, pose, and OBB use <code>ClassifyModel</code>, <code>SegmentModel</code>, <code>PoseModel</code>, and <code>OBBModel</code>. More examples are in the <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/dev#readme">repo README</a>.</span>
     </p>
   </main>
@@ -165,7 +164,7 @@ int main() {
       <div class="footer-brand">
         <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
         <p>
-          <span class="zh">专为 NVIDIA · 灵活易用 · 极致速度</span>
+          <span class="zh">专为 NVIDIA，灵活易用，极致速度</span>
           <span class="en">Easier and faster YOLO deployment. Built for NVIDIA.</span>
         </p>
       </div>
@@ -189,7 +188,7 @@ int main() {
         <span><span class="zh">专业版单独授权</span><span class="en">Pro licensed separately</span></span>
       </div>
     </div>
-    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0 · 专业版单独授权</span><span class="en">Community GPL-3.0 · Pro licensed separately</span></div>
+    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0，专业版单独授权</span><span class="en">Community GPL-3.0, Pro licensed separately</span></div>
   </footer>
   <script src="../assets/prism.js"></script>
   <script src="../assets/i18n.js"></script>
