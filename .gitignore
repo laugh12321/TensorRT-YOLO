@@ -1,0 +1,20 @@
+# Source directories left behind when switching from the development branch
+/benchmarks/
+/cmake/
+/trtyolo/
+
+# Local build and dependency outputs
+/build/
+/node_modules/
+/dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

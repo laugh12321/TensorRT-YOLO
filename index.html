@@ -45,8 +45,8 @@
             <span class="en">Easier. Faster.<br>Built for <em class="accent-nvidia">NVIDIA</em>.</span>
           </h1>
           <p class="hero-sub">
-            <span class="zh">专为 NVIDIA 设备设计的 YOLO 系列推理部署工具：灵活易用，把模型跑到最快。<span class="evidence">TensorRT Plugin、CUDA Kernel 与 CUDA Graph 压低整条推理路径的耗时。</span></span>
-            <span class="en">An easier, faster YOLO deployment toolkit built for NVIDIA devices.<span class="evidence">TensorRT plugins, CUDA kernels, and CUDA Graphs cut latency across the inference path.</span></span>
+            <span class="zh">专为 NVIDIA 设备设计的 YOLO 系列推理部署工具：灵活易用，把模型跑得更快。<span class="evidence"><a href="#benchmark">YOLO11n 实测：Community 6.4 端到端延迟较 Ultralytics 基线低 47.4%</a>。TensorRT Plugin、CUDA Kernel 与 CUDA Graph 压低整条推理路径的耗时。</span></span>
+            <span class="en">An easier, faster YOLO deployment toolkit built for NVIDIA devices.<span class="evidence"><a href="#benchmark">YOLO11n measured: Community 6.4 has 47.4% lower end-to-end latency than the Ultralytics baseline</a>. TensorRT plugins, CUDA kernels, and CUDA Graphs cut latency across the inference path.</span></span>
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="docs/"><span class="zh">开始使用</span><span class="en">Get started</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg></a>
@@ -71,6 +71,97 @@ model = TRTYOLO("yolo11n.engine", task="detect")
 result = model.predict(image)</code></pre>
           <img class="hero-shot" src="https://raw.githubusercontent.com/laugh12321/TensorRT-YOLO/main/assets/task-banner.png" data-zh-alt="目标检测、分割、分类、姿态、旋转框" data-en-alt="Detect, segment, classify, pose, OBB" alt="目标检测、分割、分类、姿态、旋转框">
         </div>
+      </div>
+    </section>
+
+    <section class="chapter benchmark" id="benchmark">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="pillar-icon pillar-icon-speed" aria-hidden="true">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><use href="assets/icons.svg#zap"></use></svg>
+          </div>
+          <p class="kicker kicker-nvidia"><span class="zh">实测性能 · Benchmark</span><span class="en">Measured performance · Benchmark</span></p>
+          <h2><span class="zh">同一模型，同一张卡，比较完整推理链路</span><span class="en">Same model. Same GPU. The complete inference path.</span></h2>
+          <p class="section-lead">
+            <span class="zh">同一份 YOLO11n Detect 权重、FP16、batch 1、640×640。测量预处理 + 推理 + 后处理的端到端单帧延迟，不只比较 engine。</span>
+            <span class="en">The same YOLO11n Detect weights, FP16, batch 1, 640×640. We measure preprocessing + inference + postprocessing end to end, not just the engine.</span>
+          </p>
+        </div>
+
+        <div class="benchmark-visual" data-reveal>
+          <picture class="zh">
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/benchmark-compare.zh.png">
+            <img src="assets/readme/benchmark-compare.zh.gif" data-zh-alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" data-en-alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" width="1200" height="630">
+          </picture>
+          <picture class="en">
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/benchmark-compare.en.png">
+            <img src="assets/readme/benchmark-compare.en.gif" data-zh-alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" data-en-alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" width="1200" height="630">
+          </picture>
+        </div>
+        <p class="benchmark-caption">
+          <span class="zh">动画对比；静态版：<a href="assets/readme/benchmark-compare.zh.png">中文 PNG</a> · <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">复现脚本与原始结果</a></span>
+          <span class="en">Animated comparison; static frame: <a href="assets/readme/benchmark-compare.en.png">English PNG</a> · <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">scripts and raw results</a></span>
+        </p>
+
+        <div class="table-wrap benchmark-table" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th><span class="zh">方案</span><span class="en">Scheme</span></th>
+                <th><span class="zh">版本 / commit</span><span class="en">Version / commit</span></th>
+                <th><span class="zh">平均延迟 (ms)</span><span class="en">Mean latency (ms)</span></th>
+                <th><span class="zh">平均 QPS</span><span class="en">Mean QPS</span></th>
+                <th><span class="zh">标准差 (ms)</span><span class="en">SD (ms)</span></th>
+                <th><span class="zh">延迟降低幅度</span><span class="en">Latency improvement</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ultralytics</td>
+                <td>8.4.220</td>
+                <td>3.21</td>
+                <td>311.6</td>
+                <td>0.015</td>
+                <td><span class="zh">基线</span><span class="en">baseline</span></td>
+              </tr>
+              <tr>
+                <td>TensorRT-Alpha</td>
+                <td>v2.0 f7e92a5</td>
+                <td>2.12</td>
+                <td>471.8</td>
+                <td>0.050</td>
+                <td>+34.0% (1.51×)</td>
+              </tr>
+              <tr>
+                <td>TensorRT-YOLO</td>
+                <td>6.4 8682096</td>
+                <td>1.69</td>
+                <td>592.8</td>
+                <td>0.004</td>
+                <td>+47.4% (1.90×)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="benchmark-conditions">
+          <article class="condition-card" data-reveal>
+            <h3><span class="zh">测试条件</span><span class="en">Setup</span></h3>
+            <p><span class="zh">RTX 2080 Ti，22527 MiB，SM 7.5；驱动 560.94；CUDA 12.6；TensorRT 10.3.0；Windows 10 19045。</span><span class="en">RTX 2080 Ti, 22527 MiB, SM 7.5; driver 560.94; CUDA 12.6; TensorRT 10.3.0; Windows 10 19045.</span></p>
+          </article>
+          <article class="condition-card" data-reveal style="--reveal-delay: 70ms">
+            <h3><span class="zh">测量协议</span><span class="en">Protocol</span></h3>
+            <p><span class="zh">预热 100 帧后，每方案测 5 轮 × 1000 帧，每轮独立进程；结果为 5 轮均值的算术平均，标准差按轮均值计算。</span><span class="en">After 100 warmup frames: 5 rounds × 1000 frames per scheme, one fresh process per round. The result is the mean of 5 round means; SD is across round means.</span></p>
+          </article>
+          <article class="condition-card" data-reveal style="--reveal-delay: 140ms">
+            <h3><span class="zh">统计范围</span><span class="en">Scope</span></h3>
+            <p><span class="zh">端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；TensorRT-YOLO 使用默认 CUDA Graph 路径。</span><span class="en">End-to-end single-frame latency = preprocessing + inference + postprocessing; image decoding and rendering excluded. TensorRT-YOLO uses its default CUDA Graph path.</span></p>
+          </article>
+        </div>
+        <p class="benchmark-note">
+          <span class="zh">所有数字均由基准脚本生成，可追溯至原始结果。结果随硬件、驱动与软件版本变化。</span>
+          <span class="en">Every number is generated by the benchmark scripts and traces to raw results. Results vary with hardware, driver, and software versions.</span>
+        </p>
       </div>
     </section>
 
@@ -113,13 +204,13 @@ result = model.predict(image)</code></pre>
       </div>
     </section>
 
-    <section class="chapter" id="fastest">
+    <section class="chapter" id="pro-performance">
       <div class="wrap">
         <div data-reveal>
           <div class="pillar-icon pillar-icon-speed" aria-hidden="true">
             <svg class="icon icon-lg" viewBox="0 0 24 24"><use href="assets/icons.svg#zap"></use></svg>
           </div>
-          <p class="kicker kicker-nvidia"><span class="zh">极致速度</span><span class="en">Fastest</span></p>
+          <p class="kicker kicker-nvidia"><span class="zh">专业版性能</span><span class="en">Pro performance</span></p>
           <h2><span class="zh">专业版，同卡更快</span><span class="en">Pro. Faster on the same GPU.</span></h2>
           <p class="section-lead">
             <span class="zh">同一台 RTX 3080、YOLO11n FP16。社区版（同步）已经很快；专业版（双帧流水线）把 Detect 和 Segment 再往前推。</span>
