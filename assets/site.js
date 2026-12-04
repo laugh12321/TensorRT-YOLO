@@ -103,37 +103,6 @@
     pre.appendChild(btn);
   });
 
-  var motionPictures = document.querySelectorAll(".benchmark-motion");
-  var motionButton = document.querySelector(".motion-toggle");
-  var motionPlaying = false;
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function setMotion(playing) {
-    motionPlaying = playing;
-    motionPictures.forEach(function (picture) {
-      var img = picture.querySelector("img");
-      img.src = playing ? picture.getAttribute("data-gif") : picture.getAttribute("data-png");
-    });
-    if (motionButton) {
-      motionButton.hidden = reduce;
-      motionButton.setAttribute("aria-pressed", playing ? "true" : "false");
-      motionButton.setAttribute("aria-label", isEn() ? (playing ? "Pause the benchmark animation" : "Play the benchmark animation") : (playing ? "暂停基准对比动画" : "播放基准对比动画"));
-      motionButton.replaceChildren();
-      var zh = document.createElement("span");
-      zh.className = "zh";
-      zh.textContent = playing ? "暂停动画" : "播放动画";
-      var en = document.createElement("span");
-      en.className = "en";
-      en.textContent = playing ? "Pause animation" : "Play animation";
-      motionButton.append(zh, document.createTextNode(" "), en);
-    }
-  }
-  if (motionPictures.length && motionButton && !reduce) {
-    setMotion(true);
-    motionButton.addEventListener("click", function () { setMotion(!motionPlaying); });
-  }
-  document.addEventListener("trtyolo:languagechange", setMotion.bind(null, motionPlaying));
-
   var scrolled = false;
   function onScroll() {
     var next = window.scrollY > 8;

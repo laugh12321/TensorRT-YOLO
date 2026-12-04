@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Detect throughput ladder from Ultralytics to Professional dual-frame</title>
+  <desc id="desc">Measured wall-clock Detect QPS for four TensorRT deployment paths: Ultralytics engine, TensorRT-Alpha, Community, and Professional dual-frame.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
+    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="1" stop-color="#76B900"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="1" stop-color="#9af0ff"/></linearGradient>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.pulse{animation:pulse 2.4s ease-in-out infinite}
+      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="440" rx="24" fill="url(#bg)"/>
+  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="48" fill="#f5f5f7" font-size="27" font-weight="800">YOLO11n Detect end-to-end throughput</text>
+  <text x="48" y="76" fill="#86868b" font-size="14">Preprocess + inference + postprocess · FP16 · batch = 1 · 640 × 640 · higher is better</text>
+
+  <text x="48" y="140" fill="#f5f5f7" font-size="12" font-weight="650">Ultralytics (TensorRT engine)</text>
+  <rect x="370" y="118" width="570" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar" x="370" y="118" width="264.1" height="34" rx="9" fill="url(#baseline)"/>
+  <text x="624.1" y="140" text-anchor="end" fill="#fff" font-size="13" font-weight="700">513.6 qps</text>
+  <rect x="968" y="116" width="112" height="36" rx="18" fill="#86868b" fill-opacity=".16" stroke="#86868b" stroke-opacity=".4"/>
+  <text x="1024.0" y="140" text-anchor="middle" fill="#86868b" font-size="14" font-weight="800">baseline</text>
+  <text x="48" y="194" fill="#f5f5f7" font-size="12" font-weight="650">TensorRT-Alpha</text>
+  <rect x="370" y="172" width="570" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d1" x="370" y="172" width="270.8" height="34" rx="9" fill="url(#alpha)"/>
+  <text x="630.8" y="194" text-anchor="end" fill="#fff" font-size="13" font-weight="700">526.6 qps</text>
+  <rect x="968" y="170" width="112" height="36" rx="18" fill="#76B900" fill-opacity=".16" stroke="#76B900" stroke-opacity=".4"/>
+  <text x="1024.0" y="194" text-anchor="middle" fill="#76B900" font-size="14" font-weight="800">+2.5%</text>
+  <text x="48" y="248" fill="#f5f5f7" font-size="12" font-weight="650">TensorRT-YOLO Community</text>
+  <rect x="370" y="226" width="570" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d2" x="370" y="226" width="483.0" height="34" rx="9" fill="url(#community)"/>
+  <text x="843.0" y="248" text-anchor="end" fill="#fff" font-size="13" font-weight="700">939.5 qps</text>
+  <rect x="968" y="224" width="112" height="36" rx="18" fill="#0074d9" fill-opacity=".16" stroke="#3dd3ff" stroke-opacity=".4"/>
+  <text x="1024.0" y="248" text-anchor="middle" fill="#3dd3ff" font-size="14" font-weight="800">+82.9%</text>
+  <text x="48" y="302" fill="#f5f5f7" font-size="12" font-weight="650">TensorRT-YOLO Professional (dual-frame)</text>
+  <rect x="370" y="280" width="570" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar d3" x="370" y="280" width="570.0" height="34" rx="9" fill="url(#pro)"/>
+  <text x="930.0" y="302" text-anchor="end" fill="#fff" font-size="13" font-weight="700">1108.7 qps</text>
+  <rect x="968" y="278" width="112" height="36" rx="18" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
+  <text x="1024.0" y="302" text-anchor="middle" fill="#9af0ff" font-size="14" font-weight="800">+115.9%</text>
+
+  <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
+  <text x="48" y="378" fill="#86868b" font-size="12">Warmup 100 · 5 rounds × 1000 frames · mean QPS · RTX 3080 · all TensorRT engines</text>
+  <text x="48" y="400" fill="#5f5f64" font-size="11">Ultralytics is official engine export + predict, not .pt. Last bar is Professional dual-frame; numbers match the table below.</text>
+  <circle class="pulse d3" cx="1147" cy="395" r="5" fill="#76B900"/>
+</svg>

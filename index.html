@@ -52,10 +52,10 @@
             <a class="btn btn-primary" href="docs/"><span class="zh">开始使用</span><span class="en">Get started</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg></a>
             <a class="btn btn-ghost" href="pro/"><span class="zh">看专业版</span><span class="en">See Pro</span></a>
           </div>
-          <a class="hero-evidence" href="#benchmark" data-zh-aria="查看 YOLO11n 三方案基准：TensorRT-YOLO 端到端延迟降低 47.4%" data-en-aria="View the three-scheme YOLO11n benchmark: TensorRT-YOLO has 47.4% lower end-to-end latency" aria-label="查看 YOLO11n 三方案基准：TensorRT-YOLO 端到端延迟降低 47.4%">
-            <span><strong>47.4%</strong><span class="zh">端到端延迟降低</span><span class="en">lower end-to-end latency</span></span>
-            <span><strong>1.69 <small>ms</small></strong><span class="zh">平均延迟</span><span class="en">mean latency</span></span>
-            <span><strong>592.8</strong><span class="zh">平均 QPS</span><span class="en">mean QPS</span></span>
+          <a class="hero-evidence" href="#benchmark" data-zh-aria="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +82.9%" data-en-aria="View the four-scheme YOLO11n benchmark: Community is +82.9% QPS vs Ultralytics" aria-label="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +82.9%">
+            <span><strong>+82.9%</strong><span class="zh">相对基线 QPS</span><span class="en">QPS vs baseline</span></span>
+            <span><strong>1.07 <small>ms</small></strong><span class="zh">平均延迟</span><span class="en">mean latency</span></span>
+            <span><strong>939.5</strong><span class="zh">平均 QPS</span><span class="en">mean QPS</span></span>
           </a>
         </div>
         <div class="hero-panel" data-reveal style="--reveal-delay: 80ms">
@@ -91,27 +91,21 @@ result = model.predict(image)</code></pre>
         </div>
 
         <div class="benchmark-visual" data-reveal>
-          <picture class="zh benchmark-motion" data-png="assets/readme/benchmark-compare.zh.png" data-gif="assets/readme/benchmark-compare.zh.gif">
-            <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/benchmark-compare.zh.png">
-            <img src="assets/readme/benchmark-compare.zh.png" data-zh-alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" data-en-alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" width="1200" height="630" loading="lazy" decoding="async">
-          </picture>
-          <picture class="en benchmark-motion" data-png="assets/readme/benchmark-compare.en.png" data-gif="assets/readme/benchmark-compare.en.gif">
-            <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/benchmark-compare.en.png">
-            <img src="assets/readme/benchmark-compare.en.png" data-zh-alt="Ultralytics、TensorRT-Alpha 与 TensorRT-YOLO 的端到端延迟和 QPS 对比动图" data-en-alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" alt="Animated end-to-end latency and QPS comparison of Ultralytics, TensorRT-Alpha, and TensorRT-YOLO" width="1200" height="630" loading="lazy" decoding="async">
-          </picture>
-          <button type="button" class="motion-toggle" hidden data-zh-aria="暂停基准对比动画" data-en-aria="Pause the benchmark animation" aria-label="暂停基准对比动画"><span class="zh">暂停动画</span><span class="en">Pause animation</span></button>
+          <img class="zh" src="assets/readme/benchmark-compare.zh.svg" data-zh-alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" data-en-alt="Detect throughput ladder from Ultralytics to Professional dual-frame" alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" width="1200" height="440" loading="lazy" decoding="async">
+          <img class="en" src="assets/readme/benchmark-compare.en.svg" data-zh-alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" data-en-alt="Detect throughput ladder from Ultralytics to Professional dual-frame" alt="Detect throughput ladder from Ultralytics to Professional dual-frame" width="1200" height="440" loading="lazy" decoding="async">
         </div>
         <div class="benchmark-mobile-results" aria-hidden="true">
-          <article><h3>TensorRT-YOLO <span>6.4 8682096</span></h3><p class="mobile-result-value">1.69 <small>ms</small></p><p>592.8 QPS <span>+47.4% (1.90×)</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.004 ms</dd></div></dl></article>
-          <article><h3>TensorRT-Alpha <span>v2.0 f7e92a5</span></h3><p class="mobile-result-value">2.12 <small>ms</small></p><p>471.8 QPS <span>+34.0% (1.51×)</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.050 ms</dd></div></dl></article>
-          <article><h3>Ultralytics <span>8.4.220</span></h3><p class="mobile-result-value">3.21 <small>ms</small></p><p>311.6 QPS <span><span class="zh">基线</span><span class="en">baseline</span></span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.015 ms</dd></div></dl></article>
+          <article><h3>TensorRT-YOLO <span class="zh">社区版</span><span class="en">Community</span> <span>6.4 a011c1b5</span></h3><p class="mobile-result-value">1.07 <small>ms</small></p><p>939.5 QPS <span>+82.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.027 ms</dd></div></dl></article>
+          <article><h3>TensorRT-YOLO <span class="zh">专业版（双帧）</span><span class="en">Professional (dual-frame)</span> <span>d4f3e97</span></h3><p class="mobile-result-value">0.90 <small>ms</small></p><p>1108.7 QPS <span>+115.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.015 ms</dd></div></dl></article>
+          <article><h3>TensorRT-Alpha <span>v2.0 f7e92a5</span></h3><p class="mobile-result-value">1.91 <small>ms</small></p><p>526.6 QPS <span>+2.5%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.129 ms</dd></div></dl></article>
+          <article><h3>Ultralytics <span class="zh">（TensorRT engine）</span><span class="en">(TensorRT engine)</span> <span>8.4.220</span></h3><p class="mobile-result-value">1.95 <small>ms</small></p><p>513.6 QPS <span><span class="zh">基线</span><span class="en">baseline</span></span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.057 ms</dd></div></dl></article>
         </div>
         <p class="benchmark-caption">
-          <span class="zh">动画对比；静态版：<a href="assets/readme/benchmark-compare.zh.png">中文 PNG</a>，<a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">复现脚本与原始结果</a></span>
-          <span class="en">Animated comparison; static frame: <a href="assets/readme/benchmark-compare.en.png">English PNG</a>, <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">scripts and raw results</a></span>
+          <span class="zh">吞吐阶梯图：<a href="assets/readme/benchmark-compare.zh.svg">中文 SVG</a>，<a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">复现脚本与原始结果</a></span>
+          <span class="en">Throughput ladder: <a href="assets/readme/benchmark-compare.en.svg">English SVG</a>, <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">scripts and raw results</a></span>
         </p>
 
-        <div class="table-wrap benchmark-table" tabindex="0" role="region" data-zh-aria="三方案基准对比表，可横向滚动" data-en-aria="Three-scheme benchmark table, horizontally scrollable" aria-label="三方案基准对比表，可横向滚动" data-reveal>
+        <div class="table-wrap benchmark-table" tabindex="0" role="region" data-zh-aria="四方案基准对比表，可横向滚动" data-en-aria="Four-scheme benchmark table, horizontally scrollable" aria-label="四方案基准对比表，可横向滚动" data-reveal>
           <table>
             <thead>
               <tr>
@@ -120,33 +114,41 @@ result = model.predict(image)</code></pre>
                 <th><span class="zh">平均延迟 (ms)</span><span class="en">Mean latency (ms)</span></th>
                 <th><span class="zh">平均 QPS</span><span class="en">Mean QPS</span></th>
                 <th><span class="zh">标准差 (ms)</span><span class="en">SD (ms)</span></th>
-                <th><span class="zh">延迟降低幅度</span><span class="en">Latency improvement</span></th>
+                <th><span class="zh">相对基线 QPS</span><span class="en">QPS vs baseline</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Ultralytics</td>
+                <td><span class="zh">Ultralytics（TensorRT engine）</span><span class="en">Ultralytics (TensorRT engine)</span></td>
                 <td>8.4.220</td>
-                <td>3.21</td>
-                <td>311.6</td>
-                <td>0.015</td>
+                <td>1.95</td>
+                <td>513.6</td>
+                <td>0.057</td>
                 <td><span class="zh">基线</span><span class="en">baseline</span></td>
               </tr>
               <tr>
                 <td>TensorRT-Alpha</td>
                 <td>v2.0 f7e92a5</td>
-                <td>2.12</td>
-                <td>471.8</td>
-                <td>0.050</td>
-                <td>+34.0% (1.51×)</td>
+                <td>1.91</td>
+                <td>526.6</td>
+                <td>0.129</td>
+                <td>+2.5%</td>
               </tr>
               <tr>
-                <td>TensorRT-YOLO</td>
-                <td>6.4 8682096</td>
-                <td>1.69</td>
-                <td>592.8</td>
-                <td>0.004</td>
-                <td>+47.4% (1.90×)</td>
+                <td><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></td>
+                <td>6.4 a011c1b5</td>
+                <td>1.07</td>
+                <td>939.5</td>
+                <td>0.027</td>
+                <td>+82.9%</td>
+              </tr>
+              <tr>
+                <td><span class="zh">TensorRT-YOLO 专业版（双帧）</span><span class="en">TensorRT-YOLO Professional (dual-frame)</span></td>
+                <td>d4f3e97</td>
+                <td>0.90</td>
+                <td>1108.7</td>
+                <td>0.015</td>
+                <td>+115.9%</td>
               </tr>
             </tbody>
           </table>
@@ -155,7 +157,7 @@ result = model.predict(image)</code></pre>
         <div class="benchmark-conditions">
           <article class="condition-card" data-reveal>
             <h3><span class="zh">测试条件</span><span class="en">Setup</span></h3>
-            <p><span class="zh">RTX 2080 Ti，22527 MiB，SM 7.5；驱动 560.94；CUDA 12.6；TensorRT 10.3.0；Windows 10 19045。</span><span class="en">RTX 2080 Ti, 22527 MiB, SM 7.5; driver 560.94; CUDA 12.6; TensorRT 10.3.0; Windows 10 19045.</span></p>
+            <p><span class="zh">RTX 3080，10240 MiB，SM 8.6；CUDA 12.6.20；TensorRT 10.3.0；Linux container；YOLO11n Detect，FP16，batch 1，640×640。</span><span class="en">RTX 3080, 10240 MiB, SM 8.6; CUDA 12.6.20; TensorRT 10.3.0; Linux container; YOLO11n Detect, FP16, batch 1, 640×640.</span></p>
           </article>
           <article class="condition-card" data-reveal style="--reveal-delay: 70ms">
             <h3><span class="zh">测量协议</span><span class="en">Protocol</span></h3>
@@ -163,12 +165,12 @@ result = model.predict(image)</code></pre>
           </article>
           <article class="condition-card" data-reveal style="--reveal-delay: 140ms">
             <h3><span class="zh">统计范围</span><span class="en">Scope</span></h3>
-            <p><span class="zh">端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；TensorRT-YOLO 使用默认 CUDA Graph 路径。</span><span class="en">End-to-end single-frame latency = preprocessing + inference + postprocessing; image decoding and rendering excluded. TensorRT-YOLO uses its default CUDA Graph path.</span></p>
+            <p><span class="zh">端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；各方均为 TensorRT engine 推理（非 PyTorch <code>.pt</code>）；社区版与专业版使用 CUDA Graph。C++ 与 Python 测量边界略有差异。</span><span class="en">End-to-end single-frame latency = preprocessing + inference + postprocessing; image decoding and rendering excluded; every scheme uses TensorRT engine inference (not PyTorch <code>.pt</code>); Community and Professional use CUDA Graph. Timing boundaries differ slightly between the C++ and Python harnesses.</span></p>
           </article>
         </div>
         <p class="benchmark-note">
-          <span class="zh">所有数字均由基准脚本生成，可追溯至原始结果。结果随硬件、驱动与软件版本变化。</span>
-          <span class="en">Every number is generated by the benchmark scripts and traces to raw results. Results vary with hardware, driver, and software versions.</span>
+          <span class="zh">所有数字均可追溯至 <code>benchmarks/throughput-summary.json</code>。结果随硬件、驱动与软件版本变化。</span>
+          <span class="en">Every number traces to <code>benchmarks/throughput-summary.json</code>. Results vary with hardware, driver, and software versions.</span>
         </p>
       </div>
     </section>
@@ -219,12 +221,12 @@ result = model.predict(image)</code></pre>
         </div>
         <div class="speed-stats">
           <a class="speed-stat" href="pro/" data-reveal style="--reveal-delay: 70ms">
-            <div class="num" data-count="26.2" data-prefix="+" data-suffix="%">+26.2%</div>
-            <div class="label">Detect，877.7 → 1107.5 qps</div>
+            <div class="num" data-count="18.0" data-prefix="+" data-suffix="%">+18.0%</div>
+            <div class="label">Detect，939.5 → 1108.7 qps</div>
           </a>
           <a class="speed-stat" href="pro/" data-reveal style="--reveal-delay: 140ms">
-            <div class="num" data-count="20.1" data-prefix="+" data-suffix="%">+20.1%</div>
-            <div class="label">Segment，273.1 → 328.1 qps</div>
+            <div class="num" data-count="21.5" data-prefix="+" data-suffix="%">+21.5%</div>
+            <div class="label">Segment，261.9 → 318.3 qps</div>
           </a>
         </div>
         <a class="chapter-link" href="pro/" data-reveal>
@@ -295,7 +297,7 @@ result = model.predict(image)</code></pre>
               <span class="en">Same tasks, cleaner sessions. Source is not in the public repo.</span>
             </p>
             <ul>
-              <li><span class="zh">Detect +26.2% / Segment +20.1% 吞吐（社区同步 → 专业双帧流水线）</span><span class="en">Detect +26.2% / Segment +20.1% throughput (Community sync → Pro dual-frame pipeline)</span></li>
+              <li><span class="zh">Detect +18.0% / Segment +21.5% 吞吐（社区同步 → 专业双帧流水线）</span><span class="en">Detect +18.0% / Segment +21.5% throughput (Community sync → Pro dual-frame pipeline)</span></li>
               <li><span class="zh">双帧流水线 + 多模型 Ensemble</span><span class="en">Dual-frame pipeline + multi-model Ensemble</span></li>
               <li><span class="zh">统一后处理插件，TensorRT ≥ 10</span><span class="en">Unified post-process plugin, TensorRT ≥ 10</span></li>
               <li><span class="zh">加载一次，多次开推理会话</span><span class="en">Load once, open many infer sessions</span></li>

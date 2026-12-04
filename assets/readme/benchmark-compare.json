@@ -1,0 +1,58 @@
+{
+  "ladder_detect": {
+    "ultralytics": {
+      "qps": 513.5929414059641,
+      "mean_ms": 1.9487092388000746,
+      "delta_vs_ultra": 0.0,
+      "delta_vs_community": null
+    },
+    "tensorrt-alpha": {
+      "qps": 526.6348186,
+      "mean_ms": 1.907468706,
+      "delta_vs_ultra": 2.5393412063517973,
+      "delta_vs_community": null
+    },
+    "community": {
+      "qps": 939.4713399999999,
+      "mean_ms": 1.0651319263962507,
+      "delta_vs_ultra": 82.92138856663233,
+      "delta_vs_community": 0.0
+    },
+    "pro": {
+      "qps": 1108.6645,
+      "mean_ms": 0.9022352888770948,
+      "delta_vs_ultra": 115.8644347729982,
+      "delta_vs_community": 18.00940090412979
+    }
+  },
+  "upgrade": {
+    "detect": {
+      "community": {
+        "qps": 939.4713399999999,
+        "mean_ms": 1.0651319263962507,
+        "delta_vs_ultra": 82.92138856663233,
+        "delta_vs_community": 0.0
+      },
+      "pro": {
+        "qps": 1108.6645,
+        "mean_ms": 0.9022352888770948,
+        "delta_vs_ultra": 115.8644347729982,
+        "delta_vs_community": 18.00940090412979
+      }
+    },
+    "segment": {
+      "community": {
+        "qps": 261.9209,
+        "mean_ms": 3.8185710560806894,
+        "delta_vs_ultra": 53.957953442664476,
+        "delta_vs_community": 0.0
+      },
+      "pro": {
+        "qps": 318.31362,
+        "mean_ms": 3.1417630510743635,
+        "delta_vs_ultra": 87.10577692778998,
+        "delta_vs_community": 21.530439151667547
+      }
+    }
+  }
+}
