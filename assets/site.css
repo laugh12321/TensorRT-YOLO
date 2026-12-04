@@ -621,15 +621,13 @@ html:not([lang="en"]) .en { display: none !important; }
 
 .benchmark-visual {
   max-width: 1040px;
-  margin: 0 auto;
+  margin: 0 auto var(--space-32);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-18);
   background: var(--surface-deep);
   box-shadow: var(--shadow-card);
 }
-
-.benchmark-visual picture { display: block; }
 
 .benchmark-visual img {
   display: block;
@@ -1365,7 +1363,6 @@ p { max-width: 75ch; text-wrap: pretty; }
 .hero-panel, .edition-card, .install-panel, .stat, .speed-stat, .api-panel { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .speed-stat:hover, .edition-card:hover, .api-panel:hover, .stat:hover { transform: none; }
 .benchmark-visual { position: relative; box-shadow: var(--shadow-deep); }
-.motion-toggle { position: absolute; right: var(--space-12); bottom: var(--space-12); min-height: 44px; padding: var(--space-8) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-999); background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-14); cursor: pointer; }
 .benchmark-mobile-results { display: none; }
 .benchmark-conditions { border-top: 1px solid var(--line); gap: 0; }
 .condition-card { padding: var(--space-20); border: 0; border-radius: 0; background: transparent; }
@@ -1376,7 +1373,7 @@ p { max-width: 75ch; text-wrap: pretty; }
 .benchmark-table table { min-width: 760px; }
 .support-table { min-width: 860px; }
 .benchmark-table th:first-child, .benchmark-table td:first-child, .support-table th:first-child, .support-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
-.note { border-left: 0; border-top: 1px solid var(--line); padding: var(--space-16) 0 0; }
+.note { max-width: none; width: 100%; border-left: 0; border-top: 1px solid var(--line); padding: var(--space-16) 0 0; }
 pre { color: var(--code-text); max-width: 100%; }
 pre[data-lang]::before, .footer h3 { letter-spacing: normal; text-transform: none; }
 .footer h3 { font-size: var(--text-14); }

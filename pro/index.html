@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
   <title data-zh="专业版，TensorRT-YOLO" data-en="Pro, TensorRT-YOLO">Pro, TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版Detect 吞吐 +26.2%（Detect），支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers up to +26.2% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet." content="TensorRT-YOLO Pro delivers up to +26.2% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet.">
+  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +18.0%，支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers +18.0% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet." content="TensorRT-YOLO Pro delivers +18.0% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -49,14 +49,14 @@
   <main class="wrap page">
     <section class="stats">
       <article class="stat" data-reveal>
-        <div class="num" data-count="26.2" data-prefix="+" data-suffix="%">+26.2%</div>
+        <div class="num" data-count="18.0" data-prefix="+" data-suffix="%">+18.0%</div>
         <div class="label">
           <span class="zh">Detect 墙钟吞吐，社区（同步）→ 专业（双帧流水线）</span>
           <span class="en">Detect wall-clock throughput, Community (sync) → Pro (dual-frame pipeline)</span>
         </div>
       </article>
       <article class="stat" data-reveal style="--reveal-delay: 70ms">
-        <div class="num" data-count="20.1" data-prefix="+" data-suffix="%">+20.1%</div>
+        <div class="num" data-count="21.5" data-prefix="+" data-suffix="%">+21.5%</div>
         <div class="label">
           <span class="zh">Segment 墙钟吞吐，社区（同步）→ 专业（双帧流水线）</span>
           <span class="en">Segment wall-clock throughput, Community (sync) → Pro (dual-frame pipeline)</span>
@@ -64,12 +64,8 @@
       </article>
     </section>
     <p class="note">
-      <span class="zh">条件：YOLO11n FP16，RTX 3080，batch=1，dummy 640×640，C++。warmup 100 次、iterations 1000，每组 3 次取墙钟吞吐中位数。<br>社区版同步 <code>predict()</code>；专业版 <code>submit</code>/<code>dequeue</code>，含同步与双帧流水线。只测了 Detect / Segment。</span>
-      <span class="en">Setup: YOLO11n FP16, RTX 3080, batch=1, dummy 640×640, C++. warmup=100, iterations=1000, median of 3 wall-clock runs.<br>Community uses synchronous <code>predict()</code>; Pro uses <code>submit</code>/<code>dequeue</code>, both sync and dual-frame pipeline. Only Detect / Segment were measured.</span>
-    </p>
-    <p class="note">
-      <span class="zh">本页是专业版相对社区版的独立测试，与<a href="../#benchmark">首页三方案端到端实测</a>的硬件和协议不同，不直接横向比较。</span>
-      <span class="en">This is a separate Pro-vs-Community test. Its hardware and protocol differ from the <a href="../#benchmark">three-scheme end-to-end benchmark</a> on the home page, so the results are not directly comparable.</span>
+      <span class="zh">条件与<a href="../#benchmark">首页四方案端到端实测</a>相同：YOLO11n FP16，RTX 3080，batch=1，640×640；预热 100 帧后 5 轮 × 1000 帧取均值。<br>社区版同步 <code>predict()</code>；专业版 <code>submit</code>/<code>dequeue</code>，含同步与双帧流水线。下表补充 Detect / Segment 档位细节。</span>
+      <span class="en">Same setup as the <a href="../#benchmark">four-scheme end-to-end benchmark</a> on the home page: YOLO11n FP16, RTX 3080, batch=1, 640×640; 100 warmup frames, then 5 rounds × 1000 frames (mean of round means).<br>Community uses synchronous <code>predict()</code>; Pro uses <code>submit</code>/<code>dequeue</code>, both sync and dual-frame pipeline. The table below adds Detect / Segment tier detail.</span>
     </p>
 
     <h2 class="compare-title"><span class="zh">吞吐对比</span><span class="en">Throughput</span></h2>
@@ -87,17 +83,17 @@
       <tbody>
         <tr>
           <td>Detect</td>
-          <td>877.7 qps（1.139 ms）</td>
-          <td><strong class="accent-blue">1022.9 qps（0.978 ms）</strong></td>
-          <td><strong class="pro-text">1107.5 qps（0.903 ms）</strong></td>
-          <td><strong class="pro-text">+26.2%</strong></td>
+          <td>939.5 qps（1.0651 ms）</td>
+          <td><strong class="accent-blue">1037.8 qps（0.9637 ms）</strong></td>
+          <td><strong class="pro-text">1108.7 qps（0.9022 ms）</strong></td>
+          <td><strong class="pro-text">+18.0%</strong></td>
         </tr>
         <tr>
           <td>Segment</td>
-          <td>273.1 qps（3.661 ms）</td>
-          <td><strong class="accent-blue">321.5 qps（3.111 ms）</strong></td>
-          <td><strong class="pro-text">328.1 qps（3.048 ms）</strong></td>
-          <td><strong class="pro-text">+20.1%</strong></td>
+          <td>261.9 qps（3.8186 ms）</td>
+          <td><strong class="accent-blue">308.7 qps（3.2398 ms）</strong></td>
+          <td><strong class="pro-text">318.3 qps（3.1418 ms）</strong></td>
+          <td><strong class="pro-text">+21.5%</strong></td>
         </tr>
       </tbody>
       </table>
@@ -164,8 +160,8 @@
           </td>
           <td>
             <span class="pro-text">
-              <span class="zh">可配置 in-flight 深度；推荐双帧流水线，Detect +8.3% 吞吐</span>
-              <span class="en">Configurable in-flight depth; dual-frame pipeline recommended, Detect +8.3% throughput</span>
+              <span class="zh">可配置 in-flight 深度；推荐双帧流水线，Detect +6.8% 吞吐</span>
+              <span class="en">Configurable in-flight depth; dual-frame pipeline recommended, Detect +6.8% throughput</span>
             </span>
           </td>
         </tr>
