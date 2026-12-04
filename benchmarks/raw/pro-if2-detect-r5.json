@@ -1,0 +1,1 @@
+{"scheme":"trtyolo-pro","task":"detect","round":5,"rc":0,"qps":1078.2136,"in_flight":2,"cuda_graph":"yes","gpu_mean_ms":0.9257,"inputs":"raw-bgr 640x640 v=114"}

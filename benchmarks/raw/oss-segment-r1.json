@@ -1,0 +1,1 @@
+{"scheme":"tensorrt-yolo","task":"segment","round":1,"rc":0,"qps":266.6928,"gpu_mean_ms":3.72579,"inputs":"internal dummy 640x640 v=114"}

@@ -1,0 +1,1 @@
+{"scheme": "tensorrt-alpha", "task": "segment", "round": 1, "rc": 0, "qps": 405.889168, "mean_ms": 2.46372675, "sd_ms": 0.716781042, "inputs": "raw-bgr 640x640 v=114"}

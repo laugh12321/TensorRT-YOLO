@@ -1,300 +1,347 @@
-"""Render the bilingual benchmark GIF and static PNG from measured results.
+"""Render bilingual README benchmark SVGs from throughput-summary.json.
 
-Reads benchmarks/results/summary.json (+ export.json/environment.json) and
-writes assets/readme/benchmark-compare.{en,zh}.gif|png. The first GIF frame is
-the completed chart so the image stays readable when animation is not played.
+1. benchmark-compare.{en,zh}.svg — Detect ladder:
+   Ultralytics → Alpha → Community → Professional dual-frame
+2. performance.{en,zh}.svg — Community → Professional dual-frame
+   for Detect and Segment (kept for optional edition detail)
 """
 
+from __future__ import annotations
+
 import json
-import math
-import re
 import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
-from PIL import Image, ImageDraw, ImageFont
+BENCHMARKS = Path(__file__).resolve().parents[1]
+SUMMARY = BENCHMARKS / "throughput-summary.json"
+ASSETS = BENCHMARKS.parent / "assets" / "readme"
 
-from common import LABELS, RESULTS_DIR, SCHEMES, read_json
+W = 1200
+TASKS = ("detect", "segment")
+LADDER = ("ultralytics", "tensorrt-alpha", "community", "pro")
+UPGRADE = ("community", "pro")
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets" / "readme"
-W, H = 1200, 630
-S = 2
-FPS = 15
-
-BG_TOP = (18, 18, 20)
-BG_BOTTOM = (0, 0, 0)
-CARD_BG = (23, 24, 27)
-CARD_BORDER = (43, 45, 51)
-TEXT = (245, 245, 247)
-MUTED = (134, 134, 139)
-FAINT = (91, 94, 102)
-ACCENTS = {
-    "ultralytics": (61, 211, 255),
-    "tensorrt-alpha": (118, 185, 0),
-    "tensorrt-yolo": (75, 141, 255),
+# Layout — ladder
+LADDER_H = 440
+LADDER_BAR_H = 34
+LADDER_BAR_GAP = 20
+LADDER_BADGE_W = 112
+LADDER_BADGE_H = 36
+LADDER_Y0 = 118
+# Left labels match the README table; EN names are longer so the track shifts right.
+LADDER_LAYOUT = {
+    "zh": {"track_x": 300, "track_w": 640, "badge_x": 968},
+    "en": {"track_x": 370, "track_w": 570, "badge_x": 968},
 }
 
-FONT_DIR = Path(r"C:\Windows\Fonts")
-LATIN = {
-    "bold": FONT_DIR / "segoeuib.ttf",
-    "semibold": FONT_DIR / "seguisb.ttf",
-    "regular": FONT_DIR / "segoeui.ttf",
-    "mono": FONT_DIR / "consola.ttf",
-    "mono_bold": FONT_DIR / "consolab.ttf",
-}
-CJK = {
-    "bold": FONT_DIR / "msyhbd.ttc",
-    "regular": FONT_DIR / "msyh.ttc",
-}
+# Layout — upgrade (two task groups)
+UPGRADE_H = 430
+UPGRADE_TRACK_X = 190
+UPGRADE_TRACK_W = 760
+UPGRADE_BAR_H = 28
+UPGRADE_BAR_GAP = 12
+UPGRADE_BADGE_X = 1056
+UPGRADE_BADGE_W = 100
+UPGRADE_BADGE_H = 40
 
-TEXT_STRINGS = {
+# Ladder left labels — keep in sync with README performance table scheme column.
+LABELS = {
     "en": {
-        "title": "YOLO11n end-to-end inference latency",
-        "subtitle": "Preprocess + inference + postprocess, FP16, batch 1, 640×640",
-        "qps": "qps",
-        "e2e": "end-to-end",
-        "baseline": "baseline",
-        "delta_lat": "{:+.1f}% lower latency",
-        "pre": "Preprocess",
-        "infer": "Inference",
-        "post": "Postprocess",
-        "gpu": "GPU pipeline",
-        "cpu": "CPU wall",
-        "merged": "Official profiler reports GPU / CPU split; stages merged.",
-        "footer": "RTX 2080 Ti · 5 rounds × 1000 frames · warmup 100",
-        "note": "Results vary with hardware and software versions.",
-        "missing": "not available in this run",
+        "ultralytics": "Ultralytics (TensorRT engine)",
+        "tensorrt-alpha": "TensorRT-Alpha",
+        "community": "TensorRT-YOLO Community",
+        "pro": "TensorRT-YOLO Professional (dual-frame)",
     },
     "zh": {
-        "title": "YOLO11n 端到端推理延迟对比",
-        "subtitle": "预处理 + 推理 + 后处理，FP16，batch 1，640×640",
-        "qps": "qps",
-        "e2e": "端到端",
-        "baseline": "基线",
-        "delta_lat": "延迟降低 {:+.1f}%",
-        "pre": "预处理",
-        "infer": "推理",
-        "post": "后处理",
-        "gpu": "GPU 流水线",
-        "cpu": "CPU 墙钟",
-        "merged": "官方 profiler 仅提供 GPU / CPU 拆分，各阶段合并。",
-        "footer": "RTX 2080 Ti · 5 轮 × 1000 帧 · 预热 100 次",
-        "note": "结果随硬件和软件版本变化。",
-        "missing": "本次未完成测量",
+        "ultralytics": "Ultralytics（TensorRT engine）",
+        "tensorrt-alpha": "TensorRT-Alpha",
+        "community": "TensorRT-YOLO 社区版",
+        "pro": "TensorRT-YOLO 专业版（双帧）",
     },
 }
+# Compact names for the optional Community → Professional legend only.
+LEGEND_LABELS = {
+    "en": {
+        "community": "Community 6.4",
+        "pro": "Professional · dual-frame",
+    },
+    "zh": {
+        "community": "社区版 6.4",
+        "pro": "专业版 · 双帧流水线",
+    },
+}
+FILLS = {
+    "ultralytics": "url(#baseline)",
+    "tensorrt-alpha": "url(#alpha)",
+    "community": "url(#community)",
+    "pro": "url(#pro)",
+}
+# End-stops used for legend dots / badge strokes — keep community navy vs pro cyan distinct.
+DOTS = {
+    "ultralytics": "#86868b",
+    "tensorrt-alpha": "#76B900",
+    "community": "#3dd3ff",
+    "pro": "#9af0ff",
+}
+BADGE_FILL = {
+    "ultralytics": "#86868b",
+    "tensorrt-alpha": "#76B900",
+    "community": "#0074d9",
+    "pro": "#00b7e8",
+}
 
-
-def font(lang, role, size):
-    path = CJK[role] if lang == "zh" and role in CJK else LATIN[role]
-    if path.suffix == ".ttc":
-        return ImageFont.truetype(str(path), size * S, index=0)
-    return ImageFont.truetype(str(path), size * S)
-
-
-CJK_RE = re.compile(r"[\u4e00-\u9fff]")
-
-
-class Canvas:
-    def __init__(self):
-        self.img = Image.new("RGB", (W * S, H * S), BG_BOTTOM)
-        self.draw = ImageDraw.Draw(self.img)
-        for y in range(H * S):
-            t = y / (H * S - 1)
-            color = tuple(int(BG_TOP[i] + (BG_BOTTOM[i] - BG_TOP[i]) * t) for i in range(3))
-            self.draw.line([(0, y), (W * S, y)], fill=color)
-        self.draw = ImageDraw.Draw(self.img)
-
-    def round_rect(self, x, y, w, h, r, fill, outline=None, width=1):
-        self.draw.rounded_rectangle(
-            [x * S, y * S, (x + w) * S, (y + h) * S],
-            radius=r * S, fill=fill, outline=outline, width=width * S,
-        )
-
-    def text(self, x, y, s, size, color, lang, role="regular", anchor="la"):
-        if lang == "zh" and CJK_RE.search(s) and role not in CJK:
-            role = "bold" if role in ("bold", "semibold", "mono_bold") else "regular"
-        self.draw.text((x * S, y * S), s, font=font(lang, role, size), fill=color, anchor=anchor)
-
-    def bar(self, x, y, w, h, fill, progress=1.0, track=(38, 40, 46)):
-        self.draw.rounded_rectangle(
-            [x * S, y * S, (x + w) * S, (y + h) * S],
-            radius=h * S / 2, fill=track,
-        )
-        filled = max(0.0, min(1.0, progress)) * w
-        if filled >= 1.0:
-            self.draw.rounded_rectangle(
-                [x * S, y * S, (x + filled) * S, (y + h) * S],
-                radius=h * S / 2, fill=fill,
-            )
-
-    def line(self, x1, y1, x2, y2, color, width=1):
-        self.draw.line([x1 * S, y1 * S, x2 * S, y2 * S], fill=color, width=width * S)
-
-    def out(self):
-        return self.img.resize((W, H), Image.LANCZOS)
+TEXT = {
+    "en": {
+        "ladder_title": "YOLO11n Detect end-to-end throughput",
+        "ladder_subtitle": "Preprocess + inference + postprocess · FP16 · batch = 1 · 640 × 640 · higher is better",
+        "ladder_footer": "Warmup 100 · 5 rounds × 1000 frames · mean QPS · RTX 3080 · all TensorRT engines",
+        "ladder_note": "Ultralytics is official engine export + predict, not .pt. Last bar is Professional dual-frame; numbers match the table below.",
+        "ladder_aria": "Detect throughput ladder from Ultralytics to Professional dual-frame",
+        "ladder_desc": "Measured wall-clock Detect QPS for four TensorRT deployment paths: Ultralytics engine, TensorRT-Alpha, Community, and Professional dual-frame.",
+        "upgrade_title": "Community → Professional throughput",
+        "upgrade_subtitle": "YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · higher is better",
+        "upgrade_detect": "Detect",
+        "upgrade_segment": "Segment",
+        "upgrade_footer": "Warmup 100 · 5 rounds × 1000 frames · mean QPS · CUDA Graph enabled",
+        "upgrade_note": "Gain is Community sync → Professional dual-frame. Results vary by system and workload.",
+        "upgrade_aria": "Community versus Professional Detect and Segment throughput",
+        "upgrade_desc": "Measured wall-clock QPS for Community and Professional dual-frame on Detect and Segment.",
+        "baseline": "baseline",
+        "delta": "{:+.1f}%",
+        "qps_unit": "qps",
+    },
+    "zh": {
+        "ladder_title": "YOLO11n Detect 端到端吞吐",
+        "ladder_subtitle": "预处理 + 推理 + 后处理 · FP16 · batch = 1 · 640 × 640 · 越高越好",
+        "ladder_footer": "预热 100 次 · 5 轮 × 1000 帧 · 平均 QPS · RTX 3080 · 均为 TensorRT engine",
+        "ladder_note": "Ultralytics 为官方 engine 导出 + predict，非 .pt。末档为专业版双帧；数值与下表一致。",
+        "ladder_aria": "从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯",
+        "ladder_desc": "实测四条 TensorRT 部署路径的 Detect 墙钟 QPS：Ultralytics engine、TensorRT-Alpha、社区版与专业版双帧。",
+        "upgrade_title": "社区版 → 专业版吞吐",
+        "upgrade_subtitle": "YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · 越高越好",
+        "upgrade_detect": "目标检测",
+        "upgrade_segment": "实例分割",
+        "upgrade_footer": "预热 100 次 · 5 轮 × 1000 帧 · 平均 QPS · CUDA Graph 开启",
+        "upgrade_note": "提升为社区版同步 → 专业版双帧。性能会随硬件、软件版本与输入变化。",
+        "upgrade_aria": "社区版与专业版 Detect、Segment 吞吐对比",
+        "upgrade_desc": "实测社区版与专业版双帧流水线在检测与分割上的墙钟 QPS。",
+        "baseline": "基线",
+        "delta": "{:+.1f}%",
+        "qps_unit": "qps",
+    },
+}
 
 
 def load_data():
-    summary = read_json(RESULTS_DIR / "summary.json")
-    export = read_json(RESULTS_DIR / "export.json") if (RESULTS_DIR / "export.json").exists() else {}
-    env = read_json(RESULTS_DIR / "environment.json") if (RESULTS_DIR / "environment.json").exists() else {}
-    return summary, export, env
+    raw = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    out = {}
+    for task in TASKS:
+        block = raw[task]
+        ultra_qps = block["ultra"]["mean_qps"]
+        community_qps = block["oss"]["mean_qps"]
+        out[task] = {
+            "ultralytics": {
+                "qps": block["ultra"]["mean_qps"],
+                "mean_ms": block["ultra"]["mean_frame_ms"],
+                "delta_vs_ultra": 0.0,
+                "delta_vs_community": None,
+            },
+            "tensorrt-alpha": {
+                "qps": block["alpha"]["mean_qps"],
+                "mean_ms": block["alpha"]["mean_frame_ms"],
+                "delta_vs_ultra": (block["alpha"]["mean_qps"] / ultra_qps - 1) * 100,
+                "delta_vs_community": None,
+            },
+            "community": {
+                "qps": block["oss"]["mean_qps"],
+                "mean_ms": block["oss"]["mean_frame_ms"],
+                "delta_vs_ultra": (block["oss"]["mean_qps"] / ultra_qps - 1) * 100,
+                "delta_vs_community": 0.0,
+            },
+            "pro": {
+                "qps": block["pro-if2"]["mean_qps"],
+                "mean_ms": block["pro-if2"]["mean_frame_ms"],
+                "delta_vs_ultra": (block["pro-if2"]["mean_qps"] / ultra_qps - 1) * 100,
+                "delta_vs_community": (block["pro-if2"]["mean_qps"] / community_qps - 1) * 100,
+            },
+        }
+    return out
 
 
-def scheme_meta(summary, export, env):
-    versions = {
-        "ultralytics": "Ultralytics " + str(env.get("packages", {}).get("ultralytics", "")),
-        "tensorrt-alpha": "TensorRT-Alpha " + str(env.get("tensorrt_alpha_commit", ""))[:7],
-        "tensorrt-yolo": "TensorRT-YOLO 6.4 " + str(env.get("tensorrt_yolo_commit", ""))[:7],
-    }
-    return versions
+def svg_font(lang: str) -> str:
+    if lang == "zh":
+        return 'Inter,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif'
+    return 'Inter,"Segoe UI",Arial,sans-serif'
 
 
-def stage_rows(scheme, entry, lang):
-    t = TEXT_STRINGS[lang]
-    stages = entry.get("stage_ms", {}) if entry else {}
-    if scheme == "tensorrt-yolo":
-        rows = [
-            (t["gpu"], stages.get("gpu_pipeline")),
-            (t["cpu"], stages.get("cpu_pipeline")),
-        ]
-        return rows, t["merged"]
-    rows = [
-        (t["pre"], stages.get("preprocess")),
-        (t["infer"], stages.get("inference")),
-        (t["post"], stages.get("postprocess")),
-    ]
-    return rows, None
+def defs_block(font: str) -> str:
+    # Community: brand blue. Pro: brighter cyan — keep them separable side by side.
+    return f"""  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
+    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="1" stop-color="#76B900"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="1" stop-color="#9af0ff"/></linearGradient>
+    <style>
+      text{{font-family:{font}}}.bar{{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.22,1,.36,1) both}}.d1{{animation-delay:.12s}}.d2{{animation-delay:.24s}}.d3{{animation-delay:.36s}}.d4{{animation-delay:.48s}}.pulse{{animation:pulse 2.4s ease-in-out infinite}}
+      @keyframes grow{{from{{transform:scaleX(0)}}}}@keyframes pulse{{50%{{opacity:.45}}}}@media(prefers-reduced-motion:reduce){{.bar,.pulse{{animation:none}}}}
+    </style>
+  </defs>"""
 
 
-def draw_frame(summary, versions, lang, progress):
-    """progress maps scheme -> 0..1 for bars/numbers."""
-    t = TEXT_STRINGS[lang]
-    c = Canvas()
+def legend_row(keys: tuple[str, ...], lang: str, y: int = 112, gap: int = 200) -> str:
+    parts = []
+    x = 48
+    for key in keys:
+        label = LEGEND_LABELS[lang].get(key, LABELS[lang][key])
+        parts.append(
+            f'<circle cx="{x + 8}" cy="{y}" r="5" fill="{DOTS[key]}"/>'
+            f'<text x="{x + 22}" y="{y + 5}" fill="#c7c7cb" font-size="12">{escape(label)}</text>'
+        )
+        x += gap
+    return "".join(parts)
 
-    c.text(40, 30, t["title"], 31, TEXT, lang, "bold")
-    c.text(40, 78, t["subtitle"], 14, MUTED, lang)
 
-    card_w, card_h, gap = 360, 392, 20
-    x0 = (W - (card_w * 3 + gap * 2)) / 2
-    y0 = 116
+def bar_width(value: float, maximum: float, track_w: int) -> float:
+    return round(track_w * (value / maximum), 1)
 
-    all_stage_values = []
-    for scheme in SCHEMES:
-        entry = summary["schemes"].get(scheme)
-        if not entry:
-            continue
-        rows, _ = stage_rows(scheme, entry, lang)
-        all_stage_values += [v for _, v in rows if v]
-    max_stage = max(all_stage_values) if all_stage_values else 1.0
 
-    baseline = summary["schemes"].get("ultralytics")
-    for idx, scheme in enumerate(SCHEMES):
-        x = x0 + idx * (card_w + gap)
-        accent = ACCENTS[scheme]
-        c.round_rect(x, y0, card_w, card_h, 18, CARD_BG, CARD_BORDER, 1)
-        c.line(x + 24, y0 + 72, x + card_w - 24, y0 + 72, (36, 38, 44))
-
-        c.text(x + 24, y0 + 22, LABELS[scheme], 21, TEXT, lang, "bold")
-        c.text(x + 24, y0 + 51, versions[scheme], 11, MUTED, lang, "mono")
-
-        entry = summary["schemes"].get(scheme)
-        p = progress.get(scheme, 1.0) if entry else 1.0
-        if not entry:
-            c.text(x + 24, y0 + 110, t["missing"], 13, MUTED, lang)
-            continue
-
-        qps = entry["qps"] * p
-        c.text(x + 24, y0 + 88, f"{qps:,.1f}", 44, TEXT, lang, "mono_bold")
-        qps_w = c.draw.textlength(f"{qps:,.1f}", font=font(lang, "mono_bold", 44)) / S
-        c.text(x + 24 + qps_w + 8, y0 + 114, t["qps"], 13, MUTED, lang, "mono")
-
-        c.text(x + 24, y0 + 150, f"{entry['mean_ms'] * p:.2f} ms {t['e2e']}", 12, MUTED, lang, "mono")
-
-        if scheme == "ultralytics":
-            c.text(x + card_w - 24, y0 + 150, t["baseline"], 11, accent, lang, "semibold", anchor="ra")
+def render_ladder(data: dict, lang: str) -> str:
+    t = TEXT[lang]
+    schemes = data["detect"]
+    font = svg_font(lang)
+    layout = LADDER_LAYOUT[lang]
+    track_x = layout["track_x"]
+    track_w = layout["track_w"]
+    badge_x = layout["badge_x"]
+    maximum = max(schemes[k]["qps"] for k in LADDER)
+    rows = []
+    for index, key in enumerate(LADDER):
+        entry = schemes[key]
+        width = bar_width(entry["qps"], maximum, track_w)
+        y = LADDER_Y0 + index * (LADDER_BAR_H + LADDER_BAR_GAP)
+        delay = f" d{index}" if index else ""
+        value_text = f'{entry["qps"]:.1f} {t["qps_unit"]}'
+        text_x = track_x + max(width - 10, 10)
+        if key == "ultralytics":
+            badge = t["baseline"]
         else:
-            delta = -entry.get("delta_ms_pct", 0.0) * p
-            color = (61, 211, 255) if delta >= 0 else (255, 138, 128)
-            c.text(x + card_w - 24, y0 + 150, t["delta_lat"].format(delta),
-                   11, color, lang, "semibold", anchor="ra")
+            badge = t["delta"].format(entry["delta_vs_ultra"])
+        label_y = y + 22
+        label_size = 12 if lang == "en" else 13
+        rows.append(
+            f"""  <text x="48" y="{label_y}" fill="#f5f5f7" font-size="{label_size}" font-weight="650">{escape(LABELS[lang][key])}</text>
+  <rect x="{track_x}" y="{y}" width="{track_w}" height="{LADDER_BAR_H}" rx="9" fill="#fff" fill-opacity=".045"/>
+  <rect class="bar{delay}" x="{track_x}" y="{y}" width="{width}" height="{LADDER_BAR_H}" rx="9" fill="{FILLS[key]}"/>
+  <text x="{text_x}" y="{label_y}" text-anchor="end" fill="#fff" font-size="13" font-weight="700">{escape(value_text)}</text>
+  <rect x="{badge_x}" y="{y - 2}" width="{LADDER_BADGE_W}" height="{LADDER_BADGE_H}" rx="18" fill="{BADGE_FILL[key]}" fill-opacity=".16" stroke="{DOTS[key]}" stroke-opacity=".4"/>
+  <text x="{badge_x + LADDER_BADGE_W / 2}" y="{label_y}" text-anchor="middle" fill="{DOTS[key]}" font-size="14" font-weight="800">{escape(badge)}</text>"""
+        )
 
-        rows, note = stage_rows(scheme, entry, lang)
-        bar_x = x + 24
-        bar_w = card_w - 48
-        row_y = y0 + 190
-        for label, value in rows:
-            c.text(bar_x, row_y, label, 11, MUTED, lang)
-            if value:
-                c.text(bar_x + bar_w, row_y, f"{value * p:.2f} ms", 11, TEXT, lang, "mono", anchor="ra")
-            c.bar(bar_x, row_y + 18, bar_w, 10, accent,
-                  progress=(value / max_stage * p) if value else 0.0)
-            row_y += 54
-        if note:
-            c.text(bar_x, row_y + 2, note, 9, FAINT, lang)
+    last_bar_bottom = LADDER_Y0 + 4 * LADDER_BAR_H + 3 * LADDER_BAR_GAP
+    rule_y = last_bar_bottom + 36
+    footer_y = rule_y + 28
+    note_y = footer_y + 22
 
-    c.line(40, 548, W - 40, 548, (36, 38, 44))
-    c.text(40, 560, t["footer"], 12, MUTED, lang, "mono")
-    c.text(W - 40, 560, t["note"], 12, MUTED, lang, anchor="ra")
-    return c.out()
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{LADDER_H}" viewBox="0 0 {W} {LADDER_H}" role="img" aria-labelledby="title desc">
+  <title id="title">{escape(t["ladder_aria"])}</title>
+  <desc id="desc">{escape(t["ladder_desc"])}</desc>
+{defs_block(font)}
+  <rect width="{W}" height="{LADDER_H}" rx="24" fill="url(#bg)"/>
+  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="48" fill="#f5f5f7" font-size="27" font-weight="800">{escape(t["ladder_title"])}</text>
+  <text x="48" y="76" fill="#86868b" font-size="14">{escape(t["ladder_subtitle"])}</text>
+
+{chr(10).join(rows)}
+
+  <line x1="48" y1="{rule_y}" x2="1152" y2="{rule_y}" stroke="#fff" stroke-opacity=".08"/>
+  <text x="48" y="{footer_y}" fill="#86868b" font-size="12">{escape(t["ladder_footer"])}</text>
+  <text x="48" y="{note_y}" fill="#5f5f64" font-size="11">{escape(t["ladder_note"])}</text>
+  <circle class="pulse d3" cx="1147" cy="{note_y - 5}" r="5" fill="#76B900"/>
+</svg>
+"""
 
 
-def ease(p):
-    return 1 - (1 - p) ** 3
+def render_upgrade_task(schemes: dict, y0: int, delay_base: int, t: dict, lang: str) -> tuple[list[str], float]:
+    maximum = max(schemes[k]["qps"] for k in UPGRADE)
+    parts = []
+    for index, key in enumerate(UPGRADE):
+        entry = schemes[key]
+        width = bar_width(entry["qps"], maximum, UPGRADE_TRACK_W)
+        y = y0 + index * (UPGRADE_BAR_H + UPGRADE_BAR_GAP)
+        delay_i = delay_base + index
+        delay = f" d{delay_i}" if delay_i else ""
+        value_text = f'{entry["qps"]:.1f} {t["qps_unit"]}'
+        text_x = UPGRADE_TRACK_X + max(width - 8, 8)
+        parts.extend(
+            [
+                f'  <rect x="{UPGRADE_TRACK_X}" y="{y}" width="{UPGRADE_TRACK_W}" height="{UPGRADE_BAR_H}" rx="8" fill="#fff" fill-opacity=".045"/>',
+                f'  <rect class="bar{delay}" x="{UPGRADE_TRACK_X}" y="{y}" width="{width}" height="{UPGRADE_BAR_H}" rx="8" fill="{FILLS[key]}"/>',
+                f'  <text x="{text_x}" y="{y + 20}" text-anchor="end" fill="#fff" font-size="12" font-weight="700">{escape(value_text)}</text>',
+            ]
+        )
+    group_h = 2 * UPGRADE_BAR_H + UPGRADE_BAR_GAP
+    badge_y = y0 + group_h / 2 - UPGRADE_BADGE_H / 2
+    badge = t["delta"].format(schemes["pro"]["delta_vs_community"])
+    parts.extend(
+        [
+            f'  <rect x="{UPGRADE_BADGE_X}" y="{badge_y:.0f}" width="{UPGRADE_BADGE_W}" height="{UPGRADE_BADGE_H}" rx="20" fill="{BADGE_FILL["pro"]}" fill-opacity=".16" stroke="{DOTS["pro"]}" stroke-opacity=".4"/>',
+            f'  <text x="{UPGRADE_BADGE_X + UPGRADE_BADGE_W / 2}" y="{badge_y + 26:.0f}" text-anchor="middle" fill="{DOTS["pro"]}" font-size="15" font-weight="800">{escape(badge)}</text>',
+        ]
+    )
+    return parts, y0 + group_h / 2 + 6
+
+
+def render_upgrade(data: dict, lang: str) -> str:
+    t = TEXT[lang]
+    font = svg_font(lang)
+    detect_parts, detect_title_y = render_upgrade_task(data["detect"], 152, 0, t, lang)
+    segment_parts, segment_title_y = render_upgrade_task(data["segment"], 262, 2, t, lang)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{UPGRADE_H}" viewBox="0 0 {W} {UPGRADE_H}" role="img" aria-labelledby="title desc">
+  <title id="title">{escape(t["upgrade_aria"])}</title>
+  <desc id="desc">{escape(t["upgrade_desc"])}</desc>
+{defs_block(font)}
+  <rect width="{W}" height="{UPGRADE_H}" rx="24" fill="url(#bg)"/>
+  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
+  <text x="48" y="52" fill="#f5f5f7" font-size="27" font-weight="800">{escape(t["upgrade_title"])}</text>
+  <text x="48" y="80" fill="#86868b" font-size="14">{escape(t["upgrade_subtitle"])}</text>
+  {legend_row(UPGRADE, lang, y=112, gap=220)}
+
+  <text x="48" y="{detect_title_y:.0f}" fill="#f5f5f7" font-size="18" font-weight="750">{escape(t["upgrade_detect"])}</text>
+{chr(10).join(detect_parts)}
+
+  <text x="48" y="{segment_title_y:.0f}" fill="#f5f5f7" font-size="18" font-weight="750">{escape(t["upgrade_segment"])}</text>
+{chr(10).join(segment_parts)}
+
+  <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
+  <text x="48" y="378" fill="#86868b" font-size="12">{escape(t["upgrade_footer"])}</text>
+  <text x="48" y="400" fill="#5f5f64" font-size="11">{escape(t["upgrade_note"])}</text>
+  <circle class="pulse d4" cx="1147" cy="395" r="5" fill="#76B900"/>
+</svg>
+"""
 
 
 def main():
-    summary, export, env = load_data()
-    versions = scheme_meta(summary, export, env)
+    data = load_data()
     ASSETS.mkdir(parents=True, exist_ok=True)
 
-    final = {s: 1.0 for s in SCHEMES}
     for lang in ("en", "zh"):
-        static = draw_frame(summary, versions, lang, final)
-        static_path = ASSETS / f"benchmark-compare.{lang}.png"
-        static.save(static_path, optimize=True)
+        path = ASSETS / f"benchmark-compare.{lang}.svg"
+        path.write_text(render_ladder(data, lang), encoding="utf-8")
+        print(f"wrote {path.name}")
 
-        frames = []
-        hold = 10
-        frames += [static] * hold
-        frames.append(draw_frame(summary, versions, lang, {s: 0.0 for s in SCHEMES}))
-        build = 12
-        for i, scheme in enumerate(SCHEMES):
-            for k in range(1, build + 1):
-                p = {s: (1.0 if j < i else 0.0) for j, s in enumerate(SCHEMES)}
-                p[scheme] = ease(k / build)
-                frames.append(draw_frame(summary, versions, lang, p))
-        frames += [static] * 18
+        path = ASSETS / f"performance.{lang}.svg"
+        path.write_text(render_upgrade(data, lang), encoding="utf-8")
+        print(f"wrote {path.name}")
 
-        palette_frames = [f.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
-                          for f in frames]
-        gif_path = ASSETS / f"benchmark-compare.{lang}.gif"
-        palette_frames[0].save(
-            gif_path, save_all=True, append_images=palette_frames[1:],
-            duration=int(1000 / FPS), loop=0, optimize=True, disposal=1,
-        )
-        print(f"wrote {static_path.name} and {gif_path.name} ({len(frames)} frames, "
-              f"{gif_path.stat().st_size / 1e6:.2f} MB)")
-
-    # machine-readable snapshot used by the README tables
-    table = {"schemes": {}}
-    for scheme in SCHEMES:
-        entry = summary["schemes"].get(scheme)
-        if not entry:
-            table["schemes"][scheme] = {"status": "missing"}
-            continue
-        table["schemes"][scheme] = {
-            "version": versions[scheme],
-            "mean_ms": entry["mean_ms"],
-            "qps": entry["qps"],
-            "sd_ms": entry["sd_round_ms"],
-            "min_ms": entry["min_round_ms"],
-            "max_ms": entry["max_round_ms"],
-            "delta_lat_pct": -entry["delta_ms_pct"],
-            "stage_ms": entry["stage_ms"],
-        }
+    snapshot = {
+        "ladder_detect": {k: data["detect"][k] for k in LADDER},
+        "upgrade": {task: {k: data[task][k] for k in UPGRADE} for task in TASKS},
+    }
     (ASSETS / "benchmark-compare.json").write_text(
-        json.dumps(table, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

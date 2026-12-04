@@ -1,0 +1,34 @@
+### segment | warmup=100 iter=1000 | 5 rounds x independent process | 2026-12-04T01:19:09+00:00
+### GPU pre: 1965 MHz, 9701 MHz, 141.13 W, 8 %
+-- round 1 --
+oss      r1 rc=0 qps=266.6928 gpu_mean=3.72579
+pro-if1  r1 rc=0 qps=304.7693 cg=yes gpu_mean=3.1881
+pro-if2  r1 rc=0 qps=319.9468 cg=yes gpu_mean=3.1211
+alpha    r1 rc=0 qps=405.89 mean_ms=2.4637
+ultra    r1 rc=0 qps=172.98 mean_ms=5.7809
+-- round 2 --
+oss      r2 rc=0 qps=260.7936 gpu_mean=3.79066
+pro-if1  r2 rc=0 qps=311.9344 cg=yes gpu_mean=3.1111
+pro-if2  r2 rc=0 qps=315.6334 cg=yes gpu_mean=3.1635
+alpha    r2 rc=0 qps=445.07 mean_ms=2.2468
+ultra    r2 rc=0 qps=169.08 mean_ms=5.9143
+-- round 3 --
+oss      r3 rc=0 qps=257.7944 gpu_mean=3.83829
+pro-if1  r3 rc=0 qps=310.0692 cg=yes gpu_mean=3.1340
+pro-if2  r3 rc=0 qps=314.8900 cg=yes gpu_mean=3.1702
+alpha    r3 rc=0 qps=436.33 mean_ms=2.2918
+ultra    r3 rc=0 qps=170.22 mean_ms=5.8748
+-- round 4 --
+oss      r4 rc=0 qps=259.4151 gpu_mean=3.81219
+pro-if1  r4 rc=0 qps=306.7545 cg=yes gpu_mean=3.1613
+pro-if2  r4 rc=0 qps=319.6034 cg=yes gpu_mean=3.1241
+alpha    r4 rc=0 qps=430.52 mean_ms=2.3228
+ultra    r4 rc=0 qps=168.21 mean_ms=5.9451
+-- round 5 --
+oss      r5 rc=0 qps=264.9086 gpu_mean=3.73638
+pro-if1  r5 rc=0 qps=309.9074 cg=yes gpu_mean=3.1351
+pro-if2  r5 rc=0 qps=321.4945 cg=yes gpu_mean=3.1061
+alpha    r5 rc=0 qps=425.21 mean_ms=2.3518
+ultra    r5 rc=0 qps=170.13 mean_ms=5.8778
+### GPU post: 1950 MHz, 9451 MHz, 160.42 W, 6 %
+=== done segment ===

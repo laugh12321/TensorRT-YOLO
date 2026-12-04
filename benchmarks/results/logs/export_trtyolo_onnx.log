@@ -1,5 +1,0 @@
-+ D:\Tools\Python311\Scripts\trtyolo-export.exe -i D:\Projects\TensorRT-YOLO\benchmarks\engines\tensorrt-yolo\yolo11n.onnx -o D:\Projects\TensorRT-YOLO\benchmarks\engines\tensorrt-yolo\yolo11n-trtyolo.onnx --conf-thres 0.25 --iou-thres 0.7 --max-dets 300 -s
-[1m[I][0m [1mModel info - Dynamic batch: False, Batch size: 1, Inputs: 1, Outputs: 1[0m
-[1m[I][0m [1mMatch candidates: Detect Model[0m
-[1m[I][0m [1mSimplified ONNX model.[0m
-[32m[1m[S][0m [32m[1mSaved converted ONNX to D:\Projects\TensorRT-YOLO\benchmarks\engines\tensorrt-yolo\yolo11n-trtyolo.onnx[0m

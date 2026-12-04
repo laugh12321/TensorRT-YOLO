@@ -1,0 +1,5 @@
+Throughput: 970.5772 qps
+Throughput: 968.996 qps (ignore: includes warmup)
+GPU Latency: min = 0.82432 ms, max = 1.90566 ms, mean = 0.998194 ms, median = 0.911328 ms, percentile(90%) = 0.856064 ms, percentile(95%) = 0.856224 ms, percentile(99%) = 0.856224 ms
+CPU Latency: min = 0.89263 ms, max = 1.98927 ms, mean = 1.032 ms, median = 0.937331 ms, percentile(90%) = 0.901031 ms, percentile(95%) = 0.90143 ms, percentile(99%) = 0.90143 ms
+sink=0

@@ -48,28 +48,26 @@
 <!-- BENCHMARK:START -->
 ## 性能对比
 
+在单台机器上以独立进程测量同一份 YOLO11n Detect 权重（FP16、batch 1、640×640）的端到端单帧延迟（预处理 + 推理 + 后处理）。对比各方均走 TensorRT engine（含 Ultralytics 官方 `format="engine"` 导出，而非 `.pt`）。所有数字均可追溯至 `benchmarks/throughput-summary.json`。
+
 <div align="center">
-  <img src="assets/readme/benchmark-compare.zh.gif" alt="三方案端到端延迟与 QPS 对比" width="100%" style="display:block;margin:0 auto;">
+  <img src="assets/readme/benchmark-compare.zh.svg" alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" width="100%" style="display:block;margin:0 auto;">
 </div>
 
-<sub>动图展示；静态版见 <a href="assets/readme/benchmark-compare.zh.png">assets/readme/benchmark-compare.zh.png</a></sub>
-
-在单台机器上以独立进程测量同一份 YOLO11n Detect 权重（FP16、batch 1、640×640）的端到端单帧延迟（预处理 + 推理 + 后处理）。所有数字均由 [`benchmarks/`](benchmarks/README.md) 脚本生成，可追溯至 `benchmarks/results/summary.json`。
-
 <div align="center">
 
-| 方案 | 版本 / commit | 平均延迟 (ms) | 平均 QPS | 标准差 (ms) | 延迟降低幅度 |
+| 方案 | 版本 / commit | 平均延迟 (ms) | 平均 QPS | 标准差 (ms) | 相对基线 QPS |
 |---|---|---|---|---|---|
-| Ultralytics | 8.4.220 | 3.21 | 311.6 | 0.015 | 基线 |
-| TensorRT-Alpha | v2.0 f7e92a5 | 2.12 | 471.8 | 0.050 | +34.0%（1.51×） |
-| TensorRT-YOLO | 6.4 8682096 | 1.69 | 592.8 | 0.004 | +47.4%（1.90×） |
+| Ultralytics（TensorRT engine） | 8.4.220 | 1.95 | 513.6 | 0.057 | 基线 |
+| TensorRT-Alpha | v2.0 f7e92a5 | 1.91 | 526.6 | 0.129 | +2.5% |
+| TensorRT-YOLO 社区版 | 6.4 a011c1b5 | 1.07 | 939.5 | 0.027 | +82.9% |
+| TensorRT-YOLO 专业版（双帧） | d4f3e97 | 0.90 | 1108.7 | 0.015 | +115.9% |
 
 </div>
 
-- **测试条件**：NVIDIA GeForce RTX 2080 Ti, 22527 MiB, SM 7.5；驱动 560.94；CUDA 12.6；TensorRT 10.3.0；Windows 10 19045；YOLO11n Detect，FP16，batch 1，640×640。
+- **测试条件**：NVIDIA GeForce RTX 3080，10240 MiB，SM 8.6；CUDA 12.6.20；TensorRT 10.3.0；Linux 容器；YOLO11n Detect，FP16，batch 1，640×640。
 - **测量协议**：预热 100 帧后，每方案测 5 轮 × 1000 帧，每轮为独立进程；取 5 轮均值的算术平均，标准差按轮均值计算。
-- **统计范围**：端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；TensorRT-YOLO 使用默认 CUDA Graph 路径。
-- 复现脚本、固定输入与原始结果见 [`benchmarks/`](benchmarks/README.md)；结果随硬件、驱动与软件版本变化。
+- **统计范围**：端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；各方均为 TensorRT engine 推理（非 PyTorch `.pt`）；社区版与专业版使用 CUDA Graph。能力与授权差异见[社区版与专业版](#社区版与专业版)。
 <!-- BENCHMARK:END -->
 
 ## 核心优势
@@ -214,20 +212,14 @@ int main() {
 
 ## 社区版与专业版
 
-社区版 6.4 开源免费，专注稳定的同步推理；专业版重写执行路径，提供可配置流水线、多模型 Ensemble 和多会话，源码不公开。
-
-<div align="center">
-  <img src="assets/readme/performance.zh.svg" alt="社区版与专业版 Detect、Segment 吞吐对比" width="100%" style="display:block;margin:0 auto;">
-</div>
-
-**测试条件**：RTX 3080、YOLO11n FP16、batch=1、640×640 C++ 测试；warmup 100 次、iterations 1000、每组 3 次取墙钟吞吐中位数，CUDA Graph 开启。
+社区版 6.4 开源免费，专注稳定的同步推理；专业版重写执行路径，提供可配置流水线、多模型 Ensemble 和多会话，源码不公开。与开源方案的 Detect 对比见[性能对比](#性能对比)；下表补充社区版 → 专业版在 Detect / Segment 上的档位细节（测试条件同性能对比）。
 
 <div align="center">
 
 | 任务 | 社区版（同步） | 专业版（同步） | 专业版（双帧流水线） | 提升 |
 |---|---:|---:|---:|---:|
-| Detect | 877.7 qps（1.139 ms） | **1022.9 qps（0.978 ms）** | **1107.5 qps（0.903 ms）** | **+26.2%** |
-| Segment | 273.1 qps（3.661 ms） | **321.5 qps（3.111 ms）** | **328.1 qps（3.048 ms）** | **+20.1%** |
+| Detect | 939.5 qps（1.0651 ms） | **1037.8 qps（0.9637 ms）** | **1108.7 qps（0.9022 ms）** | **+18.0%** |
+| Segment | 261.9 qps（3.8186 ms） | **308.7 qps（3.2398 ms）** | **318.3 qps（3.1418 ms）** | **+21.5%** |
 
 </div>
 
@@ -242,9 +234,5 @@ int main() {
 | 源码与许可 | 公开源码，GPL-3.0 | 闭源，单独授权 |
 
 </div>
-
-> [!NOTE]
->
-> 提升为社区版同步推理到专业版双帧流水线的墙钟吞吐变化，仅覆盖 Detect / Segment；性能会随硬件、驱动、TensorRT 版本与输入尺寸变化。
 
 专业版购买入口尚未开放，完整说明见[专业版页面](https://trtyolo.laugh12321.cn/pro/)。

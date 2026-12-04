@@ -1,0 +1,1 @@
+{"scheme": "ultralytics", "task": "segment", "round": 5, "rc": 0, "qps": 170.1324891958079, "mean_ms": 5.8777721100000235, "sd_ms": 0.8611221178883693, "inputs": "internal dummy 640x640 v=114"}

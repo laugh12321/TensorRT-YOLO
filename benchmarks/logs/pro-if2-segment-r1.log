@@ -1,0 +1,26 @@
+[INFO] [TRT] Loaded engine size: 10 MiB
+[INFO] [TRT] Initializing plugin at: allocateResources
+[INFO] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +328, now: CPU 0, GPU 333 (MiB)
+[INFO] [TRTYOLO] deserialized trt engine from :/workspace/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/unified-20261203-trt103/segment.engine
+[INFO] [TRTYOLO] [Engine Info]: layers num: 6
+0   INPUT  kFLOAT images          3x640x640       min: 1x3x640x640     opt: 1x3x640x640     Max: 1x3x640x640    
+1   OUTPUT kINT32 num_dets        1               min: 0               opt: 0               Max: 0              
+2   OUTPUT kFLOAT det_boxes       100x4           min: 0               opt: 0               Max: 0              
+3   OUTPUT kFLOAT det_scores      100             min: 0               opt: 0               Max: 0              
+4   OUTPUT kINT32 det_classes     100             min: 0               opt: 0               Max: 0              
+5   OUTPUT kFLOAT det_masks       100x160x160     min: 0               opt: 0               Max: 0              
+
+[INFO] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +328, now: CPU 0, GPU 333 (MiB)
+[INFO] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +0, now: CPU 1, GPU 333 (MiB)
+[INFO] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 1, GPU 333 (MiB)
+[INFO] Raw-BGR input 640x640 members=1 in-flight=2 capacity=2
+[INFO] [TRTYOLO] parent graph captured: batch=1 slot=0 parent=child-composed
+[INFO] [TRTYOLO] parent graph captured: batch=1 slot=1 parent=child-composed
+Throughput: 319.9468 qps
+GPU Latency: min = 2.7443 ms, max = 4.8671 ms, mean = 3.1211 ms, median = 2.8657 ms, percentile(90%) = 4.0038 ms, percentile(95%) = 4.1789 ms, percentile(99%) = 4.4974 ms
+Preprocess: min = 0.0000 ms, max = 0.0000 ms, mean = 0.0000 ms, median = 0.0000 ms, percentile(90%) = 0.0000 ms, percentile(95%) = 0.0000 ms, percentile(99%) = 0.0000 ms
+GPU Compute: min = 2.7443 ms, max = 4.8671 ms, mean = 3.1211 ms, median = 2.8657 ms, percentile(90%) = 4.0038 ms, percentile(95%) = 4.1789 ms, percentile(99%) = 4.4974 ms
+D2H: min = 0.0000 ms, max = 0.0000 ms, mean = 0.0000 ms, median = 0.0000 ms, percentile(90%) = 0.0000 ms, percentile(95%) = 0.0000 ms, percentile(99%) = 0.0000 ms
+Host Postprocess: min = 0.0004 ms, max = 0.0803 ms, mean = 0.0037 ms, median = 0.0021 ms, percentile(90%) = 0.0066 ms, percentile(95%) = 0.0090 ms, percentile(99%) = 0.0374 ms
+CUDA Graph: yes
+first_num_objects=0 objects_sum=0 mask_floats_sum=0
