@@ -52,10 +52,10 @@
             <a class="btn btn-primary" href="docs/"><span class="zh">开始使用</span><span class="en">Get started</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg></a>
             <a class="btn btn-ghost" href="pro/"><span class="zh">看专业版</span><span class="en">See Pro</span></a>
           </div>
-          <a class="hero-evidence" href="#benchmark" data-zh-aria="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +82.9%" data-en-aria="View the four-scheme YOLO11n benchmark: Community is +82.9% QPS vs Ultralytics" aria-label="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +82.9%">
-            <span><strong>+82.9%</strong><span class="zh">相对基线 QPS</span><span class="en">QPS vs baseline</span></span>
-            <span><strong>1.07 <small>ms</small></strong><span class="zh">平均延迟</span><span class="en">mean latency</span></span>
-            <span><strong>939.5</strong><span class="zh">平均 QPS</span><span class="en">mean QPS</span></span>
+          <a class="hero-evidence" href="#benchmark" data-zh-aria="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +74.8%" data-en-aria="View the four-scheme YOLO11n benchmark: Community is +74.8% QPS vs Ultralytics" aria-label="查看 YOLO11n 四方案基准：社区版相对 Ultralytics 吞吐 +74.8%">
+            <span><strong>+74.8%</strong><span class="zh">相对基线 QPS</span><span class="en">QPS vs baseline</span></span>
+            <span><strong>0.86 <small>ms</small></strong><span class="zh">平均延迟</span><span class="en">mean latency</span></span>
+            <span><strong>1160.4</strong><span class="zh">平均 QPS</span><span class="en">mean QPS</span></span>
           </a>
         </div>
         <div class="hero-panel" data-reveal style="--reveal-delay: 80ms">
@@ -95,10 +95,10 @@ result = model.predict(image)</code></pre>
           <img class="en" src="assets/readme/benchmark-compare.en.svg" data-zh-alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" data-en-alt="Detect throughput ladder from Ultralytics to Professional dual-frame" alt="Detect throughput ladder from Ultralytics to Professional dual-frame" width="1200" height="440" loading="lazy" decoding="async">
         </div>
         <div class="benchmark-mobile-results" aria-hidden="true">
-          <article><h3>TensorRT-YOLO <span class="zh">社区版</span><span class="en">Community</span> <span>6.4 a011c1b5</span></h3><p class="mobile-result-value">1.07 <small>ms</small></p><p>939.5 QPS <span>+82.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.027 ms</dd></div></dl></article>
-          <article><h3>TensorRT-YOLO <span class="zh">专业版（双帧）</span><span class="en">Professional (dual-frame)</span> <span>d4f3e97</span></h3><p class="mobile-result-value">0.90 <small>ms</small></p><p>1108.7 QPS <span>+115.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.015 ms</dd></div></dl></article>
-          <article><h3>TensorRT-Alpha <span>v2.0 f7e92a5</span></h3><p class="mobile-result-value">1.91 <small>ms</small></p><p>526.6 QPS <span>+2.5%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.129 ms</dd></div></dl></article>
-          <article><h3>Ultralytics <span class="zh">（TensorRT engine）</span><span class="en">(TensorRT engine)</span> <span>8.4.220</span></h3><p class="mobile-result-value">1.95 <small>ms</small></p><p>513.6 QPS <span><span class="zh">基线</span><span class="en">baseline</span></span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.057 ms</dd></div></dl></article>
+          <article><h3>TensorRT-YOLO <span class="zh">社区版</span><span class="en">Community</span> <span>6.4 a011c1b5</span></h3><p class="mobile-result-value">0.86 <small>ms</small></p><p>1160.4 QPS <span>+74.8%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.003 ms</dd></div></dl></article>
+          <article><h3>TensorRT-YOLO <span class="zh">专业版（双帧）</span><span class="en">Professional (dual-frame)</span> <span>6f143c1</span></h3><p class="mobile-result-value">0.63 <small>ms</small></p><p>1586.2 QPS <span>+138.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.001 ms</dd></div></dl></article>
+          <article><h3>TensorRT-Alpha <span>v2.0 f7e92a5</span></h3><p class="mobile-result-value">0.94 <small>ms</small></p><p>1064.9 QPS <span>+60.4%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.016 ms</dd></div></dl></article>
+          <article><h3>Ultralytics <span class="zh">（TensorRT engine）</span><span class="en">(TensorRT engine)</span> <span>8.4.239</span></h3><p class="mobile-result-value">1.51 <small>ms</small></p><p>664.0 QPS <span><span class="zh">基线</span><span class="en">baseline</span></span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.051 ms</dd></div></dl></article>
         </div>
         <p class="benchmark-caption">
           <span class="zh">吞吐阶梯图：<a href="assets/readme/benchmark-compare.zh.svg">中文 SVG</a>，<a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">复现脚本与原始结果</a></span>
@@ -120,35 +120,35 @@ result = model.predict(image)</code></pre>
             <tbody>
               <tr>
                 <td><span class="zh">Ultralytics（TensorRT engine）</span><span class="en">Ultralytics (TensorRT engine)</span></td>
-                <td>8.4.220</td>
-                <td>1.95</td>
-                <td>513.6</td>
-                <td>0.057</td>
+                <td>8.4.239</td>
+                <td>1.51</td>
+                <td>664.0</td>
+                <td>0.051</td>
                 <td><span class="zh">基线</span><span class="en">baseline</span></td>
               </tr>
               <tr>
                 <td>TensorRT-Alpha</td>
                 <td>v2.0 f7e92a5</td>
-                <td>1.91</td>
-                <td>526.6</td>
-                <td>0.129</td>
-                <td>+2.5%</td>
+                <td>0.94</td>
+                <td>1064.9</td>
+                <td>0.016</td>
+                <td>+60.4%</td>
               </tr>
               <tr>
                 <td><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></td>
                 <td>6.4 a011c1b5</td>
-                <td>1.07</td>
-                <td>939.5</td>
-                <td>0.027</td>
-                <td>+82.9%</td>
+                <td>0.86</td>
+                <td>1160.4</td>
+                <td>0.003</td>
+                <td>+74.8%</td>
               </tr>
               <tr>
                 <td><span class="zh">TensorRT-YOLO 专业版（双帧）</span><span class="en">TensorRT-YOLO Professional (dual-frame)</span></td>
-                <td>d4f3e97</td>
-                <td>0.90</td>
-                <td>1108.7</td>
-                <td>0.015</td>
-                <td>+115.9%</td>
+                <td>6f143c1</td>
+                <td>0.63</td>
+                <td>1586.2</td>
+                <td>0.001</td>
+                <td>+138.9%</td>
               </tr>
             </tbody>
           </table>
@@ -157,11 +157,11 @@ result = model.predict(image)</code></pre>
         <div class="benchmark-conditions">
           <article class="condition-card" data-reveal>
             <h3><span class="zh">测试条件</span><span class="en">Setup</span></h3>
-            <p><span class="zh">RTX 3080，10240 MiB，SM 8.6；CUDA 12.6.20；TensorRT 10.3.0；Linux container；YOLO11n Detect，FP16，batch 1，640×640。</span><span class="en">RTX 3080, 10240 MiB, SM 8.6; CUDA 12.6.20; TensorRT 10.3.0; Linux container; YOLO11n Detect, FP16, batch 1, 640×640.</span></p>
+            <p><span class="zh">RTX 4090，24564 MiB，SM 8.9（锁频 SM 2520 / Mem 10501 MHz）；CUDA 12.6.20；TensorRT 10.3.0；裸金属 Linux；YOLO11n Detect，FP16，batch 1，640×640。</span><span class="en">RTX 4090, 24564 MiB, SM 8.9 (locked SM 2520 / Mem 10501 MHz); CUDA 12.6.20; TensorRT 10.3.0; bare-metal Linux; YOLO11n Detect, FP16, batch 1, 640×640.</span></p>
           </article>
           <article class="condition-card" data-reveal style="--reveal-delay: 70ms">
             <h3><span class="zh">测量协议</span><span class="en">Protocol</span></h3>
-            <p><span class="zh">预热 100 帧后，每方案测 5 轮 × 1000 帧，每轮独立进程；结果为 5 轮均值的算术平均；SD 是这 5 轮平均延迟的样本标准差。</span><span class="en">After 100 warmup frames: 5 rounds × 1000 frames per scheme, one fresh process per round. The result is the mean of 5 round means; SD is the sample standard deviation of the five round mean latencies.</span></p>
+            <p><span class="zh">3000 帧 GPU 预热 + 每进程预热 300 帧后，每方案测 5 轮 × 1000 帧，每轮独立进程；结果为 5 轮均值的算术平均，平均 QPS = <code>1000 / 平均延迟</code>，SD 为轮均值样本标准差。</span><span class="en">After 3000-frame GPU pre-heat and 300 warmup frames per process: 5 rounds × 1000 frames per scheme, one fresh process per round. Results are the mean of 5 round means, mean QPS = <code>1000 / mean_ms</code>, and SD is the sample standard deviation across round means.</span></p>
           </article>
           <article class="condition-card" data-reveal style="--reveal-delay: 140ms">
             <h3><span class="zh">统计范围</span><span class="en">Scope</span></h3>
@@ -215,18 +215,18 @@ result = model.predict(image)</code></pre>
         <div data-reveal>
           <h2><span class="zh">专业版，同卡更快</span><span class="en">Pro. Faster on the same GPU.</span></h2>
           <p class="section-lead">
-            <span class="zh">同一台 RTX 3080、YOLO11n FP16。社区版（同步）已经很快；专业版（双帧流水线）进一步提升 Detect 和 Segment。</span>
-            <span class="en">Same RTX 3080, YOLO11n FP16. Community (sync) is fast; Pro’s dual-frame pipeline advances Detect and Segment.</span>
+            <span class="zh">同一台 RTX 4090、YOLO11n FP16。社区版（同步）已经很快；专业版（双帧流水线）进一步提升 Detect 和 Segment。</span>
+            <span class="en">Same RTX 4090, YOLO11n FP16. Community (sync) is fast; Pro’s dual-frame pipeline advances Detect and Segment.</span>
           </p>
         </div>
         <div class="speed-stats">
           <a class="speed-stat" href="pro/" data-reveal style="--reveal-delay: 70ms">
-            <div class="num" data-count="18.0" data-prefix="+" data-suffix="%">+18.0%</div>
-            <div class="label">Detect，939.5 → 1108.7 qps</div>
+            <div class="num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
+            <div class="label">Detect，1160.4 → 1586.2 QPS</div>
           </a>
           <a class="speed-stat" href="pro/" data-reveal style="--reveal-delay: 140ms">
-            <div class="num" data-count="21.5" data-prefix="+" data-suffix="%">+21.5%</div>
-            <div class="label">Segment，261.9 → 318.3 qps</div>
+            <div class="num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
+            <div class="label">Segment，387.3 → 587.1 QPS</div>
           </a>
         </div>
         <a class="chapter-link" href="pro/" data-reveal>
@@ -297,8 +297,10 @@ result = model.predict(image)</code></pre>
               <span class="en">Same tasks, cleaner sessions. Source is not in the public repo.</span>
             </p>
             <ul>
-              <li><span class="zh">Detect +18.0% / Segment +21.5% 吞吐（社区同步 → 专业双帧流水线）</span><span class="en">Detect +18.0% / Segment +21.5% throughput (Community sync → Pro dual-frame pipeline)</span></li>
+              <li><span class="zh">Detect +36.7% / Segment +51.6% 吞吐（社区同步 → 专业双帧流水线）</span><span class="en">Detect +36.7% / Segment +51.6% throughput (Community sync → Pro dual-frame pipeline)</span></li>
               <li><span class="zh">双帧流水线 + 多模型 Ensemble</span><span class="en">Dual-frame pipeline + multi-model Ensemble</span></li>
+              <li><span class="zh">原生 GPU 零拷贝 SAHI（四任务），较官方 sahi 提速 10.38×（同 b=1）/ 16.57×（微批次，C++ 达 18.50×）</span><span class="en">Native GPU zero-copy SAHI (4 tasks), 10.38× (same b=1) / 16.57× (micro-batch, 18.50× in C++) vs official sahi</span></li>
+              <li><span class="zh">原生 DeepStream <code>gst-trtyolo</code> 插件与稳定 C ABI</span><span class="en">Native DeepStream <code>gst-trtyolo</code> plugin &amp; stable C ABI</span></li>
               <li><span class="zh">统一后处理插件，TensorRT ≥ 10</span><span class="en">Unified post-process plugin, TensorRT ≥ 10</span></li>
               <li><span class="zh">加载一次，多次开推理会话</span><span class="en">Load once, open many infer sessions</span></li>
             </ul>
