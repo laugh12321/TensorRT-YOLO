@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
   <title data-zh="专业版，TensorRT-YOLO" data-en="Pro, TensorRT-YOLO">Pro, TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +18.0%，支持双帧流水线与多模型 Ensemble。闭源单独提供，购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers +18.0% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet." content="TensorRT-YOLO Pro delivers +18.0% Detect throughput vs Community, with dual-frame pipeline and multi-model Ensemble. Closed source, sold separately. Purchase is not open yet.">
+  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +36.7%，Segment +51.6%，原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet." content="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -49,26 +49,37 @@
   <main class="wrap page">
     <section class="stats">
       <article class="stat" data-reveal>
-        <div class="num" data-count="18.0" data-prefix="+" data-suffix="%">+18.0%</div>
+        <div class="num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
         <div class="label">
           <span class="zh">Detect 墙钟吞吐，社区（同步）→ 专业（双帧流水线）</span>
           <span class="en">Detect wall-clock throughput, Community (sync) → Pro (dual-frame pipeline)</span>
         </div>
       </article>
       <article class="stat" data-reveal style="--reveal-delay: 70ms">
-        <div class="num" data-count="21.5" data-prefix="+" data-suffix="%">+21.5%</div>
+        <div class="num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
         <div class="label">
           <span class="zh">Segment 墙钟吞吐，社区（同步）→ 专业（双帧流水线）</span>
           <span class="en">Segment wall-clock throughput, Community (sync) → Pro (dual-frame pipeline)</span>
         </div>
       </article>
+      <article class="stat" data-reveal style="--reveal-delay: 140ms">
+        <div class="num" data-count="10.38" data-suffix="×">10.38×</div>
+        <div class="label">
+          <span class="zh">原生 SAHI 同 b=1 加速（动态微批次可达 16.57×，C++ 达 18.50×）</span>
+          <span class="en">Native SAHI same-b=1 speedup (up to 16.57× with micro-batching, 18.50× in C++)</span>
+        </div>
+      </article>
     </section>
     <p class="note">
-      <span class="zh">条件与<a href="../#benchmark">首页四方案端到端实测</a>相同：YOLO11n FP16，RTX 3080，batch=1，640×640；预热 100 帧后 5 轮 × 1000 帧取均值。<br>社区版同步 <code>predict()</code>；专业版 <code>submit</code>/<code>dequeue</code>，含同步与双帧流水线。下表补充 Detect / Segment 档位细节。</span>
-      <span class="en">Same setup as the <a href="../#benchmark">four-scheme end-to-end benchmark</a> on the home page: YOLO11n FP16, RTX 3080, batch=1, 640×640; 100 warmup frames, then 5 rounds × 1000 frames (mean of round means).<br>Community uses synchronous <code>predict()</code>; Pro uses <code>submit</code>/<code>dequeue</code>, both sync and dual-frame pipeline. The table below adds Detect / Segment tier detail.</span>
+      <span class="zh">条件与<a href="../#benchmark">首页四方案端到端实测</a>相同：YOLO11n FP16，RTX 4090（锁频 SM 2520 / Mem 10501 MHz），batch=1，640×640；预热 300 帧后 5 轮 × 1000 帧取均值。<br>社区版同步 <code>predict()</code>；专业版 <code>submit</code>/<code>dequeue</code>，含同步与双帧流水线。下表补充 Detect / Segment 档位细节。</span>
+      <span class="en">Same setup as the <a href="../#benchmark">four-scheme end-to-end benchmark</a> on the home page: YOLO11n FP16, RTX 4090 (locked SM 2520 / Mem 10501 MHz), batch=1, 640×640; 300 warmup frames, then 5 rounds × 1000 frames (mean of round means).<br>Community uses synchronous <code>predict()</code>; Pro uses <code>submit</code>/<code>dequeue</code>, both sync and dual-frame pipeline. The table below adds Detect / Segment tier detail.</span>
     </p>
 
     <h2 class="compare-title"><span class="zh">吞吐对比</span><span class="en">Throughput</span></h2>
+    <figure class="chart" data-reveal>
+      <img class="zh" src="../assets/readme/performance.zh.svg" data-zh-alt="社区版与专业版 Detect、Segment 吞吐对比" data-en-alt="Community versus Professional Detect and Segment throughput" alt="社区版与专业版 Detect、Segment 吞吐对比" width="1200" height="430" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
+      <img class="en" src="../assets/readme/performance.en.svg" data-zh-alt="社区版与专业版 Detect、Segment 吞吐对比" data-en-alt="Community versus Professional Detect and Segment throughput" alt="Community versus Professional Detect and Segment throughput" width="1200" height="430" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
+    </figure>
     <div class="table-wrap" tabindex="0" role="region" data-zh-aria="专业版对比表，可横向滚动" data-en-aria="Pro comparison table, horizontally scrollable" aria-label="专业版对比表，可横向滚动">
       <table>
       <thead>
@@ -83,17 +94,17 @@
       <tbody>
         <tr>
           <td>Detect</td>
-          <td>939.5 qps（1.0651 ms）</td>
-          <td><strong class="accent-blue">1037.8 qps（0.9637 ms）</strong></td>
-          <td><strong class="pro-text">1108.7 qps（0.9022 ms）</strong></td>
-          <td><strong class="pro-text">+18.0%</strong></td>
+          <td>1160.4 QPS（0.8618 ms）</td>
+          <td><strong class="accent-blue">1572.8 QPS（0.6358 ms）</strong></td>
+          <td><strong class="pro-text">1586.2 QPS（0.6304 ms）</strong></td>
+          <td><strong class="pro-text">+36.7%</strong></td>
         </tr>
         <tr>
           <td>Segment</td>
-          <td>261.9 qps（3.8186 ms）</td>
-          <td><strong class="accent-blue">308.7 qps（3.2398 ms）</strong></td>
-          <td><strong class="pro-text">318.3 qps（3.1418 ms）</strong></td>
-          <td><strong class="pro-text">+21.5%</strong></td>
+          <td>387.3 QPS（2.5820 ms）</td>
+          <td><strong class="accent-blue">586.0 QPS（1.7066 ms）</strong></td>
+          <td><strong class="pro-text">587.1 QPS（1.7034 ms）</strong></td>
+          <td><strong class="pro-text">+51.6%</strong></td>
         </tr>
       </tbody>
       </table>
@@ -118,28 +129,170 @@
         <tr>
           <td>Detect ×2</td>
           <td>N/A</td>
-          <td><strong class="accent-blue">542.1 qps</strong></td>
-          <td><strong class="pro-text">558.2 qps</strong></td>
+          <td><strong class="accent-blue">1249.2 QPS</strong></td>
+          <td><strong class="pro-text">1468.7 QPS</strong></td>
         </tr>
         <tr>
           <td>Detect + Segment</td>
           <td>N/A</td>
-          <td><strong class="accent-blue">272.9 qps</strong></td>
-          <td><strong class="pro-text">278.8 qps</strong></td>
+          <td><strong class="accent-blue">510.3 QPS</strong></td>
+          <td><strong class="pro-text">544.1 QPS</strong></td>
         </tr>
         <tr>
           <td>Segment ×2</td>
           <td>N/A</td>
-          <td><strong class="accent-blue">172.4 qps</strong></td>
-          <td><strong class="pro-text">176.1 qps</strong></td>
+          <td><strong class="accent-blue">337.7 QPS</strong></td>
+          <td><strong class="pro-text">351.3 QPS</strong></td>
         </tr>
       </tbody>
       </table>
     </div>
     <p class="note">
-      <span class="zh">一次 <code>Executor::open</code> 装多个 member、共享前处理，社区版无 ensemble API。</span>
-      <span class="en">One <code>Executor::open</code> loads multiple members with shared pre-process. Community has no ensemble API.</span>
+      <span class="zh">3 轮 × 1000 帧实测；一次 <code>Executor::open</code> 装多个 member、共享前处理，社区版无 ensemble API。</span>
+      <span class="en">Measured over 3 rounds × 1000 frames; one <code>Executor::open</code> loads multiple members with shared pre-process. Community has no ensemble API.</span>
     </p>
+
+    <h2 class="compare-title"><span class="zh">Python 绑定 5 维对比（pybind11 vs nanobind）</span><span class="en">Python Binding 5-Dim Comparison (pybind11 vs nanobind)</span></h2>
+    <div class="table-wrap" tabindex="0" role="region" data-zh-aria="Python 绑定对比表，可横向滚动" data-en-aria="Python binding comparison table, horizontally scrollable" aria-label="Python 绑定对比表，可横向滚动">
+      <table>
+      <thead>
+        <tr>
+          <th><span class="zh">对比维度</span><span class="en">Dimension</span></th>
+          <th><span class="zh">社区版（pybind11）</span><span class="en">Community (pybind11)</span></th>
+          <th><span class="zh">专业版（nanobind）</span><span class="en">Pro (nanobind)</span></th>
+          <th><span class="zh">说明</span><span class="en">Note</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="zh">推理 + 结果消费（Detect）</span><span class="en">Infer + Consume (Detect)</span></td>
+          <td>1243.4 QPS（0.804 ms）</td>
+          <td><strong class="pro-text">1327.7 QPS（0.753 ms）</strong></td>
+          <td><span class="zh">+6.8%，零拷贝视图</span><span class="en">+6.8%, zero-copy view</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">推理 + 结果消费（Segment）</span><span class="en">Infer + Consume (Segment)</span></td>
+          <td>378.3 QPS（2.644 ms）</td>
+          <td><strong class="pro-text">519.7 QPS（1.924 ms）</strong></td>
+          <td><span class="zh">+37.4%，零拷贝视图</span><span class="en">+37.4%, zero-copy view</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">2 线程并发（Detect / Segment）</span><span class="en">2-Thread Concurrency (Det / Seg)</span></td>
+          <td>1230.3 / 377.9 QPS</td>
+          <td><strong class="pro-text">2270.9 / 675.7 QPS</strong></td>
+          <td><span class="zh">1.85× / 1.79×，<code>withoutGil</code> 释放 GIL 真并发</span><span class="en">1.85× / 1.79×, <code>withoutGil</code> GIL-released concurrency</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">GPU 零拷贝输入（CUDA Array）</span><span class="en">GPU Zero-Copy Input (CUDA Array)</span></td>
+          <td>N/A</td>
+          <td><strong class="pro-text">1846.4 / 617.5 QPS</strong></td>
+          <td><span class="zh">跳过 H2D，Detect / Segment 均超越 C++ host 输入</span><span class="en">Skips H2D; both Detect &amp; Segment exceed C++ host input</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">Ensemble（Detect + Segment，if=2）</span><span class="en">Ensemble (Detect + Segment, if=2)</span></td>
+          <td>N/A</td>
+          <td><strong class="pro-text">544.8 QPS（p50 1.830 ms）</strong></td>
+          <td><span class="zh">与 C++ 原生 544.1 QPS 持平（Det / Seg 保留率 84.4% / 88.7%）</span><span class="en">On par with native C++ 544.1 QPS (84.4% Det / 88.7% Seg retention)</span></td>
+        </tr>
+      </tbody>
+      </table>
+    </div>
+    <p class="note">
+      <span class="zh">裸金属 Linux RTX 4090 隔离 Conda 环境实测（禁止混装 OSS 与 Pro wheel），YOLO11n FP16 640×640，锁频 SM 2520 / Mem 10501 MHz，预热 300 帧 × 1000 帧。</span>
+      <span class="en">Measured on bare-metal Linux RTX 4090 in isolated Conda envs (never mix OSS &amp; Pro wheels), YOLO11n FP16 640×640, locked SM 2520 / Mem 10501 MHz, 300 warmup + 1000 frames.</span>
+    </p>
+
+    <h2 class="compare-title"><span class="zh">原生 SAHI 大图小目标推理（专业版独有）</span><span class="en">Native SAHI for High-Resolution Small Objects (Pro only)</span></h2>
+    <p class="note">
+      <span class="zh"><strong>实现方式与效果</strong>：不同于传统方案在 CPU/Python 侧逐块裁剪、反复拷贝缩放并串行调用推理，专业版将高清大图<strong>仅上传显存一次</strong>，由 GPU 直接按 ROI 原地切片完成预处理，再通过微批次流水线复用 CUDA Graph 批量推理，最后在原生运行时内完成跨片结果融合（支持 <strong>Detect / Segment / Pose / OBB</strong> 四任务）。</span>
+      <span class="en"><strong>How it works &amp; impact</strong>: Instead of cropping tiles on CPU and invoking TensorRT serially from Python, Pro uploads each high-resolution frame to GPU memory <strong>once</strong>, preprocesses slice ROIs directly on the GPU, executes micro-batches through a pipelined queue with CUDA Graph reuse, and merges cross-tile predictions natively across <strong>Detect / Segment / Pose / OBB</strong>.</span>
+    </p>
+    <figure class="chart" data-reveal>
+      <img class="zh" src="../assets/readme/sahi-compare.zh.svg" data-zh-alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" data-en-alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" width="1200" height="500" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
+      <img class="en" src="../assets/readme/sahi-compare.en.svg" data-zh-alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" data-en-alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" width="1200" height="500" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
+    </figure>
+    <p class="note">
+      <span class="zh"><strong>精度与口径摘要</strong>：在全量 <strong>VisDrone2019-DET-val</strong>（548 张图、38,759 GT 框，RTX 4090 锁频 SM 2520 / Mem 10501 MHz）上，专业版 SAHI 取得 <strong>AP50 = 0.3874–0.3880</strong>（较全图直推 0.2262 <strong>+71.6%</strong>，高于官方 sahi 0.3837）、<strong>AP50:95 = 0.2386–0.2387</strong>，框匹配率 <strong>99.7%</strong>（mean IoU = 0.9824）。Python 主口径（同 <code>static b=1, if=1</code>）达 <strong>4.30 ms（232.41 FPS，10.38×）</strong>，微批次扩展口径（<code>dynamic mb≤4, if=2</code>）达 <strong>2.70 ms（370.98 FPS，16.57×）</strong>；C++ 原生入口达 <strong>4.02 ms（249.03 FPS，11.12×）</strong> / <strong>2.42 ms（414.12 FPS，18.50×）</strong>。</span>
+      <span class="en"><strong>Accuracy &amp; scope summary</strong>: On full <strong>VisDrone2019-DET-val</strong> (548 images, 38,759 GT boxes, RTX 4090 locked SM 2520 / Mem 10501 MHz), Pro SAHI achieves <strong>AP50 = 0.3874–0.3880</strong> (<strong>+71.6%</strong> over full-frame 0.2262, above official sahi 0.3837) and <strong>AP50:95 = 0.2386–0.2387</strong> with <strong>99.7%</strong> box match rate (mean IoU = 0.9824). Python primary scope (same <code>static b=1, if=1</code>) reaches <strong>4.30 ms (232.41 FPS, 10.38×)</strong> and dynamic micro-batch (<code>dynamic mb≤4, if=2</code>) reaches <strong>2.70 ms (370.98 FPS, 16.57×)</strong>; native C++ reaches <strong>4.02 ms (249.03 FPS, 11.12×)</strong> / <strong>2.42 ms (414.12 FPS, 18.50×)</strong>.</span>
+    </p>
+    <details>
+      <summary style="cursor:pointer;margin:0 0 12px"><span class="zh">查看 VisDrone2019-DET-val 分分辨率与 C++ 原生入口明细</span><span class="en">Per-resolution and native C++ breakdown (VisDrone2019-DET-val)</span></summary>
+      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="SAHI 对比表，可横向滚动" data-en-aria="SAHI comparison table, horizontally scrollable" aria-label="SAHI 对比表，可横向滚动">
+        <table>
+        <thead>
+          <tr>
+            <th><span class="zh">方案（口径）</span><span class="en">Scheme (scope)</span></th>
+            <th><span class="zh">引擎 / 调度</span><span class="en">Engine / schedule</span></th>
+            <th>960×540 (121)</th>
+            <th>1360×765 (408)</th>
+            <th>1920×1080 (19)</th>
+            <th><span class="zh">全集均值 (548)</span><span class="en">Overall (548)</span></th>
+            <th><span class="zh">加速比</span><span class="en">Speedup</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="zh">Ultralytics TRT Engine + 官方 sahi</span><span class="en">Ultralytics TRT Engine + official sahi</span></td>
+            <td>static b=1 <span class="zh">串行</span><span class="en">serial</span></td>
+            <td>17.89 ms</td>
+            <td>51.68 ms</td>
+            <td>64.60 ms</td>
+            <td>44.67 ms (22.39 FPS)</td>
+            <td>1.00×</td>
+          </tr>
+          <tr>
+            <td><span class="zh">专业版 Python SAHI（主口径）</span><span class="en">Pro Python SAHI (primary)</span></td>
+            <td>static b=1, if=1</td>
+            <td>1.95 ms</td>
+            <td>4.91 ms</td>
+            <td>6.33 ms</td>
+            <td><strong class="accent-blue">4.30 ms (232.41 FPS)</strong></td>
+            <td><strong class="accent-blue">10.38×</strong></td>
+          </tr>
+          <tr>
+            <td><span class="zh">专业版 Python SAHI（主口径）</span><span class="en">Pro Python SAHI (primary)</span></td>
+            <td>static b=1, if=2</td>
+            <td>2.19 ms</td>
+            <td>5.41 ms</td>
+            <td>6.74 ms</td>
+            <td><strong class="accent-blue">4.74 ms (210.78 FPS)</strong></td>
+            <td><strong class="accent-blue">9.41×</strong></td>
+          </tr>
+          <tr>
+            <td><span class="zh">专业版 Python SAHI（微批次）</span><span class="en">Pro Python SAHI (micro-batch)</span></td>
+            <td>dynamic mb≤4, if=2</td>
+            <td>1.51 ms</td>
+            <td>2.99 ms</td>
+            <td>3.86 ms</td>
+            <td><strong class="pro-text">2.70 ms (370.98 FPS)</strong></td>
+            <td><strong class="pro-text">16.57×</strong></td>
+          </tr>
+          <tr>
+            <td><span class="zh">专业版 C++ SAHI（主口径）</span><span class="en">Pro C++ SAHI (primary)</span></td>
+            <td>static b=1, if=1</td>
+            <td>1.54 ms</td>
+            <td>4.70 ms</td>
+            <td>5.06 ms</td>
+            <td><strong class="accent-blue">4.02 ms (249.03 FPS)</strong></td>
+            <td><strong class="accent-blue">11.12×</strong></td>
+          </tr>
+          <tr>
+            <td><span class="zh">专业版 C++ SAHI（微批次）</span><span class="en">Pro C++ SAHI (micro-batch)</span></td>
+            <td>dynamic mb≤4, if=2</td>
+            <td><strong class="pro-text">1.04 ms</strong></td>
+            <td><strong class="pro-text">2.82 ms</strong></td>
+            <td><strong class="pro-text">2.56 ms</strong></td>
+            <td><strong class="pro-text">2.42 ms (414.12 FPS)</strong></td>
+            <td><strong class="pro-text">18.50×</strong></td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+      <p class="note">
+        <span class="zh">切片参数：<code>slice=640×640, overlap=0.2, GREEDY_NMM, IOS=0.5, standard_pred=0</code>，同权重 <code>visdrone-yolo11n</code>，排除磁盘读图与渲染；<code>pycocotools.COCOeval</code> 核验与 <code>bench.py dataset evaluate</code> 小数点后 15 位完全一致。</span>
+        <span class="en">Slice settings: <code>slice=640×640, overlap=0.2, GREEDY_NMM, IOS=0.5, standard_pred=0</code>, same <code>visdrone-yolo11n</code> weights, excluding disk decode and rendering; <code>pycocotools.COCOeval</code> matches <code>bench.py dataset evaluate</code> to 15 decimal places.</span>
+      </p>
+    </details>
 
     <h2 class="compare-title"><span class="zh">能力对比</span><span class="en">Capabilities</span></h2>
     <div class="table-wrap" tabindex="0" role="region" data-zh-aria="专业版对比表，可横向滚动" data-en-aria="Pro comparison table, horizontally scrollable" aria-label="专业版对比表，可横向滚动">
@@ -160,8 +313,8 @@
           </td>
           <td>
             <span class="pro-text">
-              <span class="zh">可配置 in-flight 深度；推荐双帧流水线，Detect +6.8% 吞吐</span>
-              <span class="en">Configurable in-flight depth; dual-frame pipeline recommended, Detect +6.8% throughput</span>
+              <span class="zh">可配置 in-flight 深度；推荐双帧流水线，多模型 Detect×2 吞吐再提升 +17.6%</span>
+              <span class="en">Configurable in-flight depth; dual-frame pipeline recommended, +17.6% extra throughput on Detect×2 Ensemble</span>
             </span>
           </td>
         </tr>
@@ -175,6 +328,58 @@
             <span class="pro-text">
               <span class="zh">一次 <code>Executor::open</code> 装多个 member、共享前处理，省一份输入显存</span>
               <span class="en">One <code>Executor::open</code> loads multiple members with shared pre-process, saves input VRAM</span>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="zh">原生 SAHI</span><span class="en">Native SAHI</span></td>
+          <td>
+            <span class="zh">不支持</span>
+            <span class="en">Not supported</span>
+          </td>
+          <td>
+            <span class="pro-text">
+              <span class="zh">大图单次上传显存 + GPU ROI 原地切片 + 微批次流水线 + 原生跨片合并（四任务），较官方 sahi 提速 <strong>10.38×</strong>（static b=1）/ <strong>16.57×</strong>（dynamic mb≤4，C++ 达 <strong>18.50×</strong>）</span>
+              <span class="en">Single-upload GPU ROI slicing + micro-batch pipeline + native merge (4 tasks), <strong>10.38×</strong> (static b=1) / <strong>16.57×</strong> (dynamic mb≤4, <strong>18.50×</strong> in C++) vs official sahi</span>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="zh">Python 绑定</span><span class="en">Python bindings</span></td>
+          <td>
+            <span class="zh">常规 pybind11，CPU 数组拷贝输入</span>
+            <span class="en">Standard pybind11 with host array input</span>
+          </td>
+          <td>
+            <span class="pro-text">
+              <span class="zh">支持 <code>__cuda_array_interface__</code> 显存零拷贝输入与 GIL 释放多线程真并发</span>
+              <span class="en">Zero-copy <code>__cuda_array_interface__</code> input &amp; GIL-released multi-thread concurrency</span>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="zh">DeepStream 插件</span><span class="en">DeepStream plugin</span></td>
+          <td>
+            <span class="zh">不包含</span>
+            <span class="en">Not included</span>
+          </td>
+          <td>
+            <span class="pro-text">
+              <span class="zh">原生 <code>gst-trtyolo</code> 插件，支持 PGIE / SGIE / Ensemble / SAHI</span>
+              <span class="en">Native <code>gst-trtyolo</code> plugin supporting PGIE / SGIE / Ensemble / SAHI</span>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="zh">ABI 与部署切换</span><span class="en">ABI &amp; deployment</span></td>
+          <td>
+            <span class="zh">单一源码构建</span>
+            <span class="en">Single source build</span>
+          </td>
+          <td>
+            <span class="pro-text">
+              <span class="zh">稳定 C11/C++17 ABI，开发库与部署库仅换库和许可免重编</span>
+              <span class="en">Stable C11/C++17 ABI: swap dev/deploy library &amp; license with zero recompile</span>
             </span>
           </td>
         </tr>
