@@ -58,17 +58,23 @@ End-to-end single-frame latency (preprocessing + inference + postprocessing) for
 
 | Scheme | Version / commit | Mean latency (ms) | Mean QPS | SD (ms) | QPS vs baseline |
 |---|---|---|---|---|---|
-| Ultralytics (TensorRT engine) | 8.4.220 | 1.95 | 513.6 | 0.057 | baseline |
-| TensorRT-Alpha | v2.0 f7e92a5 | 1.91 | 526.6 | 0.129 | +2.5% |
-| TensorRT-YOLO Community | 6.4 a011c1b5 | 1.07 | 939.5 | 0.027 | +82.9% |
-| TensorRT-YOLO Professional (dual-frame) | d4f3e97 | 0.90 | 1108.7 | 0.015 | +115.9% |
+| Ultralytics (TensorRT engine) | 8.4.239 | 1.51 | 664.0 | 0.051 | baseline |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
+| TensorRT-YOLO Community | 6.4 a011c1b5 | 0.86 | 1160.4 | 0.003 | +74.8% |
+| TensorRT-YOLO Professional (dual-frame) | 6f143c1 | 0.63 | 1586.2 | 0.001 | +138.9% |
 
 </div>
 
-- **Setup**: NVIDIA GeForce RTX 3080, 10240 MiB, SM 8.6; CUDA 12.6.20; TensorRT 10.3.0; Linux container; SM 1965 MHz (not locked); YOLO11n Detect, FP16, batch 1, 640×640.
-- **Protocol**: 100-frame warmup, then 5 rounds × 1000 frames per scheme, one fresh process per round; final value is the mean of the 5 round means, SD across round means.
-- **Scope**: end-to-end single-frame latency = preprocessing + inference + postprocessing; image decoding and result rendering excluded; every scheme uses TensorRT engine inference (not PyTorch `.pt`); Community and Professional use CUDA Graph. Timing boundaries differ slightly between the C++ and Python harnesses. Capability and licensing differences are in [Community vs Professional Edition](#community-vs-professional-edition).
-- Reproducible scripts, fixed inputs and raw results: [`benchmarks/`](benchmarks/README.md). Results vary with hardware, driver and software versions.
+- **Setup**: RTX 4090 (locked `SM 2520 / Mem 10501 MHz`) · CUDA 12.6 · TensorRT 10.3.0 · bare-metal Linux · YOLO11n Detect (FP16, batch 1, 640×640). Full scripts and raw results: [`benchmarks/`](benchmarks/README.md).
+
+<details>
+<summary><strong>Full benchmark protocol and scope</strong></summary>
+
+- **Engine build**: unified `trtexec --fp16 --noTF32 --builderOptimizationLevel=5`; Ultralytics uses official `format="engine"` export.
+- **Protocol**: 3000-frame GPU pre-heat + 300-frame warmup per process, 5 rounds × 1000 frames per scheme (fresh process per round, 10 s cool-down); mean latency is the average of 5 round means, SD across round means, mean QPS = `1000 / mean latency`.
+- **Scope**: end-to-end single-frame latency = preprocessing + inference + postprocessing (excluding disk decode and rendering); every scheme runs a TensorRT engine (not PyTorch `.pt`). Timing boundaries differ slightly between C++ and Python harnesses.
+
+</details>
 <!-- BENCHMARK:END -->
 
 ## Key advantages
@@ -167,7 +173,7 @@ print(result)
 </details>
 
 <details>
-<summary><strong>C++ inference</strong></summary>
+<summary><strong>4. C++ inference</strong></summary>
 
 ```cpp
 #include <iostream>
@@ -213,24 +219,55 @@ Supports YOLOv3 through YOLO26, plus YOLO-World, YOLOE, YOLO-Master, and other v
 
 ## Community vs Professional Edition
 
-Community Edition 6.4 is free and open source, focused on stable synchronous inference. Professional Edition rewrites the execution path with configurable pipelines, multi-model Ensemble, and multiple sessions; its source is not public. The Detect comparison against open-source paths is in [Benchmark](#benchmark); the table below adds Community → Professional tier detail for Detect / Segment (same setup as Benchmark).
+Community Edition 6.4 is free and open source, focused on stable synchronous inference. Professional Edition rewrites the execution path for production throughput and deployment: configurable dual-frame pipelines, multi-model Ensemble, native GPU zero-copy SAHI, DeepStream integration, and a stable C ABI (closed source).
+
+<div align="center">
+  <img src="assets/readme/performance.en.svg" alt="Community versus Professional Detect and Segment throughput" width="100%" style="display:block;margin:0 auto;">
+</div>
+
+### Native SAHI (High-Resolution Small Objects)
+
+Professional Edition uploads each high-resolution frame to GPU memory once, performs ROI slicing and preprocessing directly on the GPU, executes micro-batches with CUDA Graph reuse, and merges cross-tile predictions natively across **Detect / Segment / Pose / OBB**.
+
+<div align="center">
+  <img src="assets/readme/sahi-compare.en.svg" alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" width="100%" style="display:block;margin:0 auto;">
+</div>
+
+- **Accuracy & scope summary**: On the full **VisDrone2019-DET-val** set (548 images, `38,759` GT boxes, RTX 4090 locked), Pro SAHI achieves **`AP50 = 0.3874–0.3880`** (**`+71.6%`** over full-frame `0.2262`, above official `sahi` `0.3837`) with **`99.7%`** box match rate (`mean_iou = 0.9824`). Same `batch=1` static scope reaches **`4.30 ms` (`10.38×`)**, dynamic micro-batch reaches **`2.70 ms` (`16.57×`)**, and native C++ drops to **`2.42 ms` (`414.1 FPS`, `18.50×`)**.
+
+<details>
+<summary><strong>Per-resolution and native C++ breakdown (VisDrone2019-DET-val)</strong></summary>
+
+Slice settings: `slice=640×640`, `overlap=0.2`, `GREEDY_NMM`, `IOS=0.5`, `standard_pred=0`, same `visdrone-yolo11n` weights, excluding disk decode and rendering.
 
 <div align="center">
 
-| Task | Community (sync) | Professional (sync) | Professional (dual-frame) | Gain |
-|---|---:|---:|---:|---:|
-| Detect | 939.5 qps (1.0651 ms) | **1037.8 qps (0.9637 ms)** | **1108.7 qps (0.9022 ms)** | **+18.0%** |
-| Segment | 261.9 qps (3.8186 ms) | **308.7 qps (3.2398 ms)** | **318.3 qps (3.1418 ms)** | **+21.5%** |
+| Scheme (scope) | Engine / schedule | `960×540` (121) | `1360×765` (408) | `1920×1080` (19) | **Overall (548)** | Speedup |
+|---|---|---:|---:|---:|---:|---:|
+| Ultralytics TRT Engine + official `sahi` | `static b=1` serial | 17.89 ms | 51.68 ms | 64.60 ms | 44.67 ms (22.4 FPS) | 1.00× |
+| **Pro Python SAHI (primary)** | `static b=1, if=1` | 1.95 ms | 4.91 ms | 6.33 ms | **4.30 ms (232.4 FPS)** | **10.38×** |
+| **Pro Python SAHI (primary)** | `static b=1, if=2` | 2.19 ms | 5.41 ms | 6.74 ms | **4.74 ms (210.8 FPS)** | **9.41×** |
+| **Pro Python SAHI (micro-batch)** | `dynamic mb≤4, if=2` | 1.51 ms | 2.99 ms | 3.86 ms | **2.70 ms (371.0 FPS)** | **16.57×** |
+| **Pro C++ SAHI (primary)** | `static b=1, if=1` | 1.54 ms | 4.70 ms | 5.06 ms | **4.02 ms (249.0 FPS)** | **11.12×** |
+| **Pro C++ SAHI (micro-batch)** | `dynamic mb≤4, if=2` | **1.04 ms** | **2.82 ms** | **2.56 ms** | **2.42 ms (414.1 FPS)** | **18.50×** |
 
 </div>
+
+</details>
+
+### Feature comparison
 
 <div align="center">
 
 | Capability | Community 6.4 | Professional |
 |---|---|---|
-| Execution | Synchronous `predict()` | `submit` / `dequeue` with configurable pipeline depth |
-| Multi-model Ensemble | Not supported | Multiple models with shared preprocessing |
-| Multiple sessions | Create instances with `clone()` | Open sessions directly on a loaded model |
+| Execution | Synchronous `predict()` | `submit` / `dequeue` with configurable dual-frame pipeline and automatic CUDA Graph |
+| Multi-model Ensemble | Not supported | Single load, shared preprocessing, pipelined multi-model orchestration |
+| Native SAHI | Not supported | Single-upload GPU ROI slicing, micro-batch pipelining, and native merge |
+| Python bindings | Standard `pybind11` | `nanobind` zero-copy views, GPU zero-copy input, and GIL-released concurrency |
+| DeepStream plugin | Not included | Native `gst-trtyolo` plugin supporting PGIE / SGIE / Ensemble / SAHI |
+| Multiple sessions | Create instances with `clone()` | Open lightweight sessions directly on a loaded model |
+| ABI & deployment | Single source build | Stable C11/C++17 ABI: swap dev/deploy library & license with zero recompile |
 | TensorRT | ≥ 8.6.1 | ≥ 10 |
 | Source and license | Public source, GPL-3.0 | Closed source, separately licensed |
 

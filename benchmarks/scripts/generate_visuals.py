@@ -95,15 +95,15 @@ TEXT = {
     "en": {
         "ladder_title": "YOLO11n Detect end-to-end throughput",
         "ladder_subtitle": "Preprocess + inference + postprocess · FP16 · batch = 1 · 640 × 640 · higher is better",
-        "ladder_footer": "Warmup 100 · 5 rounds × 1000 frames · mean QPS · RTX 3080 · all TensorRT engines",
+        "ladder_footer": "Warmup 300 · 5 rounds × 1000 frames · mean QPS (1000 / mean ms) · RTX 4090 locked · all TensorRT engines",
         "ladder_note": "Ultralytics is official engine export + predict, not .pt. Last bar is Professional dual-frame; numbers match the table below.",
         "ladder_aria": "Detect throughput ladder from Ultralytics to Professional dual-frame",
         "ladder_desc": "Measured wall-clock Detect QPS for four TensorRT deployment paths: Ultralytics engine, TensorRT-Alpha, Community, and Professional dual-frame.",
         "upgrade_title": "Community → Professional throughput",
-        "upgrade_subtitle": "YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · higher is better",
+        "upgrade_subtitle": "YOLO11n · RTX 4090 locked · FP16 · batch = 1 · 640 × 640 · higher is better",
         "upgrade_detect": "Detect",
         "upgrade_segment": "Segment",
-        "upgrade_footer": "Warmup 100 · 5 rounds × 1000 frames · mean QPS · CUDA Graph enabled",
+        "upgrade_footer": "Warmup 300 · 5 rounds × 1000 frames · mean QPS (1000 / mean ms) · CUDA Graph enabled",
         "upgrade_note": "Gain is Community sync → Professional dual-frame. Results vary by system and workload.",
         "upgrade_aria": "Community versus Professional Detect and Segment throughput",
         "upgrade_desc": "Measured wall-clock QPS for Community and Professional dual-frame on Detect and Segment.",
@@ -114,15 +114,15 @@ TEXT = {
     "zh": {
         "ladder_title": "YOLO11n Detect 端到端吞吐",
         "ladder_subtitle": "预处理 + 推理 + 后处理 · FP16 · batch = 1 · 640 × 640 · 越高越好",
-        "ladder_footer": "预热 100 次 · 5 轮 × 1000 帧 · 平均 QPS · RTX 3080 · 均为 TensorRT engine",
+        "ladder_footer": "预热 300 次 · 5 轮 × 1000 帧 · 平均 QPS（1000 / 均值 ms）· RTX 4090 锁频 · 均为 TensorRT engine",
         "ladder_note": "Ultralytics 为官方 engine 导出 + predict，非 .pt。末档为专业版双帧；数值与下表一致。",
         "ladder_aria": "从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯",
         "ladder_desc": "实测四条 TensorRT 部署路径的 Detect 墙钟 QPS：Ultralytics engine、TensorRT-Alpha、社区版与专业版双帧。",
         "upgrade_title": "社区版 → 专业版吞吐",
-        "upgrade_subtitle": "YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · 越高越好",
+        "upgrade_subtitle": "YOLO11n · RTX 4090 锁频 · FP16 · batch = 1 · 640 × 640 · 越高越好",
         "upgrade_detect": "目标检测",
         "upgrade_segment": "实例分割",
-        "upgrade_footer": "预热 100 次 · 5 轮 × 1000 帧 · 平均 QPS · CUDA Graph 开启",
+        "upgrade_footer": "预热 300 次 · 5 轮 × 1000 帧 · 平均 QPS（1000 / 均值 ms）· CUDA Graph 开启",
         "upgrade_note": "提升为社区版同步 → 专业版双帧。性能会随硬件、软件版本与输入变化。",
         "upgrade_aria": "社区版与专业版 Detect、Segment 吞吐对比",
         "upgrade_desc": "实测社区版与专业版双帧流水线在检测与分割上的墙钟 QPS。",
@@ -138,32 +138,34 @@ def load_data():
     out = {}
     for task in TASKS:
         block = raw[task]
-        ultra_qps = block["ultra"]["mean_qps"]
-        community_qps = block["oss"]["mean_qps"]
+        ultra_qps = 1000.0 / block["ultra"]["mean_frame_ms"]
+        alpha_qps = 1000.0 / block["alpha"]["mean_frame_ms"]
+        community_qps = 1000.0 / block["oss"]["mean_frame_ms"]
+        pro_qps = 1000.0 / block["pro-if2"]["mean_frame_ms"]
         out[task] = {
             "ultralytics": {
-                "qps": block["ultra"]["mean_qps"],
+                "qps": ultra_qps,
                 "mean_ms": block["ultra"]["mean_frame_ms"],
                 "delta_vs_ultra": 0.0,
                 "delta_vs_community": None,
             },
             "tensorrt-alpha": {
-                "qps": block["alpha"]["mean_qps"],
+                "qps": alpha_qps,
                 "mean_ms": block["alpha"]["mean_frame_ms"],
-                "delta_vs_ultra": (block["alpha"]["mean_qps"] / ultra_qps - 1) * 100,
+                "delta_vs_ultra": (alpha_qps / ultra_qps - 1) * 100,
                 "delta_vs_community": None,
             },
             "community": {
-                "qps": block["oss"]["mean_qps"],
+                "qps": community_qps,
                 "mean_ms": block["oss"]["mean_frame_ms"],
-                "delta_vs_ultra": (block["oss"]["mean_qps"] / ultra_qps - 1) * 100,
+                "delta_vs_ultra": (community_qps / ultra_qps - 1) * 100,
                 "delta_vs_community": 0.0,
             },
             "pro": {
-                "qps": block["pro-if2"]["mean_qps"],
+                "qps": pro_qps,
                 "mean_ms": block["pro-if2"]["mean_frame_ms"],
-                "delta_vs_ultra": (block["pro-if2"]["mean_qps"] / ultra_qps - 1) * 100,
-                "delta_vs_community": (block["pro-if2"]["mean_qps"] / community_qps - 1) * 100,
+                "delta_vs_ultra": (pro_qps / ultra_qps - 1) * 100,
+                "delta_vs_community": (pro_qps / community_qps - 1) * 100,
             },
         }
     return out

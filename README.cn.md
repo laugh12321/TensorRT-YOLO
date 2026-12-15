@@ -27,7 +27,7 @@
     <a href="#使用场景">使用场景</a> ·
     <a href="#架构设计">架构设计</a> ·
     <a href="#快速开始">快速开始</a> ·
-    <a href="#模型与生态">生态集成</a> ·
+    <a href="#生态集成">生态集成</a> ·
     <a href="#社区版与专业版">版本对比</a>
   </p>
   <p><a href="README.md">English</a> · 中文 · <a href="LICENSE">GPL-3.0</a></p>
@@ -58,16 +58,23 @@
 
 | 方案 | 版本 / commit | 平均延迟 (ms) | 平均 QPS | 标准差 (ms) | 相对基线 QPS |
 |---|---|---|---|---|---|
-| Ultralytics（TensorRT engine） | 8.4.220 | 1.95 | 513.6 | 0.057 | 基线 |
-| TensorRT-Alpha | v2.0 f7e92a5 | 1.91 | 526.6 | 0.129 | +2.5% |
-| TensorRT-YOLO 社区版 | 6.4 a011c1b5 | 1.07 | 939.5 | 0.027 | +82.9% |
-| TensorRT-YOLO 专业版（双帧） | d4f3e97 | 0.90 | 1108.7 | 0.015 | +115.9% |
+| Ultralytics（TensorRT engine） | 8.4.239 | 1.51 | 664.0 | 0.051 | 基线 |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
+| TensorRT-YOLO 社区版 | 6.4 a011c1b5 | 0.86 | 1160.4 | 0.003 | +74.8% |
+| TensorRT-YOLO 专业版（双帧） | 6f143c1 | 0.63 | 1586.2 | 0.001 | +138.9% |
 
 </div>
 
-- **测试条件**：NVIDIA GeForce RTX 3080，10240 MiB，SM 8.6；CUDA 12.6.20；TensorRT 10.3.0；Linux 容器；YOLO11n Detect，FP16，batch 1，640×640。
-- **测量协议**：预热 100 帧后，每方案测 5 轮 × 1000 帧，每轮为独立进程；取 5 轮均值的算术平均，标准差按轮均值计算。
-- **统计范围**：端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；各方均为 TensorRT engine 推理（非 PyTorch `.pt`）；社区版与专业版使用 CUDA Graph。能力与授权差异见[社区版与专业版](#社区版与专业版)。
+- **测试环境**：RTX 4090（锁频 `SM 2520 / Mem 10501 MHz`）· CUDA 12.6 · TensorRT 10.3.0 · 裸金属 Linux · YOLO11n Detect（FP16，batch 1，640×640）。完整复现脚本与原始数据见 [`benchmarks/`](benchmarks/README.md)。
+
+<details>
+<summary><strong>查看完整测试协议与统计口径</strong></summary>
+
+- **构建参数**：统一使用 `trtexec --fp16 --noTF32 --builderOptimizationLevel=5`；Ultralytics 使用官方 `format="engine"` 导出。
+- **测量协议**：3000 帧 GPU 预热 + 每进程预热 300 帧，每方案 5 轮 × 1000 帧（独立进程，轮间休眠 10 s）；平均延迟取 5 轮均值，标准差按轮均值计算，平均 QPS = `1000 / 平均延迟`。
+- **统计范围**：端到端单帧延迟 = 预处理 + 推理 + 后处理（不含磁盘读图与结果绘制）；所有方案均走 TensorRT engine，而非 PyTorch `.pt`。
+
+</details>
 <!-- BENCHMARK:END -->
 
 ## 核心优势
@@ -166,7 +173,7 @@ print(result)
 </details>
 
 <details>
-<summary><strong>C++ 推理</strong></summary>
+<summary><strong>4. C++ 推理</strong></summary>
 
 ```cpp
 #include <iostream>
@@ -212,24 +219,55 @@ int main() {
 
 ## 社区版与专业版
 
-社区版 6.4 开源免费，专注稳定的同步推理；专业版重写执行路径，提供可配置流水线、多模型 Ensemble 和多会话，源码不公开。与开源方案的 Detect 对比见[性能对比](#性能对比)；下表补充社区版 → 专业版在 Detect / Segment 上的档位细节（测试条件同性能对比）。
+社区版 6.4 开源免费，专注稳定的同步推理；专业版面向生产级吞吐与工程部署重写执行路径，提供双帧流水线、多模型 Ensemble、原生 GPU 零拷贝 SAHI、DeepStream 原生插件与稳定 C ABI（闭源发布）。
+
+<div align="center">
+  <img src="assets/readme/performance.zh.svg" alt="社区版与专业版 Detect、Segment 吞吐对比" width="100%" style="display:block;margin:0 auto;">
+</div>
+
+### 原生 SAHI 大图小目标推理
+
+专业版将高清大图**仅上传显存一次**，由 GPU 原地完成 ROI 切片与预处理，经微批次流水线复用 CUDA Graph 批量推理，并在原生运行时内完成跨片合并（支持 **Detect / Segment / Pose / OBB**）。
+
+<div align="center">
+  <img src="assets/readme/sahi-compare.zh.svg" alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" width="100%" style="display:block;margin:0 auto;">
+</div>
+
+- **精度与口径摘要**：在全量 **VisDrone2019-DET-val**（548 张图、`38,759` GT 框，RTX 4090 锁频）上，专业版 SAHI 取得 **`AP50 = 0.3874–0.3880`**（较全图直推 `0.2262` **`+71.6%`**，高于官方 `sahi` `0.3837`），框匹配率 **`99.7%`**（`mean_iou = 0.9824`）；同 `batch=1` 静态引擎主口径达 **`4.30 ms`（`10.38×`）**，微批次扩展口径达 **`2.70 ms`（`16.57×`）**，C++ 原生入口进一步降至 **`2.42 ms`（`414.1 FPS`，`18.50×`）**。
+
+<details>
+<summary><strong>查看 VisDrone2019-DET-val 分分辨率与 C++ 原生入口明细</strong></summary>
+
+切片参数：`slice=640×640`、`overlap=0.2`、`GREEDY_NMM`、`IOS=0.5`、`standard_pred=0`，同权重 `visdrone-yolo11n`，排除磁盘读图与渲染。
 
 <div align="center">
 
-| 任务 | 社区版（同步） | 专业版（同步） | 专业版（双帧流水线） | 提升 |
-|---|---:|---:|---:|---:|
-| Detect | 939.5 qps（1.0651 ms） | **1037.8 qps（0.9637 ms）** | **1108.7 qps（0.9022 ms）** | **+18.0%** |
-| Segment | 261.9 qps（3.8186 ms） | **308.7 qps（3.2398 ms）** | **318.3 qps（3.1418 ms）** | **+21.5%** |
+| 方案（口径） | 引擎 / 调度 | `960×540`（121） | `1360×765`（408） | `1920×1080`（19） | **全集（548 张）** | 加速比 |
+|---|---|---:|---:|---:|---:|---:|
+| Ultralytics TRT Engine + 官方 `sahi` | `static b=1` 逐片串行 | 17.89 ms | 51.68 ms | 64.60 ms | 44.67 ms（22.4 FPS） | 1.00× |
+| **专业版 Python SAHI（主口径）** | `static b=1, if=1` | 1.95 ms | 4.91 ms | 6.33 ms | **4.30 ms（232.4 FPS）** | **10.38×** |
+| **专业版 Python SAHI（主口径）** | `static b=1, if=2` | 2.19 ms | 5.41 ms | 6.74 ms | **4.74 ms（210.8 FPS）** | **9.41×** |
+| **专业版 Python SAHI（微批次）** | `dynamic mb≤4, if=2` | 1.51 ms | 2.99 ms | 3.86 ms | **2.70 ms（371.0 FPS）** | **16.57×** |
+| **专业版 C++ SAHI（主口径）** | `static b=1, if=1` | 1.54 ms | 4.70 ms | 5.06 ms | **4.02 ms（249.0 FPS）** | **11.12×** |
+| **专业版 C++ SAHI（微批次）** | `dynamic mb≤4, if=2` | **1.04 ms** | **2.82 ms** | **2.56 ms** | **2.42 ms（414.1 FPS）** | **18.50×** |
 
 </div>
+
+</details>
+
+### 能力对比
 
 <div align="center">
 
 | 能力 | 社区版 6.4 | 专业版 |
 |---|---|---|
-| 执行方式 | 同步 `predict()` | `submit` / `dequeue`，可配置流水线深度 |
-| 多模型 Ensemble | 不支持 | 支持，多个模型共享前处理 |
-| 多会话 | 通过 `clone()` 创建实例 | 在已加载模型上直接开会话 |
+| 执行方式 | 同步 `predict()` | `submit` / `dequeue` 可配置双帧流水线与自动 CUDA Graph |
+| 多模型 Ensemble | 不支持 | 单次加载、共享前处理，原生多模型流水编排 |
+| 原生 SAHI | 不支持 | 单次上传、GPU ROI 切片、微批次流水线与原生跨片合并 |
+| Python 绑定 | 常规 `pybind11` | `nanobind` 零拷贝视图、GPU 零拷贝输入与 GIL 释放真并发 |
+| DeepStream 插件 | 不包含 | 原生 `gst-trtyolo` 插件，支持 PGIE / SGIE / Ensemble / SAHI |
+| 多会话 | 通过 `clone()` 创建实例 | 在已加载模型上直接开轻量会话 |
+| ABI 与部署 | 单一源码构建 | 稳定 C11/C++17 ABI，开发/部署仅换库与许可免重编 |
 | TensorRT | ≥ 8.6.1 | ≥ 10 |
 | 源码与许可 | 公开源码，GPL-3.0 | 闭源，单独授权 |
 

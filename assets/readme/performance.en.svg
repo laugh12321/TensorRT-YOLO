@@ -15,31 +15,31 @@
   <rect width="1200" height="430" rx="24" fill="url(#bg)"/>
   <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
   <text x="48" y="52" fill="#f5f5f7" font-size="27" font-weight="800">Community → Professional throughput</text>
-  <text x="48" y="80" fill="#86868b" font-size="14">YOLO11n · RTX 3080 · FP16 · batch = 1 · 640 × 640 · higher is better</text>
-  <circle cx="56" cy="112" r="5" fill="#3dd3ff"/><text x="70" y="117" fill="#c7c7cb" font-size="12">TensorRT-YOLO Community</text><circle cx="276" cy="112" r="5" fill="#9af0ff"/><text x="290" y="117" fill="#c7c7cb" font-size="12">TensorRT-YOLO Professional (dual-frame)</text>
+  <text x="48" y="80" fill="#86868b" font-size="14">YOLO11n · RTX 4090 locked · FP16 · batch = 1 · 640 × 640 · higher is better</text>
+  <circle cx="56" cy="112" r="5" fill="#3dd3ff"/><text x="70" y="117" fill="#c7c7cb" font-size="12">Community 6.4</text><circle cx="276" cy="112" r="5" fill="#9af0ff"/><text x="290" y="117" fill="#c7c7cb" font-size="12">Professional · dual-frame</text>
 
   <text x="48" y="192" fill="#f5f5f7" font-size="18" font-weight="750">Detect</text>
   <rect x="190" y="152" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar" x="190" y="152" width="644.0" height="28" rx="8" fill="url(#community)"/>
-  <text x="826.0" y="172" text-anchor="end" fill="#fff" font-size="12" font-weight="700">939.5 qps</text>
+  <rect class="bar" x="190" y="152" width="556.0" height="28" rx="8" fill="url(#community)"/>
+  <text x="738.0" y="172" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1160.4 qps</text>
   <rect x="190" y="192" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
   <rect class="bar d1" x="190" y="192" width="760.0" height="28" rx="8" fill="url(#pro)"/>
-  <text x="942.0" y="212" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1108.7 qps</text>
+  <text x="942.0" y="212" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1586.2 qps</text>
   <rect x="1056" y="166" width="100" height="40" rx="20" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
-  <text x="1106.0" y="192" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+18.0%</text>
+  <text x="1106.0" y="192" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+36.7%</text>
 
   <text x="48" y="302" fill="#f5f5f7" font-size="18" font-weight="750">Segment</text>
   <rect x="190" y="262" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d2" x="190" y="262" width="625.4" height="28" rx="8" fill="url(#community)"/>
-  <text x="807.4" y="282" text-anchor="end" fill="#fff" font-size="12" font-weight="700">261.9 qps</text>
+  <rect class="bar d2" x="190" y="262" width="501.4" height="28" rx="8" fill="url(#community)"/>
+  <text x="683.4" y="282" text-anchor="end" fill="#fff" font-size="12" font-weight="700">387.3 qps</text>
   <rect x="190" y="302" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
   <rect class="bar d3" x="190" y="302" width="760.0" height="28" rx="8" fill="url(#pro)"/>
-  <text x="942.0" y="322" text-anchor="end" fill="#fff" font-size="12" font-weight="700">318.3 qps</text>
+  <text x="942.0" y="322" text-anchor="end" fill="#fff" font-size="12" font-weight="700">587.1 qps</text>
   <rect x="1056" y="276" width="100" height="40" rx="20" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
-  <text x="1106.0" y="302" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+21.5%</text>
+  <text x="1106.0" y="302" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+51.6%</text>
 
   <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
-  <text x="48" y="378" fill="#86868b" font-size="12">Warmup 100 · 5 rounds × 1000 frames · mean QPS · CUDA Graph enabled</text>
+  <text x="48" y="378" fill="#86868b" font-size="12">Warmup 300 · 5 rounds × 1000 frames · mean QPS (1000 / mean ms) · CUDA Graph enabled</text>
   <text x="48" y="400" fill="#5f5f64" font-size="11">Gain is Community sync → Professional dual-frame. Results vary by system and workload.</text>
   <circle class="pulse d4" cx="1147" cy="395" r="5" fill="#76B900"/>
 </svg>
