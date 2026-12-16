@@ -1,0 +1,278 @@
+{
+  "dataset": "VisDrone2019-DET-val",
+  "images": 548,
+  "gt_boxes": 38759,
+  "gpu": "NVIDIA GeForce RTX 4090 (locked SM 2520 / Mem 10501 MHz)",
+  "slice_config": {
+    "slice_width": 640,
+    "slice_height": 640,
+    "overlap_w": 0.2,
+    "overlap_h": 0.2,
+    "standard_pred": false,
+    "postprocess_type": "GREEDY_NMM",
+    "match_metric": "IOS",
+    "match_threshold": 0.5
+  },
+  "full_frame_baseline": {
+    "scheme": "pro-full-640",
+    "AP50": 0.22616947807969878,
+    "AP75": 0.1492076687060736,
+    "AP50_95": 0.14243711452550306
+  },
+  "schemes": {
+    "ultralytics-sahi": {
+      "scope": "baseline",
+      "engine_schedule": "static b=1 serial",
+      "overall": {
+        "images": 548,
+        "mean_ms": 44.66513525910763,
+        "fps": 22.388827307896506,
+        "speedup_vs_ultralytics": 1.0
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 17.889573966836785,
+          "fps": 55.89848041399831
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 51.67769203921589,
+          "fps": 19.35070937845182
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 64.59775368440253,
+          "fps": 15.480414456601379
+        }
+      },
+      "accuracy": {
+        "AP50": 0.3836862675317884,
+        "AP75": 0.24330694271364223,
+        "AP50_95": 0.23664339526776906
+      }
+    },
+    "pro-py-sahi-static-if1": {
+      "scope": "primary",
+      "engine_schedule": "static b=1, if=1",
+      "overall": {
+        "images": 548,
+        "mean_ms": 4.30277875545013,
+        "fps": 232.40795235714745,
+        "speedup_vs_ultralytics": 10.380532627324232
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 1.9467966280335682,
+          "fps": 513.6643374044087
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 4.907026166655865,
+          "fps": 203.78941665222447
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 6.331246842053492,
+          "fps": 157.94677177294474
+        }
+      },
+      "accuracy": {
+        "AP50": 0.38803629338930923,
+        "AP75": 0.24654878448202572,
+        "AP50_95": 0.23857678356549222
+      }
+    },
+    "pro-py-sahi-static-if2": {
+      "scope": "primary",
+      "engine_schedule": "static b=1, if=2",
+      "overall": {
+        "images": 548,
+        "mean_ms": 4.744174527325141,
+        "fps": 210.7848255244985,
+        "speedup_vs_ultralytics": 9.414732742619128
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 2.194475181756035,
+          "fps": 455.68981974076956
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 5.407270821033129,
+          "fps": 184.9361781751736
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 6.7426131052726355,
+          "fps": 148.31045239982893
+        }
+      },
+      "accuracy": {
+        "AP50": 0.38803629338930923,
+        "AP75": 0.24654878448202572,
+        "AP50_95": 0.23857678356549222
+      }
+    },
+    "pro-py-sahi-dynamic-if2": {
+      "scope": "micro-batch",
+      "engine_schedule": "dynamic mb<=4, if=2",
+      "overall": {
+        "images": 548,
+        "mean_ms": 2.6955930036481495,
+        "fps": 370.97588495244815,
+        "speedup_vs_ultralytics": 16.569688079268246
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 1.5064260661189515,
+          "fps": 663.8228204430428
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 2.994220137247348,
+          "fps": 333.976779983626
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 3.856084000098666,
+          "fps": 259.3304502636387
+        }
+      },
+      "accuracy": {
+        "AP50": 0.387438591495754,
+        "AP75": 0.2464398686826373,
+        "AP50_95": 0.23866412080464716
+      }
+    },
+    "pro-cpp-sahi-static-if1": {
+      "scope": "primary",
+      "engine_schedule": "static b=1, if=1",
+      "overall": {
+        "images": 548,
+        "mean_ms": 4.015599649635036,
+        "fps": 249.02880945586458,
+        "speedup_vs_ultralytics": 11.122905457760732
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 1.53783488,
+          "fps": 650.264869
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 4.70170222,
+          "fps": 212.688927
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 5.06189879,
+          "fps": 197.554325
+        }
+      },
+      "accuracy": {
+        "AP50": 0.38803629338930923,
+        "AP75": 0.24654878448202572,
+        "AP50_95": 0.23857678356549222
+      }
+    },
+    "pro-cpp-sahi-static-if2": {
+      "scope": "primary",
+      "engine_schedule": "static b=1, if=2",
+      "overall": {
+        "images": 548,
+        "mean_ms": 4.02412251459854,
+        "fps": 248.5013804555509,
+        "speedup_vs_ultralytics": 11.099347770122145
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 1.543538,
+          "fps": 647.862249
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 4.71096307,
+          "fps": 212.270821
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 5.07253211,
+          "fps": 197.140201
+        }
+      },
+      "accuracy": {
+        "AP50": 0.38803629338930923,
+        "AP75": 0.24654878448202572,
+        "AP50_95": 0.23857678356549222
+      }
+    },
+    "pro-cpp-sahi-dynamic-if2": {
+      "scope": "micro-batch",
+      "engine_schedule": "dynamic mb<=4, if=2",
+      "overall": {
+        "images": 548,
+        "mean_ms": 2.414761644160584,
+        "fps": 414.11954774841496,
+        "speedup_vs_ultralytics": 18.496705613623437
+      },
+      "by_resolution": {
+        "960x540": {
+          "count": 121,
+          "mean_ms": 1.03748194,
+          "fps": 963.872198
+        },
+        "1360x765": {
+          "count": 408,
+          "mean_ms": 2.81635257,
+          "fps": 355.06918
+        },
+        "1920x1080": {
+          "count": 19,
+          "mean_ms": 2.56222189,
+          "fps": 390.28626
+        }
+      },
+      "accuracy": {
+        "AP50": 0.387438591495754,
+        "AP75": 0.2464398686826373,
+        "AP50_95": 0.23866412080464716
+      }
+    }
+  },
+  "box_match_vs_official_sahi": {
+    "static": {
+      "images": 548,
+      "iou_threshold": 0.5,
+      "total_pro": 34810,
+      "total_ref": 34375,
+      "matched": 34269,
+      "pro_only": 541,
+      "ref_only": 106,
+      "match_rate_vs_ref": 0.9969163636363636,
+      "mean_iou": 0.9823932559087802,
+      "min_iou": 0.50098040188166,
+      "mean_abs_dscore": 0.0012849673010045144,
+      "max_abs_dscore": 0.327131450176239
+    },
+    "dynamic": {
+      "images": 548,
+      "iou_threshold": 0.5,
+      "total_pro": 34821,
+      "total_ref": 34375,
+      "matched": 34276,
+      "pro_only": 545,
+      "ref_only": 99,
+      "match_rate_vs_ref": 0.99712,
+      "mean_iou": 0.9823560957608388,
+      "min_iou": 0.50098040188166,
+      "mean_abs_dscore": 0.0013217587458279102,
+      "max_abs_dscore": 0.17525947093963623
+    }
+  }
+}

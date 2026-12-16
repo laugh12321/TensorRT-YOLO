@@ -1,10 +1,11 @@
-# YOLO11n deployment benchmark
+# YOLO11n Deployment & SAHI Benchmarks
 
 English · [中文](README.cn.md)
 
-End-to-end comparison of three TensorRT deployment paths for the same model,
-weights, and GPU. Retained results can be traced to `raw/*.json`, `logs/*.log`
-and `throughput-summary.json`.
+End-to-end comparison of TensorRT deployment paths for the same model, weights,
+and GPU, together with accuracy consistency gates and VisDrone2019-DET-val SAHI
+results. Every number in the root README traces to `throughput-summary.json`,
+`accuracy-summary.json`, `sahi-summary.json`, and `logs/{detect,segment}/`.
 
 ## Schemes
 
@@ -12,35 +13,33 @@ and `throughput-summary.json`.
 |---|---|
 | Ultralytics | Official `YOLO(...).export(format="engine")` + `YOLO(engine).predict()` Python pipeline |
 | TensorRT-Alpha | `IModel` C++ API (`yolov11` detector), original ONNX without embedded NMS |
-| TensorRT-YOLO | Community 6.4 C++ `predict()` benchmark, default CUDA Graph path |
-| TensorRT-YOLO Pro | Professional `d4f3e97`, synchronous (in-flight 1) and dual-frame (in-flight 2); see the report |
+| TensorRT-YOLO Community | Community 6.4 (`a011c1b5`) C++ `predict()` benchmark |
+| TensorRT-YOLO Pro | Professional (`6f143c1`), synchronous (`in-flight 1`) and dual-frame (`in-flight 2`) with CUDA Graph |
 
-The retained run uses YOLO11n Detect and Segment, FP16, static batch 1, 640×640,
-with a dummy input filled with 114. Professional results are included in
-`throughput-summary.json` and the tables below.
+The throughput run uses YOLO11n Detect and Segment, FP16, static batch 1,
+640×640, with a dummy BGR input filled with 114. Accuracy gates run on COCO128,
+COCO128-seg, and FP32 golden inputs; SAHI runs on the full VisDrone2019-DET-val
+split (548 images, 38,759 GT boxes).
 
 ## Environment (locked for this run)
 
 | Item | Value |
 |---|---|
-| GPU | NVIDIA GeForce RTX 3080 (10240 MiB), SM 8.6 |
-| Clock | SM 1965 MHz (not locked), memory 9701 MHz |
-| OS | Linux container (`/workspace` mounted from `D:\`) |
-| CUDA Toolkit | 12.6.20 |
+| GPU | NVIDIA GeForce RTX 4090 (24564 MiB), SM 8.9 |
+| Clock | Locked `SM 2520 MHz` / `Mem 10501 MHz` (verified via per-round `*-gpu-{before,after}.csv`) |
+| OS | Bare-metal Linux |
+| CUDA Runtime / Driver | 12.6 / 12.8 |
 | TensorRT | 10.3.0 |
-| Ultralytics | 8.4.220 |
-| TensorRT-Alpha | commit `f7e92a58` |
-| TensorRT-YOLO | Community 6.4, commit `a011c1b5` |
-| TensorRT-YOLO Pro | commit `d4f3e97` |
+| Ultralytics | 8.4.239 |
+| TensorRT-Alpha | v2.0, commit `f7e92a5` |
+| TensorRT-YOLO Community | 6.4, commit `a011c1b5` |
+| TensorRT-YOLO Pro | commit `6f143c1` |
 
-The run was executed in the separate TensorRT-YOLO-Pro project. This directory
-retains the original measurements, logs and summary, but not the engine assets
-or the Markdown report.
-
-## Fixed inputs
-
-The retained run uses a 640×640 BGR dummy input filled with 114. Image decoding
-is outside the measured region.
+The run was executed on bare-metal Linux in the separate TensorRT-YOLO-Pro
+project (`release-4090-20261215`). This directory retains the sanitized
+per-round logs (host path prefixes normalized to `<workspace>`), per-round GPU
+telemetry CSVs, and structured JSON summaries, without engine binaries or large
+per-frame prediction dumps.
 
 ## Export and build commands
 
@@ -65,7 +64,7 @@ trtexec --onnx=yolo11n.onnx --saveEngine=yolo11n.engine \
   --fp16 --noTF32 --builderOptimizationLevel=5 --tacticSources=-CUDNN,+CUBLAS_LT
 ```
 
-TensorRT-YOLO engine (per the Community quick start):
+TensorRT-YOLO engine (Community quick start):
 
 ```bash
 trtyolo-export -i yolo11n.onnx -o yolo11n-trtyolo.onnx \
@@ -77,99 +76,139 @@ trtexec --onnx=yolo11n-trtyolo.onnx --saveEngine=yolo11n.engine \
 
 Notes:
 
-- Ultralytics uses its official engine exporter as a reference and does not
-  share the three-side build settings.
+- Ultralytics uses its official `format="engine"` exporter as the reference path
+  and does not share the `trtexec` flags above.
 - Professional uses `--staticPlugins` without serializing plugins into the
   engine; Community uses `--setPluginsToSerialize`.
 - Alpha Segment leaves NMS and mask decoding outside the engine and uses a
-  different ONNX source, so its Segment result is not a same-asset A/B test.
-
-## Consistency gate
-
-The accuracy gate was not run. The report records this limitation; the earlier
-image-based consistency artifacts are not retained.
+  different ONNX source, so its Segment latency is not a same-asset A/B test.
 
 ## Measurement protocol
 
-- Each round runs in a separate OS process per scheme.
-- Warmup: 100 frames, discarded.
-- 5 rounds × 1000 frames, with 10 seconds between rounds. Fixed order:
-  Community, Pro in-flight 1, Pro in-flight 2, Alpha, Ultralytics.
-- End-to-end latency is wall-clock time around one inference/API cycle.
-  Includes preprocessing, engine inference, and postprocessing; excludes image
-  decoding and rendering.
-- Per-round result = arithmetic mean of 1000 frames. Final result = arithmetic
-  mean of the 5 round means; SD/min/max are computed across the 5 round means.
-- Final QPS is the arithmetic mean of the five round QPS values.
-- Delta in the Detect table is reported against the Ultralytics baseline.
-- Timing boundaries differ: the Python Ultralytics path includes interpreter
-  and PyTorch tensor overhead, so cross-scheme latency is a trend comparison.
-- Stage attribution was not measured in this run.
+- **Pre-heat & warmup**: 3000-frame GPU pre-heat before the matrix, plus 300
+  warmup frames discarded per process.
+- **Rounds**: 5 rounds × 1000 frames per scheme, each round in a fresh OS
+  process with rotated scheme order and a 10 s cool-down between rounds.
+- **Scope**: end-to-end single-frame wall-clock latency = preprocessing +
+  inference + postprocessing (excluding disk image decoding and rendering).
+- **Statistics**: per-round latency = arithmetic mean of 1000 frames; final mean
+  latency = arithmetic mean of the 5 round means; SD / min / max are computed
+  across the 5 round means; `Mean QPS = 1000 / Mean (ms)`.
+- **Baseline**: `QPS vs baseline` is reported against the Ultralytics TensorRT
+  engine baseline.
+- **Timing boundaries**: Python Ultralytics includes interpreter and PyTorch
+  tensor overhead, so cross-scheme latency is a trend comparison.
 
 ## Layout
 
-```
+```text
 benchmarks/
-  throughput-summary.json  per-round QPS / frame ms, means, SD and CV
-  results-detect.txt      Detect round records
-  results-segment.txt     Segment round records
-  raw/*.json              50 primary + 20 full-detail per-round JSON files
-  logs/*.log              50 per-round logs
-  scripts/generate_visuals.py  bilingual README chart renderer
+  README.md / README.cn.md        this documentation (EN / ZH)
+  throughput-summary.json         Detect & Segment per-round metrics, means, SD, CV, and mean QPS
+  accuracy-summary.json           COCO128 / COCO128-seg AP and FP32 golden / preprocess alignment gates
+  sahi-summary.json               VisDrone2019-DET-val SAHI per-resolution latency, AP, and box-match summary
+  logs/detect/*.{log,csv}         25 per-round logs (with embedded JSON + 1000 latencies) & 50 GPU telemetry CSVs
+  logs/segment/*.{log,csv}        25 per-round logs (with embedded JSON + 1000 latencies) & 50 GPU telemetry CSVs
+  scripts/generate_visuals.py     bilingual README SVG chart renderer
 ```
 
 ## Visuals
 
-Regenerate the Detect SVG charts and JSON snapshot from the retained summary:
+Regenerate the bilingual README SVG charts and JSON snapshot from
+`throughput-summary.json`:
 
 ```bash
 python benchmarks/scripts/generate_visuals.py
 ```
 
-`generate_visuals.py` writes the Detect ladder SVG used in the README
-(Ultralytics → Alpha → Community → Professional dual-frame) and keeps the
-Community → Professional Detect/Segment chart available for later use.
-Stage timings were not measured in this run.
+`generate_visuals.py` renders `assets/readme/benchmark-compare.{en,zh}.svg`
+(Detect throughput ladder) and `assets/readme/performance.{en,zh}.svg`
+(Community → Professional Detect & Segment comparison).
 
-## Results
+## Throughput Results
 
 <!-- BENCH-RESULTS:START -->
-### Detect
+### Detect (YOLO11n, FP16, static batch 1, 640×640)
 
-| Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | Latency improvement |
+| Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | QPS vs baseline |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Ultralytics | 8.4.220 | 1.949 | 0.057 | 1.879 | 2.025 | 513.6 | baseline |
-| TensorRT-Alpha | v2.0 f7e92a5 | 1.907 | 0.129 | 1.726 | 2.123 | 526.6 | +2.1% |
-| TensorRT-YOLO | 6.4 a011c1b5 | 1.065 | 0.027 | 1.030 | 1.093 | 939.5 | +45.3% |
-| TensorRT-YOLO Pro (sync) | d4f3e97 | 0.964 | 0.012 | 0.953 | 0.986 | 1037.8 | +50.5% |
-| TensorRT-YOLO Pro (dual-frame) | d4f3e97 | 0.902 | 0.015 | 0.887 | 0.927 | 1108.7 | +53.7% |
+| Ultralytics (TensorRT engine) | 8.4.239 | 1.506 | 0.051 | 1.451 | 1.561 | 664.0 | baseline |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.939 | 0.016 | 0.923 | 0.964 | 1064.9 | +60.4% |
+| TensorRT-YOLO Community | 6.4 a011c1b5 | 0.862 | 0.003 | 0.860 | 0.868 | 1160.4 | +74.8% |
+| TensorRT-YOLO Pro (sync) | 6f143c1 | 0.636 | <0.001 | 0.636 | 0.636 | 1572.8 | +136.9% |
+| TensorRT-YOLO Pro (dual-frame) | 6f143c1 | 0.630 | 0.001 | 0.629 | 0.631 | 1586.2 | +138.9% |
 
-### Segment
+### Segment (YOLO11n-seg, FP16, static batch 1, 640×640)
 
-| Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | Latency improvement |
+| Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | QPS vs baseline |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Ultralytics | 8.4.220 | 5.879 | 0.055 | 5.781 | 5.945 | 170.1 | baseline |
-| TensorRT-YOLO | 6.4 a011c1b5 | 3.819 | 0.049 | 3.750 | 3.879 | 261.9 | +35.0% |
-| TensorRT-YOLO Pro (sync) | d4f3e97 | 3.240 | 0.027 | 3.206 | 3.281 | 308.7 | +44.9% |
-| TensorRT-YOLO Pro (dual-frame) | d4f3e97 | 3.142 | 0.026 | 3.110 | 3.176 | 318.3 | +46.6% |
-| TensorRT-Alpha | v2.0 f7e92a5 | 2.335 | 0.073 | 2.247 | 2.464 | 428.6 | +60.3% |
+| Ultralytics (TensorRT engine) | 8.4.239 | 1.604 | 0.061 | 1.519 | 1.667 | 623.5 | baseline |
+| TensorRT-YOLO Community | 6.4 a011c1b5 | 2.582 | 0.062 | 2.503 | 2.640 | 387.3 | -37.9% |
+| TensorRT-YOLO Pro (sync) | 6f143c1 | 1.707 | 0.002 | 1.705 | 1.709 | 586.0 | -6.0% |
+| TensorRT-YOLO Pro (dual-frame) | 6f143c1 | 1.703 | 0.001 | 1.703 | 1.705 | 587.1 | -5.9% |
+| TensorRT-Alpha | v2.0 f7e92a5 | 1.015 | 0.109 | 0.933 | 1.200 | 984.8 | +57.9% |
 
-Mean latency is the arithmetic mean of the round means; SD, min and max are
-across those round means. Raw per-round values:
-`raw/`, `logs/` and `results-*.txt`.
+Mean latency is the arithmetic mean of the 5 round means; SD, min, and max are
+computed across those round means; `Mean QPS = 1000 / Mean (ms)`. Compared with
+Community 6.4, Pro dual-frame delivers **+36.7%** QPS on Detect and **+51.6%**
+QPS on Segment. Raw per-round records: `logs/detect/` and `logs/segment/`.
 <!-- BENCH-RESULTS:END -->
 
-See `throughput-summary.json` for the authoritative numbers.
+See `throughput-summary.json` for full per-round numbers.
+
+## Accuracy & Consistency Gate
+
+Full metrics are recorded in `accuracy-summary.json`.
+
+### Golden FP32 & Preprocessing Alignment (Pro vs Ultralytics)
+
+- **Preprocessing alignment (`640×640`)**: `max|diff| = 0` vs both exact
+  bilinear golden reference and Ultralytics `INTER_LINEAR`.
+- **Preprocessing alignment (`416×416`)**: `max|diff| = 0` vs exact bilinear
+  golden reference; `max|diff| = 1` (`mean|diff| = 0.062`) vs Ultralytics
+  `INTER_LINEAR`.
+- **FP32 detection gate (`conf=0.25`, `iou_thr=0.5`, gate: `min_iou ≥ 0.95`, `max|Δscore| ≤ 0.05`)**:
+  - `640×640`: `8 / 8` matched, `min_iou = 0.9990`, `mean_iou = 0.9996`, `max|Δscore| = 0.00025` (**PASS**).
+  - `416×416`: `4 / 4` matched, `min_iou = 0.9926`, `mean_iou = 0.9967`, `max|Δscore| = 0.00154` (**PASS**).
+
+### Dataset Evaluation (COCO128 / COCO128-seg, FP16, 640×640)
+
+| Scheme | COCO128 Detect AP50 | COCO128 Detect AP50:95 | COCO128-seg Mask AP50 | COCO128-seg Mask AP50:95 |
+|---|---:|---:|---:|---:|
+| Ultralytics | 0.5496 | 0.4278 | 0.4784 | 0.3332 |
+| TensorRT-Alpha | 0.5500 | 0.4268 | 0.4770 | 0.3331 |
+| TensorRT-YOLO Community | 0.5437 | 0.4225 | 0.3357 | 0.1381 |
+| TensorRT-YOLO Pro (C++ / Python) | 0.5431 | 0.4191 | 0.4770 | 0.3220 |
+
+## Native SAHI Results (VisDrone2019-DET-val)
+
+Measured on all **548 images** (`38,759` GT boxes) of VisDrone2019-DET-val with
+`visdrone-yolo11n`, `slice=640×640`, `overlap=0.2`, `GREEDY_NMM`, `IOS=0.5`,
+`standard_pred=0`, excluding disk decode and rendering. Full breakdown is in
+`sahi-summary.json`.
+
+| Scheme (scope) | Engine / schedule | `960×540` (121) | `1360×765` (408) | `1920×1080` (19) | Overall (548) | Speedup | AP50 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Ultralytics TRT Engine + official `sahi` | `static b=1` serial | 17.89 ms | 51.68 ms | 64.60 ms | 44.67 ms (22.4 FPS) | 1.00× | 0.3837 |
+| Pro Python SAHI (primary) | `static b=1, if=1` | 1.95 ms | 4.91 ms | 6.33 ms | 4.30 ms (232.4 FPS) | 10.38× | 0.3880 |
+| Pro Python SAHI (primary) | `static b=1, if=2` | 2.19 ms | 5.41 ms | 6.74 ms | 4.74 ms (210.8 FPS) | 9.41× | 0.3880 |
+| Pro Python SAHI (micro-batch) | `dynamic mb≤4, if=2` | 1.51 ms | 2.99 ms | 3.86 ms | 2.70 ms (371.0 FPS) | 16.57× | 0.3874 |
+| Pro C++ SAHI (primary) | `static b=1, if=1` | 1.54 ms | 4.70 ms | 5.06 ms | 4.02 ms (249.0 FPS) | 11.12× | 0.3880 |
+| Pro C++ SAHI (primary) | `static b=1, if=2` | 1.54 ms | 4.71 ms | 5.07 ms | 4.02 ms (248.5 FPS) | 11.10× | 0.3880 |
+| Pro C++ SAHI (micro-batch) | `dynamic mb≤4, if=2` | 1.04 ms | 2.82 ms | 2.56 ms | 2.41 ms (414.1 FPS) | 18.50× | 0.3874 |
+
+- **Full-frame baseline (`640×640`)**: `AP50 = 0.2262` (`AP50:95 = 0.1306`); Pro
+  SAHI reaches `AP50 = 0.3874–0.3880` (**+71.3%–71.6%** over full-frame, above
+  official `sahi` `0.3837`).
+- **Box consistency vs official `sahi`**: `99.7%` match rate (`34,276 / 34,375`
+  dynamic; `34,269 / 34,375` static), `mean_iou = 0.9824`, `mean|Δscore| = 0.0013`.
 
 ## Caveats
 
 - The four harnesses do not share an identical timing boundary. Cross-scheme
   latency is a trend comparison, not a strict same-boundary measurement.
-- The container could not lock clocks; absolute values are not directly
-  comparable with lock-clock runs.
-- Alpha Detect varies from 471.14 to 579.22 QPS between rounds (23%); quote its
-  mean rather than an individual round.
-- Alpha Segment does not embed NMS and uses a different ONNX source, so its lead
-  cannot be attributed to a runtime-library change.
-- The accuracy gate was not run in this round.
+- Alpha Segment does not embed NMS and uses a different ONNX source, so its
+  Segment throughput cannot be attributed solely to the runtime library.
+- COCO128 / COCO128-seg are small sanity datasets (128 images) rather than full
+  COCO val2017; frozen engine score thresholds and NMS truncate recall slightly.
 - Results vary with GPU, driver, CUDA, TensorRT version, clocks, and input size.
