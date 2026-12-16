@@ -3,9 +3,10 @@
 [English](README.md) · 中文
 
 在相同模型、权重与 GPU 上，对各 TensorRT 部署路径做端到端性能对比，同时留存本次
-RTX 4090 锁频跑次的精度一致性门禁与 VisDrone2019-DET-val SAHI 实测结果。根 README
-中的所有数值均可溯源至 `throughput-summary.json`、`accuracy-summary.json`、
-`sahi-summary.json` 与 `logs/{detect,segment}/`。
+RTX 4090 锁频跑次的精度一致性门禁、VisDrone2019-DET-val SAHI、多模型 Ensemble 与
+Python 绑定（`pybind11` vs `nanobind`）实测结果。根 README 中的所有数值均可溯源至
+`throughput-summary.json`、`accuracy-summary.json`、`sahi-summary.json`、
+`ensemble-summary.json`、`pybind-summary.json` 与 `logs/`。
 
 ## 方案
 
@@ -58,7 +59,7 @@ TensorRT-Alpha engine（按其 `configs/yolov11.ini` 指引）：
 
 ```bash
 trtexec --onnx=yolo11n.onnx --saveEngine=yolo11n.engine \
-  --fp16 --noTF32 --builderOptimizationLevel=5 --tacticSources=-CUDNN,+CUBLAS_LT
+  --fp16 --noTF32 --builderOptimizationLevel=5
 ```
 
 TensorRT-YOLO engine（按社区版快速开始）：
@@ -67,7 +68,7 @@ TensorRT-YOLO engine（按社区版快速开始）：
 trtyolo-export -i yolo11n.onnx -o yolo11n-trtyolo.onnx \
   --conf-thres 0.25 --iou-thres 0.7 --max-dets 300 -s
 trtexec --onnx=yolo11n-trtyolo.onnx --saveEngine=yolo11n.engine \
-  --fp16 --noTF32 --builderOptimizationLevel=5 --tacticSources=-CUDNN,+CUBLAS_LT \
+  --fp16 --noTF32 --builderOptimizationLevel=5 \
   --setPluginsToSerialize
 ```
 
@@ -99,22 +100,28 @@ benchmarks/
   throughput-summary.json         Detect & Segment 每轮指标、均值、SD、CV 与平均 QPS
   accuracy-summary.json           COCO128 / COCO128-seg AP 与 FP32 黄金样本 / 预处理对齐门禁
   sahi-summary.json               VisDrone2019-DET-val SAHI 分分辨率延迟、AP 与框匹配汇总
+  ensemble-summary.json           专业版多模型 Ensemble 3 轮吞吐汇总
+  pybind-summary.json             Python 绑定对照汇总（社区版 pybind11 vs 专业版 nanobind）
   logs/detect/*.{log,csv}         25 份每轮日志（内嵌完整 JSON 与 1000 帧延迟）+ 50 份 GPU 遥测 CSV
   logs/segment/*.{log,csv}        25 份每轮日志（内嵌完整 JSON 与 1000 帧延迟）+ 50 份 GPU 遥测 CSV
+  logs/sahi/*/*.json              脱敏后的 VisDrone2019-DET-val SAHI 汇总、分分辨率计时、精度与框匹配 JSON
+  logs/ensemble/*.json            18 份 Ensemble 每轮原始 JSON（3 轮 × 6 组配置）
+  logs/pybind/*.json              5 份隔离环境 Python 绑定实测 JSON
   scripts/generate_visuals.py     双语 README 图表渲染脚本
 ```
 
 ## 可视化
 
-从 `throughput-summary.json` 重新生成双语 README SVG 图表与 JSON 快照：
+从 `throughput-summary.json` 与 `sahi-summary.json` 重新生成双语 README SVG 图表与 JSON 快照：
 
 ```bash
 python benchmarks/scripts/generate_visuals.py
 ```
 
 `generate_visuals.py` 会渲染 `assets/readme/benchmark-compare.{en,zh}.svg`（Detect
-吞吐阶梯）以及 `assets/readme/performance.{en,zh}.svg`（社区版 → 专业版 Detect /
-Segment 吞吐对比）。
+吞吐阶梯）、`assets/readme/performance.{en,zh}.svg`（社区版 → 专业版 Detect /
+Segment 吞吐对比）以及 `assets/readme/sahi-compare.{en,zh}.svg`（VisDrone2019-DET-val
+SAHI 端到端延迟对比）。
 
 ## 吞吐结果
 
@@ -183,10 +190,39 @@ Segment 吞吐对比）。
 | Pro C++ SAHI（主口径） | `static b=1, if=2` | 1.54 ms | 4.71 ms | 5.07 ms | 4.02 ms (248.5 FPS) | 11.10× | 0.3880 |
 | Pro C++ SAHI（微批） | `dynamic mb≤4, if=2` | 1.04 ms | 2.82 ms | 2.56 ms | 2.41 ms (414.1 FPS) | 18.50× | 0.3874 |
 
-- **全图基线（`640×640`）**：`AP50 = 0.2262`（`AP50:95 = 0.1306`）；Pro SAHI 达到
+- **全图基线（`640×640`）**：`AP50 = 0.2262`（`AP50:95 = 0.1424`）；Pro SAHI 达到
   `AP50 = 0.3874–0.3880`（较全图提升 **+71.3%–71.6%**，高于官方 `sahi` 的 `0.3837`）。
 - **相对官方 `sahi` 框一致性**：`99.7%` 匹配率（dynamic `34,276 / 34,375`；static
   `34,269 / 34,375`），`mean_iou = 0.9824`，`mean|Δscore| = 0.0013`。
+- 脱敏后的分方案汇总、分分辨率计时、精度与框匹配 JSON 留存于 `logs/sahi/`。
+
+## 多模型 Ensemble 结果（专业版 C++ 入口）
+
+在同台 RTX 4090 锁频环境下实测（`YOLO11n` FP16，`batch=1`，`640×640`，预热 300 帧，
+3 轮 × 1000 帧）。一次加载多个 member 并共享 GPU 前处理与输入显存；社区版无此 API。
+完整逐轮记录见 `ensemble-summary.json` 与 `logs/ensemble/`。
+
+| Ensemble 组合 | 专业版同步 (`if=1`) 均值 (ms) | 专业版同步 (`if=1`) QPS | 专业版双帧 (`if=2`) 均值 (ms) | 专业版双帧 (`if=2`) QPS |
+|---|---:|---:|---:|---:|
+| **Detect ×2** | 0.8004 | 1249.4 | 0.6807 | **1469.0** |
+| **Detect + Segment** | 1.9596 | 510.3 | 1.8383 | **544.0** |
+| **Segment ×2** | 2.9619 | 337.6 | 2.8477 | **351.2** |
+
+## Python 绑定对照（`pybind11` vs `nanobind`）
+
+在隔离 Conda 环境（Python 3.10.22、NumPy 2.2.6、PyTorch 2.14.1+cu126）与同台 RTX 4090
+锁频环境下实测（`YOLO11n` FP16，`batch=1`，`640×640`，预热 300 帧 + 1000 帧）。完整记录见
+`pybind-summary.json` 与 `logs/pybind/`。
+
+| 对比维度 | 社区版（`pybind11`） | 专业版（`nanobind`） | 结论 |
+|---|---:|---:|---|
+| 推理 + 结果消费（Detect） | 1243.4 QPS（0.804 ms） | **1327.7 QPS（0.753 ms）** | +6.8%，零拷贝视图 |
+| 推理 + 结果消费（Segment） | 378.3 QPS（2.644 ms） | **519.7 QPS（1.924 ms）** | +37.4%，零拷贝视图 |
+| 2 线程并发（Detect） | 1230.3 QPS（持有 GIL） | **2270.8 QPS（释放 GIL）** | **1.85×** |
+| 2 线程并发（Segment） | 377.9 QPS（持有 GIL） | **675.7 QPS（释放 GIL）** | **1.79×** |
+| GPU 零拷贝输入（Detect） | N/A | **1846.4 QPS（0.542 ms）** | `__cuda_array_interface__`（跳过 H2D） |
+| GPU 零拷贝输入（Segment） | N/A | **617.5 QPS（1.619 ms）** | `__cuda_array_interface__`（跳过 H2D） |
+| Ensemble（Detect + Segment，`if=2`） | N/A | **544.8 QPS（p50 1.830 ms）** | 与 C++ 原生 544.0 QPS 持平 |
 
 ## 注意事项
 

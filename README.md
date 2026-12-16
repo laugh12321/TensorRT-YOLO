@@ -1,182 +1,147 @@
 <div align="center">
-  <a href="https://github.com/laugh12321/TensorRT-YOLO">
-    <img src="assets/logo.png" alt="TensorRT-YOLO" width="520">
+  <a href="https://trtyolo.laugh12321.cn/">
+    <img src="assets/logo.svg" alt="TensorRT-YOLO" width="320">
   </a>
 
-  <p><strong>Easier</strong> and <strong>faster YOLO-series inference</strong> deployment for NVIDIA devices.</p>
-  <p>Integrates TensorRT plugins, CUDA kernels, and CUDA Graph, supports C++ / Python, and uses a single <code>predict()</code> call for preprocessing, inference, and post-processing.</p>
-
   <p>
-    <a href="https://github.com/laugh12321/TensorRT-YOLO/releases"><img src="https://img.shields.io/github/v/release/laugh12321/TensorRT-YOLO?style=flat-square&color=0074d8&logo=github&label=release" alt="Latest release"></a>
-    <a href="https://github.com/laugh12321/TensorRT-YOLO"><img src="https://img.shields.io/github/stars/laugh12321/TensorRT-YOLO?style=flat-square&color=B88718&logo=github&label=stars" alt="GitHub stars"></a>
-    <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17">
-    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.8+">
-    <img src="https://img.shields.io/badge/NVIDIA-TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="NVIDIA TensorRT">
-    <img src="https://img.shields.io/badge/Linux-Windows-2496ED?style=flat-square&logo=linux&logoColor=white" alt="Linux and Windows">
-    <img src="https://img.shields.io/badge/Architecture-x86__64%20%7C%20ARM-64748B?style=flat-square" alt="x86_64 and ARM">
+    <a href="https://github.com/laugh12321/TensorRT-YOLO/releases"><img src="https://img.shields.io/github/v/release/laugh12321/TensorRT-YOLO?style=flat-square&labelColor=0d1117&color=0074d9&logo=github&label=release" alt="Release"></a>
+    <a href="https://github.com/laugh12321/TensorRT-YOLO"><img src="https://img.shields.io/github/stars/laugh12321/TensorRT-YOLO?style=flat-square&labelColor=0d1117&color=12c8f5&logo=github&label=stars" alt="Stars"></a>
+    <img src="https://img.shields.io/badge/C%2B%2B-17-0074d9?style=flat-square&labelColor=0d1117&logo=cplusplus&logoColor=white" alt="C++17">
+    <img src="https://img.shields.io/badge/Python-3.8%2B-0ea5e9?style=flat-square&labelColor=0d1117&logo=python&logoColor=white" alt="Python 3.8+">
+    <img src="https://img.shields.io/badge/TensorRT-8.6%20--%2010.x-76b900?style=flat-square&labelColor=0d1117&logo=nvidia&logoColor=white" alt="TensorRT">
+    <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-30363d?style=flat-square&labelColor=0d1117" alt="Linux & Windows">
+    <img src="https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM-30363d?style=flat-square&labelColor=0d1117" alt="x86_64 & ARM">
   </p>
 
   <p>
-    <a href="https://hellogithub.com/repository/942570b550824b1b9397e4291da3d17c" target="_blank" rel="noopener noreferrer"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=942570b550824b1b9397e4291da3d17c&claim_uid=2AGzE4dsO8ZUD9R&theme=neutral" alt="Featured by HelloGitHub" width="250" height="54"></a>
-    <a href="https://trendshift.io/repositories/16600?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-16600" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/16600/daily?language=C%2B%2B" alt="laugh12321%2FTensorRT-YOLO | Trendshift" width="250" height="55"/></a>
+    <a href="https://hellogithub.com/repository/942570b550824b1b9397e4291da3d17c" target="_blank" rel="noopener noreferrer"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=942570b550824b1b9397e4291da3d17c&claim_uid=2AGzE4dsO8ZUD9R&theme=neutral" alt="Featured by HelloGitHub" width="240" height="52"></a>
+    &nbsp;
+    <a href="https://trendshift.io/repositories/16600?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-16600" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/16600/daily?language=C%2B%2B" alt="laugh12321%2FTensorRT-YOLO | Trendshift" width="240" height="53"/></a>
   </p>
 
   <p>
-    <a href="#benchmark">Benchmark</a> ·
-    <a href="#key-advantages">Key advantages</a> ·
-    <a href="#use-cases">Use cases</a> ·
-    <a href="#architecture">Architecture</a> ·
-    <a href="#quick-start">Quick start</a> ·
-    <a href="#models-and-ecosystem">Ecosystem</a> ·
-    <a href="#community-vs-professional-edition">Editions</a>
+    <a href="https://trtyolo.laugh12321.cn/"><strong>Website</strong></a> ·
+    <a href="https://trtyolo.laugh12321.cn/models/">Models</a> ·
+    <a href="https://trtyolo.laugh12321.cn/pro/">Pro</a> ·
+    <a href="https://trtyolo.laugh12321.cn/docs/">Docs</a> ·
+    <a href="#benchmarks">Benchmarks</a> ·
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="README.cn.md">中文</a>
   </p>
-  <p>English · <a href="README.cn.md">中文</a> · <a href="LICENSE">GPL-3.0</a></p>
+</div>
+
+<div align="center">
+  <img src="assets/readme/hero.en.svg" alt="TensorRT-YOLO: Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA" width="100%">
 </div>
 
 <br>
 
-<div align="center">
-  <img src="assets/readme/hero.en.svg" alt="The complete workflow from ONNX export and TensorRT optimization to C++ and Python deployment" width="100%" style="display:block;margin:0 auto;">
-</div>
-
 > [!IMPORTANT]
 >
-> **This repository is Community Edition 6.4, licensed under GPL-3.0.** The Community inference API is frozen and will not receive a new runtime architecture.
->
-> Professional Edition will be released separately, and its source is not included here. Purchasing is not open yet; see [Community vs Professional Edition](#community-vs-professional-edition).
+> **This repository is the Community Edition (GPL-3.0).** The Community inference API is frozen and will not receive a new runtime architecture.
+> **TensorRT-YOLO Pro** is released separately as a closed-source commercial edition (purchasing is opening soon); see [Community vs Professional](#community-vs-professional) or the [official Pro page](https://trtyolo.laugh12321.cn/pro/).
+
+<br>
+
+## Features
+
+<div align="center">
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>GPU Pre/Post-Processing &amp; Pixel Alignment</strong><br>
+      <sub>CUDA kernels replicate LetterBox, SwapRB, and normalization with 0-pixel error in most cases, supporting custom normalization, border padding, and pitched buffers; Detect / Pose / Segment / OBB integrate dedicated TensorRT plugins.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>CUDA Graph &amp; Edge Concurrency</strong><br>
+      <sub>Collapses kernel-launch overhead with CUDA Graph for stable input shapes; supports multi-context concurrency via <code>clone()</code> over a shared engine, Jetson Zero Copy, and built-in CPU/GPU profiling.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Single-Header, Zero Dependencies</strong><br>
+      <sub>C++ requires only <code>trtyolo.hpp</code> with zero third-party dependencies (no direct CUDA/TensorRT linking in user code); Python and C++ share the same native core — one <code>predict()</code> call returns structs or <code>supervision</code> results.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Full YOLO Lineage &amp; Cross-Platform</strong><br>
+      <sub>Covers YOLOv3 through YOLO26 plus YOLO-World, YOLOE, and YOLO-Master across Detect / Segment / Classify / Pose / OBB; supports Linux / Windows, x86_64 / ARM, TensorRT 8.6.1–10.x, shared libraries, and Docker.</sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <sub><code>Image Input</code> &nbsp;→&nbsp; <code>CUDA Preprocessing</code> &nbsp;→&nbsp; <code>TensorRT Engine &amp; Plugin Postprocessing</code> &nbsp;→&nbsp; <code>C++ Structs / supervision</code></sub>
+</p>
+
+<br>
 
 <!-- BENCHMARK:START -->
-## Benchmark
+## Benchmarks
 
-End-to-end single-frame latency (preprocessing + inference + postprocessing) for the same YOLO11n Detect weights, FP16, batch 1, 640×640, measured on one machine with one process per scheme. Every path runs a TensorRT engine, including Ultralytics via the official `format="engine"` export (not `.pt`). Every number is generated by the scripts in [`benchmarks/`](benchmarks/README.md) and traces to `benchmarks/throughput-summary.json`.
-
-<div align="center">
-  <img src="assets/readme/benchmark-compare.en.svg" alt="Detect throughput ladder from Ultralytics to Professional dual-frame" width="100%" style="display:block;margin:0 auto;">
-</div>
+End-to-end single-frame latency (preprocessing + inference + postprocessing, excluding disk decode and rendering) for `YOLO11n Detect` (`FP16`, `batch=1`, `640×640`). Every scheme runs a **TensorRT engine**, including Ultralytics via official `format="engine"` export (not PyTorch `.pt`).
 
 <div align="center">
-
-| Scheme | Version / commit | Mean latency (ms) | Mean QPS | SD (ms) | QPS vs baseline |
-|---|---|---|---|---|---|
-| Ultralytics (TensorRT engine) | 8.4.239 | 1.51 | 664.0 | 0.051 | baseline |
-| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
-| TensorRT-YOLO Community | 6.4 a011c1b5 | 0.86 | 1160.4 | 0.003 | +74.8% |
-| TensorRT-YOLO Professional (dual-frame) | 6f143c1 | 0.63 | 1586.2 | 0.001 | +138.9% |
-
+  <img src="assets/readme/benchmark-compare.en.svg" alt="Detect throughput ladder from Ultralytics to Pro" width="100%">
 </div>
 
-- **Setup**: RTX 4090 (locked `SM 2520 / Mem 10501 MHz`) · CUDA 12.6 · TensorRT 10.3.0 · bare-metal Linux · YOLO11n Detect (FP16, batch 1, 640×640). Full scripts and raw results: [`benchmarks/`](benchmarks/README.md).
+<p align="center">
+  <sub>RTX 4090 locked (<code>SM 2520 / Mem 10501 MHz</code>) · CUDA 12.6 · TensorRT 10.3.0 · 5 rounds × 1000 frames (fresh OS processes) · <a href="benchmarks/README.md">Full report, accuracy gates &amp; raw logs →</a></sub>
+</p>
 
 <details>
-<summary><strong>Full benchmark protocol and scope</strong></summary>
+<summary>View numeric table and measurement protocol</summary>
 
-- **Engine build**: unified `trtexec --fp16 --noTF32 --builderOptimizationLevel=5`; Ultralytics uses official `format="engine"` export.
-- **Protocol**: 3000-frame GPU pre-heat + 300-frame warmup per process, 5 rounds × 1000 frames per scheme (fresh process per round, 10 s cool-down); mean latency is the average of 5 round means, SD across round means, mean QPS = `1000 / mean latency`.
-- **Scope**: end-to-end single-frame latency = preprocessing + inference + postprocessing (excluding disk decode and rendering); every scheme runs a TensorRT engine (not PyTorch `.pt`). Timing boundaries differ slightly between C++ and Python harnesses.
+<br>
+
+<div align="center">
+
+| Scheme | Version / commit | Mean latency (ms) | Mean QPS | SD (ms) | vs Baseline |
+|---|---|---:|---:|---:|---:|
+| Ultralytics (TensorRT engine) | 8.4.239 | 1.51 | 664.0 | 0.051 | Baseline |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
+| **TensorRT-YOLO Community** | 6.4 a011c1b5 | **0.86** | **1160.4** | **0.003** | **+74.8%** |
+| **TensorRT-YOLO Pro** | 6f143c1 | **0.63** | **1586.2** | **0.001** | **+138.9%** |
+
+</div>
+
+- **Protocol**: 3000-frame GPU pre-heat + 300 warmup frames per process, 5 rounds × 1000 frames per scheme (fresh process per round, 10 s cool-down); `Mean QPS = 1000 / mean_ms`.
+- **Traceability**: [`benchmarks/throughput-summary.json`](benchmarks/throughput-summary.json) (Segment throughput, COCO128 accuracy gates, VisDrone SAHI, Ensemble, and Python binding benchmarks are archived in [`benchmarks/`](benchmarks/README.md)).
 
 </details>
 <!-- BENCHMARK:END -->
 
-## Key advantages
+<br>
 
-The optimization target is the complete path from image input to result output, not just the engine.
+## Quick Start
 
-- **GPU pre- and post-processing**: CUDA kernels handle LetterBox, SwapRB, and normalization; Detect / Pose / Segment / OBB use dedicated TensorRT plugins.
-- **CUDA Graph**: reduces kernel-launch overhead for stable input shapes.
-- **One core, two interfaces**: the single-header C++ API and pybind11 Python bindings share the same C++ / CUDA implementation.
-- **Concurrency and edge**: use `clone()` for independent contexts over a shared engine (with additional GPU memory usage), with Jetson Zero Copy and built-in throughput, CPU / GPU latency profiling.
-
-## Use cases
-
-<div align="center">
-  <img src="assets/readme/use-cases.en.svg" alt="Python applications, C++ services, video analytics, concurrent and edge inference" width="100%" style="display:block;margin:0 auto;">
-</div>
-
-- **Python applications**: feed NumPy / OpenCV images and receive `supervision` results directly.
-- **C++ services**: embed the single-header API with explicit resource lifecycles.
-- **Video analytics**: integrate VideoPipe for detection, tracking, and alerting pipelines.
-- **Concurrent and edge inference**: share an engine across threads, or deploy on Jetson and other ARM devices.
-
-## Architecture
-
-<div align="center">
-  <img src="assets/readme/architecture.en.svg" alt="TensorRT-YOLO architecture from inputs through CUDA preprocessing, TensorRT inference, post-processing, and outputs" width="100%" style="display:block;margin:0 auto;">
-</div>
-
-The call path is: image input → CUDA preprocessing → TensorRT inference and plugin post-processing → C++ structs / `supervision` results.
-
-Python and C++ share the same native core, keeping task behavior, preprocessing, and result structures consistent.
-
-## Quick start
-
-Build the library, export a model, and run your first inference.
-
-<details>
-<summary><strong>1. Build TensorRT-YOLO</strong></summary>
-
-Requirements: CUDA ≥ 11.0.1, TensorRT ≥ 8.6.1, a C++17 compiler, and CMake ≥ 3.18. This guide builds the Python bindings and requires Python ≥ 3.8; use `BUILD_PYTHON=OFF` for a C++-only build.
+Convert ONNX with [`trtyolo-export`](https://github.com/laugh12321/trtyolo-export), build an FP16 engine with `trtexec`, and run inference in a single call. Full build and task guides: [Community Docs](https://trtyolo.laugh12321.cn/docs/).
 
 ```bash
-git clone https://github.com/laugh12321/TensorRT-YOLO.git
-cd TensorRT-YOLO
-
-pip install "pybind11[global]"
-cmake -S . -B build ^
-  -D TRT_PATH=/your/tensorrt/dir ^
-  -D BUILD_PYTHON=ON ^
-  -D CMAKE_INSTALL_PREFIX=/your/tensorrt-yolo/install/dir
-cmake --build build --config Release --parallel --target install
+# 1. Export ONNX and build an FP16 TensorRT engine
+pip install trtyolo-export
+yolo export model=models/yolo11n.pt format=onnx batch=1
+trtyolo-export -i models/yolo11n.onnx -o models/yolo11n-trtyolo.onnx -s
+trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plugin.engine --fp16
 ```
-
-On Linux, replace `^` with `\`. After building with `BUILD_PYTHON=ON`, build and install the Python wheel:
-
-```bash
-pip install --upgrade build
-python -m build --wheel
-pip install dist/trtyolo-*-py3-none-any.whl
-```
-
-Add the installation prefix to `CMAKE_PREFIX_PATH`, or add the Windows `bin` directory to `PATH`.
-
-</details>
-
-<details>
-<summary><strong>2. Export ONNX and build a TensorRT engine</strong></summary>
-
-Export ONNX with Ultralytics, then use [`trtyolo-export`](https://github.com/laugh12321/trtyolo-export) to adapt the outputs and integrate the required plugins:
-
-```bash
-yolo export model=yolo11n.pt format=onnx batch=1
-trtyolo-export -i yolo11n.onnx -o yolo11n-trtyolo.onnx -s
-trtexec --onnx=yolo11n-trtyolo.onnx --saveEngine=yolo11n.engine --fp16
-```
-
-Pose / Segment / OBB engines require `custom_plugins`; see the corresponding task examples for full commands.
-
-</details>
-
-<details>
-<summary><strong>3. Python inference</strong></summary>
 
 ```python
+# 2. Run inference in Python — returns sv.Detections directly
 import cv2
+import supervision as sv
 from trtyolo import TRTYOLO
 
-model = TRTYOLO("yolo11n.engine", task="detect", device=0)
-image = cv2.imread("path/to/image.jpg")
+model = TRTYOLO("yolo11n-with-plugin.engine", task="detect", swap_rb=True)
+image = cv2.imread("test_image.jpg")
 result = model.predict(image)
-print(result)
+
+annotated = sv.BoxAnnotator().annotate(scene=image.copy(), detections=result)
 ```
 
-`task` must match the exported task. For profiling, initialize with `profile=True` and call `model.profile()`.
-
-</details>
-
 <details>
-<summary><strong>4. C++ inference</strong></summary>
+<summary><strong>C++ single-header inference (<code>trtyolo.hpp</code>)</strong></summary>
 
 ```cpp
-#include <iostream>
 #include <memory>
 #include <opencv2/opencv.hpp>
 #include "trtyolo.hpp"
@@ -184,13 +149,13 @@ print(result)
 int main() {
     trtyolo::InferOption option;
     option.enableSwapRB();
-    auto detector = std::make_unique<trtyolo::DetectModel>(
-        "yolo11n.engine", option);
 
-    cv::Mat image = cv2::imread("path/to/image.jpg");
-    trtyolo::Image input(image.data, image.cols, image.rows);
-    trtyolo::DetectRes result = detector->predict(input);
-    std::cout << result << '\n';
+    auto detector = std::make_unique<trtyolo::DetectModel>(
+        "yolo11n-with-plugin.engine", option);
+
+    cv::Mat cv_image = cv::imread("test_image.jpg");
+    trtyolo::Image input_image(cv_image.data, cv_image.cols, cv_image.rows);
+    trtyolo::DetectRes result = detector->predict(input_image);
     return 0;
 }
 ```
@@ -199,78 +164,107 @@ Use `ClassifyModel`, `SegmentModel`, `PoseModel`, and `OBBModel` for classificat
 
 </details>
 
-## Models and ecosystem
+<details>
+<summary><strong>Build and install from source (CMake + Python Wheel)</strong></summary>
 
-Supports YOLOv3 through YOLO26, plus YOLO-World, YOLOE, YOLO-Master, and other variants. See the [`trtyolo-export` model support list](https://github.com/laugh12321/trtyolo-export/blob/main/README.md#%EF%B8%8F-model-support-list) for the authoritative model and export matrix.
+Requirements: CUDA ≥ 11.0.1, TensorRT ≥ 8.6.1, C++17 compiler, CMake ≥ 3.18; Python bindings require Python ≥ 3.8 (pass `-D BUILD_PYTHON=OFF` for C++-only).
+
+```bash
+git clone https://github.com/laugh12321/TensorRT-YOLO.git
+cd TensorRT-YOLO
+
+pip install "pybind11[global]"
+cmake -S . -B build \
+  -D TRT_PATH=/your/tensorrt/dir \
+  -D BUILD_PYTHON=ON \
+  -D CMAKE_INSTALL_PREFIX=/your/tensorrt-yolo/install/dir
+cmake --build build --config Release --parallel --target install
+```
+
+On Windows PowerShell/CMD, replace `\` with `` ` `` or `^` and add the prefix to `CMAKE_PREFIX_PATH` (`bin` to `PATH`). With `BUILD_PYTHON=ON`, install the Python wheel:
+
+```bash
+pip install --upgrade build
+python -m build --wheel
+pip install dist/trtyolo-*-py3-none-any.whl
+```
+
+Pose / Segment / OBB engines require `custom_plugins`; see [Community Docs](https://trtyolo.laugh12321.cn/docs/) for full commands.
+
+</details>
+
+<br>
+
+## Models & Ecosystem
+
+Covers **14 YOLO families** (YOLOv3–YOLO26, YOLO-World, YOLOE, YOLO-Master) across `Detect` · `Segment` · `Classify` · `Pose` · `OBB`. Inspect all **21 repository export paths** on the [official Models matrix](https://trtyolo.laugh12321.cn/models/) or [`trtyolo-export`](https://github.com/laugh12321/trtyolo-export/blob/main/README.md#%EF%B8%8F-model-support-list).
 
 <div align="center">
 
-| Integration | Purpose |
+| Resource | Purpose |
 |---|---|
-| [trtyolo-export](https://github.com/laugh12321/trtyolo-export) | ONNX output adaptation and plugin builds |
-| [Detect](examples/detect/) / [Segment](examples/segment/) / [Classify](examples/classify/) | Detection, segmentation, and classification examples |
-| [Pose](examples/pose/) / [OBB](examples/obb/) | Pose and oriented object detection examples |
-| [Multithreading / multiprocessing](examples/mutli_thread/) | Concurrent inference examples |
-| [VideoPipe](examples/VideoPipe/) | Video analytics pipelines |
-| [nndeploy](examples/nndeploy/) | Inference workflow integration |
+| [trtyolo-export](https://github.com/laugh12321/trtyolo-export) | ONNX graph adaptation and plugin injection |
+| [Detect](examples/detect/) · [Segment](examples/segment/) · [Classify](examples/classify/) · [Pose](examples/pose/) · [OBB](examples/obb/) | Complete C++ & Python examples across all five vision tasks |
+| [Multithreading / multiprocessing](examples/mutli_thread/) | Concurrent inference with shared TensorRT engines |
+| [VideoPipe](examples/VideoPipe/) · [nndeploy](examples/nndeploy/) | Video analytics pipelines and inference workflow integration |
 | [Dockerfile](Dockerfile) | Containerized deployment |
 
 </div>
 
-## Community vs Professional Edition
+<br>
 
-Community Edition 6.4 is free and open source, focused on stable synchronous inference. Professional Edition rewrites the execution path for production throughput and deployment: configurable dual-frame pipelines, multi-model Ensemble, native GPU zero-copy SAHI, DeepStream integration, and a stable C ABI (closed source).
+## Community vs Professional
+
+Community Edition is free and open source for standard synchronous inference. **Professional Edition** rewrites the core runtime (TensorRT ≥ 10) for production throughput, high-resolution small objects, multi-model video streams, and offline commercial delivery.
 
 <div align="center">
-  <img src="assets/readme/performance.en.svg" alt="Community versus Professional Detect and Segment throughput" width="100%" style="display:block;margin:0 auto;">
+  <img src="assets/readme/performance.en.svg" alt="Community versus Pro Detect and Segment throughput" width="100%">
 </div>
 
-### Native SAHI (High-Resolution Small Objects)
-
-Professional Edition uploads each high-resolution frame to GPU memory once, performs ROI slicing and preprocessing directly on the GPU, executes micro-batches with CUDA Graph reuse, and merges cross-tile predictions natively across **Detect / Segment / Pose / OBB**.
+<br>
 
 <div align="center">
-  <img src="assets/readme/sahi-compare.en.svg" alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" width="100%" style="display:block;margin:0 auto;">
+  <img src="assets/readme/sahi-compare.en.svg" alt="Native SAHI end-to-end latency comparison: Pro vs Ultralytics + official sahi" width="100%">
 </div>
 
-- **Accuracy & scope summary**: On the full **VisDrone2019-DET-val** set (548 images, `38,759` GT boxes, RTX 4090 locked), Pro SAHI achieves **`AP50 = 0.3874–0.3880`** (**`+71.6%`** over full-frame `0.2262`, above official `sahi` `0.3837`) with **`99.7%`** box match rate (`mean_iou = 0.9824`). Same `batch=1` static scope reaches **`4.30 ms` (`10.38×`)**, dynamic micro-batch reaches **`2.70 ms` (`16.57×`)**, and native C++ drops to **`2.42 ms` (`414.1 FPS`, `18.50×`)**.
+<p align="center">
+  <sub>Single GPU upload with on-device ROI slicing &amp; native merge (Detect / Segment / Pose / OBB) · <strong>+71.6% AP50</strong> over full-frame on VisDrone2019-DET-val, up to <strong>18.50×</strong> faster in native C++</sub>
+</p>
 
-<details>
-<summary><strong>Per-resolution and native C++ breakdown (VisDrone2019-DET-val)</strong></summary>
-
-Slice settings: `slice=640×640`, `overlap=0.2`, `GREEDY_NMM`, `IOS=0.5`, `standard_pred=0`, same `visdrone-yolo11n` weights, excluding disk decode and rendering.
-
-<div align="center">
-
-| Scheme (scope) | Engine / schedule | `960×540` (121) | `1360×765` (408) | `1920×1080` (19) | **Overall (548)** | Speedup |
-|---|---|---:|---:|---:|---:|---:|
-| Ultralytics TRT Engine + official `sahi` | `static b=1` serial | 17.89 ms | 51.68 ms | 64.60 ms | 44.67 ms (22.4 FPS) | 1.00× |
-| **Pro Python SAHI (primary)** | `static b=1, if=1` | 1.95 ms | 4.91 ms | 6.33 ms | **4.30 ms (232.4 FPS)** | **10.38×** |
-| **Pro Python SAHI (primary)** | `static b=1, if=2` | 2.19 ms | 5.41 ms | 6.74 ms | **4.74 ms (210.8 FPS)** | **9.41×** |
-| **Pro Python SAHI (micro-batch)** | `dynamic mb≤4, if=2` | 1.51 ms | 2.99 ms | 3.86 ms | **2.70 ms (371.0 FPS)** | **16.57×** |
-| **Pro C++ SAHI (primary)** | `static b=1, if=1` | 1.54 ms | 4.70 ms | 5.06 ms | **4.02 ms (249.0 FPS)** | **11.12×** |
-| **Pro C++ SAHI (micro-batch)** | `dynamic mb≤4, if=2` | **1.04 ms** | **2.82 ms** | **2.56 ms** | **2.42 ms (414.1 FPS)** | **18.50×** |
-
-</div>
-
-</details>
-
-### Feature comparison
+<br>
 
 <div align="center">
 
-| Capability | Community 6.4 | Professional |
+| Capability | Community | Professional |
 |---|---|---|
-| Execution | Synchronous `predict()` | `submit` / `dequeue` with configurable dual-frame pipeline and automatic CUDA Graph |
-| Multi-model Ensemble | Not supported | Single load, shared preprocessing, pipelined multi-model orchestration |
-| Native SAHI | Not supported | Single-upload GPU ROI slicing, micro-batch pipelining, and native merge |
-| Python bindings | Standard `pybind11` | `nanobind` zero-copy views, GPU zero-copy input, and GIL-released concurrency |
-| DeepStream plugin | Not included | Native `gst-trtyolo` plugin supporting PGIE / SGIE / Ensemble / SAHI |
-| Multiple sessions | Create instances with `clone()` | Open lightweight sessions directly on a loaded model |
-| ABI & deployment | Single source build | Stable C11/C++17 ABI: swap dev/deploy library & license with zero recompile |
-| TensorRT | ≥ 8.6.1 | ≥ 10 |
-| Source and license | Public source, GPL-3.0 | Closed source, separately licensed |
+| **Execution model** | Synchronous `predict()` | Async pipelined `submit` / `dequeue` + automatic CUDA Graph |
+| **Throughput** | Detect `1160.4 QPS` · Segment `387.3 QPS` | Detect **`1586.2 QPS` (+36.7%)** · Segment **`587.1 QPS` (+51.6%)** |
+| **Multi-model Ensemble** | — | Single load, shared preprocessing (`Detect ×2` up to **`1469.0 QPS`**) |
+| **Native GPU SAHI** | — | Single-upload GPU slicing &amp; merge (**`10.38× – 18.50×`** faster) |
+| **Python bindings** | `pybind11` (host copy, GIL held) | `nanobind` zero-copy views, GPU input **`1846.4 QPS`**, 2-thread **`1.85×`** |
+| **DeepStream plugin** | — | Native `gst-trtyolo` (`NvBufSurface`, PGIE / SGIE / Ensemble / SAHI) |
+| **Sessions &amp; plugins** | `clone()` instances, per-task plugins | Lightweight sessions on one model, unified plugin across 4 tasks |
+| **ABI &amp; TensorRT** | Single source build · TensorRT ≥ 8.6.1 | Stable C11/C++17 ABI zero-recompile swap · TensorRT ≥ 10 |
+| **Source &amp; license** | Public source · GPL-3.0 | Closed source · Offline commercial license |
 
 </div>
 
-Professional purchasing is not open yet. See the [Professional page](https://trtyolo.laugh12321.cn/pro/) for full details.
+<p align="center">
+  <sub>Purchasing is opening soon — full details on the <a href="https://trtyolo.laugh12321.cn/pro/"><strong>official Pro page →</strong></a> &nbsp;·&nbsp; Complete per-config tables &amp; raw logs in <a href="benchmarks/README.md"><code>benchmarks/</code></a></sub>
+</p>
+
+<br>
+
+---
+
+<div align="center">
+  <p>
+    Community Edition is licensed under <a href="LICENSE">GPL-3.0</a> · Professional Edition is licensed separately
+  </p>
+  <p>
+    <a href="https://github.com/laugh12321/TensorRT-YOLO">Star</a> ·
+    <a href="https://github.com/laugh12321/TensorRT-YOLO/issues">Issues</a> ·
+    <a href="https://trtyolo.laugh12321.cn/">Website</a> ·
+    <a href="https://afdian.com/a/laugh12321">Sponsor</a>
+  </p>
+</div>

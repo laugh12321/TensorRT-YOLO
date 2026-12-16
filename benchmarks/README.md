@@ -3,9 +3,11 @@
 English · [中文](README.cn.md)
 
 End-to-end comparison of TensorRT deployment paths for the same model, weights,
-and GPU, together with accuracy consistency gates and VisDrone2019-DET-val SAHI
-results. Every number in the root README traces to `throughput-summary.json`,
-`accuracy-summary.json`, `sahi-summary.json`, and `logs/{detect,segment}/`.
+and GPU, together with accuracy consistency gates, VisDrone2019-DET-val SAHI,
+multi-model Ensemble, and Python binding (`pybind11` vs `nanobind`) results.
+Every number in the root README traces to `throughput-summary.json`,
+`accuracy-summary.json`, `sahi-summary.json`, `ensemble-summary.json`,
+`pybind-summary.json`, and `logs/`.
 
 ## Schemes
 
@@ -61,7 +63,7 @@ TensorRT-Alpha engine (per its `configs/yolov11.ini` guidance):
 
 ```bash
 trtexec --onnx=yolo11n.onnx --saveEngine=yolo11n.engine \
-  --fp16 --noTF32 --builderOptimizationLevel=5 --tacticSources=-CUDNN,+CUBLAS_LT
+  --fp16 --noTF32 --builderOptimizationLevel=5
 ```
 
 TensorRT-YOLO engine (Community quick start):
@@ -70,7 +72,7 @@ TensorRT-YOLO engine (Community quick start):
 trtyolo-export -i yolo11n.onnx -o yolo11n-trtyolo.onnx \
   --conf-thres 0.25 --iou-thres 0.7 --max-dets 300 -s
 trtexec --onnx=yolo11n-trtyolo.onnx --saveEngine=yolo11n.engine \
-  --fp16 --noTF32 --builderOptimizationLevel=5 --tacticSources=-CUDNN,+CUBLAS_LT \
+  --fp16 --noTF32 --builderOptimizationLevel=5 \
   --setPluginsToSerialize
 ```
 
@@ -107,23 +109,29 @@ benchmarks/
   throughput-summary.json         Detect & Segment per-round metrics, means, SD, CV, and mean QPS
   accuracy-summary.json           COCO128 / COCO128-seg AP and FP32 golden / preprocess alignment gates
   sahi-summary.json               VisDrone2019-DET-val SAHI per-resolution latency, AP, and box-match summary
+  ensemble-summary.json           Pro multi-model Ensemble 3-round throughput summary
+  pybind-summary.json             Python binding comparison (Community pybind11 vs Pro nanobind)
   logs/detect/*.{log,csv}         25 per-round logs (with embedded JSON + 1000 latencies) & 50 GPU telemetry CSVs
   logs/segment/*.{log,csv}        25 per-round logs (with embedded JSON + 1000 latencies) & 50 GPU telemetry CSVs
+  logs/sahi/*/*.json              sanitized VisDrone2019-DET-val SAHI summary, timing, metrics, and box-match JSONs
+  logs/ensemble/*.json            18 per-round Ensemble JSON records (3 rounds × 6 configs)
+  logs/pybind/*.json              5 isolated-env Python binding benchmark JSONs
   scripts/generate_visuals.py     bilingual README SVG chart renderer
 ```
 
 ## Visuals
 
 Regenerate the bilingual README SVG charts and JSON snapshot from
-`throughput-summary.json`:
+`throughput-summary.json` and `sahi-summary.json`:
 
 ```bash
 python benchmarks/scripts/generate_visuals.py
 ```
 
 `generate_visuals.py` renders `assets/readme/benchmark-compare.{en,zh}.svg`
-(Detect throughput ladder) and `assets/readme/performance.{en,zh}.svg`
-(Community → Professional Detect & Segment comparison).
+(Detect throughput ladder), `assets/readme/performance.{en,zh}.svg`
+(Community → Pro Detect & Segment comparison), and
+`assets/readme/sahi-compare.{en,zh}.svg` (VisDrone2019-DET-val SAHI latency).
 
 ## Throughput Results
 
@@ -197,11 +205,42 @@ Measured on all **548 images** (`38,759` GT boxes) of VisDrone2019-DET-val with
 | Pro C++ SAHI (primary) | `static b=1, if=2` | 1.54 ms | 4.71 ms | 5.07 ms | 4.02 ms (248.5 FPS) | 11.10× | 0.3880 |
 | Pro C++ SAHI (micro-batch) | `dynamic mb≤4, if=2` | 1.04 ms | 2.82 ms | 2.56 ms | 2.41 ms (414.1 FPS) | 18.50× | 0.3874 |
 
-- **Full-frame baseline (`640×640`)**: `AP50 = 0.2262` (`AP50:95 = 0.1306`); Pro
+- **Full-frame baseline (`640×640`)**: `AP50 = 0.2262` (`AP50:95 = 0.1424`); Pro
   SAHI reaches `AP50 = 0.3874–0.3880` (**+71.3%–71.6%** over full-frame, above
   official `sahi` `0.3837`).
 - **Box consistency vs official `sahi`**: `99.7%` match rate (`34,276 / 34,375`
   dynamic; `34,269 / 34,375` static), `mean_iou = 0.9824`, `mean|Δscore| = 0.0013`.
+- Sanitized per-scheme summary, timing, metrics, and box-match JSONs: `logs/sahi/`.
+
+## Multi-Model Ensemble (Pro C++ API)
+
+Measured on the same locked RTX 4090 (`YOLO11n` FP16, `batch=1`, `640×640`, 300
+warmup frames, 3 rounds × 1000 frames). Multiple members are loaded once with
+shared GPU preprocessing and input VRAM; Community Edition does not provide an
+Ensemble API. Full per-round records: `ensemble-summary.json` and `logs/ensemble/`.
+
+| Combo | Pro sync (`if=1`) Mean (ms) | Pro sync (`if=1`) QPS | Pro dual-frame (`if=2`) Mean (ms) | Pro dual-frame (`if=2`) QPS |
+|---|---:|---:|---:|---:|
+| **Detect ×2** | 0.8004 | 1249.4 | 0.6807 | **1469.0** |
+| **Detect + Segment** | 1.9596 | 510.3 | 1.8383 | **544.0** |
+| **Segment ×2** | 2.9619 | 337.6 | 2.8477 | **351.2** |
+
+## Python Bindings (`pybind11` vs `nanobind`)
+
+Measured in isolated Conda environments (Python 3.10.22, NumPy 2.2.6, PyTorch
+2.14.1+cu126) on the same locked RTX 4090 (`YOLO11n` FP16, `batch=1`, `640×640`,
+300 warmup + 1000 iterations). Full records: `pybind-summary.json` and
+`logs/pybind/`.
+
+| Dimension | Community (`pybind11`) | Pro (`nanobind`) | Comparison |
+|---|---:|---:|---|
+| Infer + Consume (Detect) | 1243.4 QPS (0.804 ms) | **1327.7 QPS (0.753 ms)** | +6.8%, zero-copy view |
+| Infer + Consume (Segment) | 378.3 QPS (2.644 ms) | **519.7 QPS (1.924 ms)** | +37.4%, zero-copy view |
+| 2-Thread Concurrency (Detect) | 1230.3 QPS (GIL held) | **2270.8 QPS (GIL released)** | **1.85×** |
+| 2-Thread Concurrency (Segment) | 377.9 QPS (GIL held) | **675.7 QPS (GIL released)** | **1.79×** |
+| GPU Zero-Copy Input (Detect) | N/A | **1846.4 QPS (0.542 ms)** | `__cuda_array_interface__` (skips H2D) |
+| GPU Zero-Copy Input (Segment) | N/A | **617.5 QPS (1.619 ms)** | `__cuda_array_interface__` (skips H2D) |
+| Ensemble (Detect + Segment, `if=2`) | N/A | **544.8 QPS (p50 1.830 ms)** | On par with C++ 544.0 QPS |
 
 ## Caveats
 

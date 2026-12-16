@@ -1,45 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
-  <title id="title">Community versus Professional Detect and Segment throughput</title>
-  <desc id="desc">Measured wall-clock QPS for Community and Professional dual-frame on Detect and Segment.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Community versus Pro Detect and Segment throughput</title>
+  <desc id="desc">Measured wall-clock QPS for Community 6.4 and Pro on YOLO11n Detect and Segment.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
-    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
-    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="1" stop-color="#76B900"/></linearGradient>
-    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
-    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="1" stop-color="#9af0ff"/></linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d0f14"/><stop offset="100%" stop-color="#07080b"/></linearGradient>
+    <linearGradient id="specular" x1="0" y1="0" x2="1" y2="0"><stop offset="8%" stop-color="#9af0ff" stop-opacity="0"/><stop offset="50%" stop-color="#9af0ff" stop-opacity=".55"/><stop offset="92%" stop-color="#9af0ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#52555e"/><stop offset="100%" stop-color="#757985"/></linearGradient>
+    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="100%" stop-color="#76b900"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="100%" stop-color="#3dd3ff"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="100%" stop-color="#9af0ff"/></linearGradient>
     <style>
-      text{font-family:Inter,"Segoe UI",Arial,sans-serif}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.pulse{animation:pulse 2.4s ease-in-out infinite}
-      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif}.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.05s cubic-bezier(.22,1,.36,1) both}
+      .d1{animation-delay:.10s}.d2{animation-delay:.20s}.d3{animation-delay:.30s}.d4{animation-delay:.40s}
+      .pulse{animation:pulse 2.8s ease-in-out infinite}
+      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.35}}
+      @media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
     </style>
   </defs>
-  <rect width="1200" height="430" rx="24" fill="url(#bg)"/>
-  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
-  <text x="48" y="52" fill="#f5f5f7" font-size="27" font-weight="800">Community → Professional throughput</text>
-  <text x="48" y="80" fill="#86868b" font-size="14">YOLO11n · RTX 4090 locked · FP16 · batch = 1 · 640 × 640 · higher is better</text>
-  <circle cx="56" cy="112" r="5" fill="#3dd3ff"/><text x="70" y="117" fill="#c7c7cb" font-size="12">Community 6.4</text><circle cx="276" cy="112" r="5" fill="#9af0ff"/><text x="290" y="117" fill="#c7c7cb" font-size="12">Professional · dual-frame</text>
+  <rect x=".5" y=".5" width="1199" height="359" rx="20" fill="url(#surface)" stroke="#ffffff" stroke-opacity=".13"/>
+  <rect x="20" y="0" width="1160" height="1.5" fill="url(#specular)"/>
 
-  <text x="48" y="192" fill="#f5f5f7" font-size="18" font-weight="750">Detect</text>
-  <rect x="190" y="152" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar" x="190" y="152" width="556.0" height="28" rx="8" fill="url(#community)"/>
-  <text x="738.0" y="172" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1160.4 qps</text>
-  <rect x="190" y="192" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d1" x="190" y="192" width="760.0" height="28" rx="8" fill="url(#pro)"/>
-  <text x="942.0" y="212" text-anchor="end" fill="#fff" font-size="12" font-weight="700">1586.2 qps</text>
-  <rect x="1056" y="166" width="100" height="40" rx="20" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
-  <text x="1106.0" y="192" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+36.7%</text>
+  <text class="mono" x="44" y="38" fill="#9af0ff" font-size="11" font-weight="600" letter-spacing="1.6">TENSORRT-YOLO PRO · THROUGHPUT</text>
+  <text x="44" y="64" fill="#f5f5f7" font-size="21" font-weight="700">Community → Pro End-to-End Throughput (Higher is Better)</text>
+  <text class="mono" x="44" y="86" fill="#7e818a" font-size="12">YOLO11n · FP16 · batch = 1 · 640 × 640 · CUDA Graph · RTX 4090 locked</text>
+  <rect x="964" y="29" width="9" height="9" rx="2" fill="url(#community)"/><text x="979" y="38" fill="#b4b6be" font-size="12" font-weight="500">Community 6.4</text>
+  <rect x="1098" y="29" width="9" height="9" rx="2" fill="url(#pro)"/><text x="1113" y="38" fill="#b4b6be" font-size="12" font-weight="500">Pro</text>
 
-  <text x="48" y="302" fill="#f5f5f7" font-size="18" font-weight="750">Segment</text>
-  <rect x="190" y="262" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d2" x="190" y="262" width="501.4" height="28" rx="8" fill="url(#community)"/>
-  <text x="683.4" y="282" text-anchor="end" fill="#fff" font-size="12" font-weight="700">387.3 qps</text>
-  <rect x="190" y="302" width="760" height="28" rx="8" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d3" x="190" y="302" width="760.0" height="28" rx="8" fill="url(#pro)"/>
-  <text x="942.0" y="322" text-anchor="end" fill="#fff" font-size="12" font-weight="700">587.1 qps</text>
-  <rect x="1056" y="276" width="100" height="40" rx="20" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
-  <text x="1106.0" y="302" text-anchor="middle" fill="#9af0ff" font-size="15" font-weight="800">+51.6%</text>
+  <line x1="44" y1="106" x2="1156" y2="106" stroke="#ffffff" stroke-opacity=".08"/>
 
-  <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
-  <text x="48" y="378" fill="#86868b" font-size="12">Warmup 300 · 5 rounds × 1000 frames · mean QPS (1000 / mean ms) · CUDA Graph enabled</text>
-  <text x="48" y="400" fill="#5f5f64" font-size="11">Gain is Community sync → Professional dual-frame. Results vary by system and workload.</text>
-  <circle class="pulse d4" cx="1147" cy="395" r="5" fill="#76B900"/>
+  <text x="48" y="159" fill="#f5f5f7" font-size="15" font-weight="600">Object Detection</text>
+  <text class="mono" x="48" y="179" fill="#7e818a" font-size="12">0.8618 → 0.6304 ms</text>
+  <rect x="278" y="148" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar" x="278" y="148" width="440.4" height="11" rx="5.5" fill="url(#community)"/>
+  <text class="mono" x="1034" y="157.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">1160.4 QPS</text>
+  <rect x="278" y="171" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d1" x="278" y="171" width="602.0" height="11" rx="5.5" fill="url(#pro)"/>
+  <text class="mono" x="1034" y="180.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">1586.2 QPS</text>
+  <text class="mono" x="1156" y="171.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+36.7%</text>
+  <line x1="44" y1="213" x2="1156" y2="213" stroke="#ffffff" stroke-opacity=".06"/>
+  <text x="48" y="255" fill="#f5f5f7" font-size="15" font-weight="600">Instance Segmentation</text>
+  <text class="mono" x="48" y="275" fill="#7e818a" font-size="12">2.5820 → 1.7034 ms</text>
+  <rect x="278" y="244" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d2" x="278" y="244" width="397.2" height="11" rx="5.5" fill="url(#community)"/>
+  <text class="mono" x="1034" y="253.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">387.3 QPS</text>
+  <rect x="278" y="267" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d3" x="278" y="267" width="602.0" height="11" rx="5.5" fill="url(#pro)"/>
+  <text class="mono" x="1034" y="276.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">587.1 QPS</text>
+  <text class="mono" x="1156" y="267.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+51.6%</text>
+
+  <line x1="44" y1="308" x2="1156" y2="308" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="44" y="336" fill="#7e818a" font-size="11.5">Warmup 300 · 5 × 1000 frames · Mean QPS = 1000 / mean ms · benchmarks/throughput-summary.json</text>
+  <circle class="pulse d4" cx="1152" cy="332" r="4" fill="#76b900"/>
 </svg>

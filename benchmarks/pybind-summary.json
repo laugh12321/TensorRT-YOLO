@@ -1,0 +1,160 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090 (locked SM 2520 / Mem 10501 MHz)",
+  "environment": {
+    "os": "bare-metal Linux",
+    "cuda_runtime": "12.6",
+    "tensorrt": "10.3.0",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126",
+    "inputs": "dummy 640x640 (YOLO11n FP16, batch 1)",
+    "protocol": "isolated Conda envs, 300 warmup + 1000 iterations"
+  },
+  "detect": {
+    "oss": {
+      "scheme": "oss-py",
+      "backend": "trtyolo-pybind11",
+      "task": "detect",
+      "warmup": 300,
+      "iterations": 1000,
+      "in_flight": 1,
+      "infer_and_consume": {
+        "mean_ms": 0.8042194999979984,
+        "p50_ms": 0.8008570002857596,
+        "qps": 1243.441622594937
+      },
+      "infer_only": {
+        "mean_ms": 0.798693093998736,
+        "p50_ms": 0.7647630009159911,
+        "qps": 1252.0453820295365
+      },
+      "threads_2": {
+        "threads": 2,
+        "total_frames": 1000,
+        "wall_ms": 812.8131650009891,
+        "aggregate_qps": 1230.2950334210975,
+        "gil_released": false
+      },
+      "cuda_zero_copy_input": {
+        "status": "N/A",
+        "reason": "OSS Python binding does not expose CUDA device array input"
+      }
+    },
+    "pro": {
+      "scheme": "pro-py",
+      "backend": "trtyolo-nanobind",
+      "task": "detect",
+      "warmup": 300,
+      "iterations": 1000,
+      "in_flight": 1,
+      "infer_and_consume": {
+        "mean_ms": 0.7531980950006982,
+        "p50_ms": 0.7483570007025264,
+        "qps": 1327.6719718722509
+      },
+      "infer_only": {
+        "mean_ms": 0.7393263529993419,
+        "p50_ms": 0.7365409983322024,
+        "qps": 1352.5826530369736
+      },
+      "threads_2": {
+        "threads": 2,
+        "total_frames": 1000,
+        "wall_ms": 440.3646780010604,
+        "aggregate_qps": 2270.8451652827434,
+        "gil_released": true
+      },
+      "cuda_zero_copy_input": {
+        "mean_ms": 0.5415901919986936,
+        "p50_ms": 0.5406999989645556,
+        "qps": 1846.4145303473517,
+        "cuda_provider": "torch.cuda"
+      }
+    },
+    "pro_vs_oss": {
+      "infer_and_consume_qps_pct": 6.773968938045827,
+      "threads_2_speedup": 1.845772846020661
+    }
+  },
+  "segment": {
+    "oss": {
+      "scheme": "oss-py",
+      "backend": "trtyolo-pybind11",
+      "task": "segment",
+      "warmup": 300,
+      "iterations": 1000,
+      "in_flight": 1,
+      "infer_and_consume": {
+        "mean_ms": 2.6437344669975573,
+        "p50_ms": 2.6345149999542627,
+        "qps": 378.2528133907799
+      },
+      "infer_only": {
+        "mean_ms": 2.605405307000183,
+        "p50_ms": 2.602132000902202,
+        "qps": 383.8174418825385
+      },
+      "threads_2": {
+        "threads": 2,
+        "total_frames": 1000,
+        "wall_ms": 2646.3879559996712,
+        "aggregate_qps": 377.87354561257087,
+        "gil_released": false
+      },
+      "cuda_zero_copy_input": {
+        "status": "N/A",
+        "reason": "OSS Python binding does not expose CUDA device array input"
+      }
+    },
+    "pro": {
+      "scheme": "pro-py",
+      "backend": "trtyolo-nanobind",
+      "task": "segment",
+      "warmup": 300,
+      "iterations": 1000,
+      "in_flight": 1,
+      "infer_and_consume": {
+        "mean_ms": 1.9243353640013083,
+        "p50_ms": 1.9182490032108035,
+        "qps": 519.6599401055959
+      },
+      "infer_only": {
+        "mean_ms": 1.8972742290025053,
+        "p50_ms": 1.9036909980059136,
+        "qps": 527.071935471211
+      },
+      "threads_2": {
+        "threads": 2,
+        "total_frames": 1000,
+        "wall_ms": 1479.9416880014178,
+        "aggregate_qps": 675.7022983455832,
+        "gil_released": true
+      },
+      "cuda_zero_copy_input": {
+        "mean_ms": 1.6193668420019094,
+        "p50_ms": 1.6061900023487397,
+        "qps": 617.5253031387072,
+        "cuda_provider": "torch.cuda"
+      }
+    },
+    "pro_vs_oss": {
+      "infer_and_consume_qps_pct": 37.38428947750501,
+      "threads_2_speedup": 1.7881704241830483
+    }
+  },
+  "ensemble_det_seg_if2": {
+    "pro": {
+      "scheme": "pro-py",
+      "backend": "trtyolo-nanobind",
+      "task": "detect",
+      "warmup": 300,
+      "iterations": 1000,
+      "in_flight": 2,
+      "infer_and_consume": {
+        "mean_ms": 1.8354142559983302,
+        "p50_ms": 1.8297549977432936,
+        "qps": 544.8361298992273
+      }
+    }
+  }
+}

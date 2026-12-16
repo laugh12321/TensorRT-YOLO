@@ -1,0 +1,87 @@
+{
+  "scheme": "pro-py",
+  "backend": "trtyolo-nanobind",
+  "task": "segment",
+  "members": [
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/yolo11n-seg-static-fp16.engine",
+      "task": "segment"
+    }
+  ],
+  "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/yolo11n-seg-static-fp16.engine",
+  "engine_sha256": "dd459073aef804be5135adfab455e65625d0cb7fc730b304b5f3d1d2e2e9922f",
+  "plugin": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/libcustom_plugins.so",
+  "plugin_sha256": "ef9f74ad2502c7a9f32420f27ceea4c59d42c055dbb39884b66fe3ca1e26028d",
+  "module_file": "<conda>/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_file": "<conda>/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_sha256": "90ecd0f44768e8b1e2ebc3a18f9881d9ee571004d2007e24db28bd5265f769ba",
+  "inputs": "dummy 640x640",
+  "inputs_sha256": "bae875806132f594ec536b979ab2bfd4198775eb679c4f32cbcda417c97925ca",
+  "warmup": 300,
+  "iterations": 1000,
+  "in_flight": 1,
+  "sync_each": false,
+  "mean_ms": 1.9243353640013083,
+  "qps": 519.6599401055959,
+  "dimensions": {
+    "infer_only": {
+      "count": 1000,
+      "mean_ms": 1.8972742290025053,
+      "sd_ms": 0.175501153283018,
+      "min_ms": 1.7927679982676636,
+      "max_ms": 5.066665999038378,
+      "p50_ms": 1.9036909980059136,
+      "p95_ms": 1.9303779990877956,
+      "p99_ms": 1.984541999263456,
+      "qps": 527.071935471211,
+      "wall_ms": 1897.2742290025053,
+      "in_flight": 1
+    },
+    "infer_and_consume": {
+      "count": 1000,
+      "mean_ms": 1.9243353640013083,
+      "sd_ms": 0.0866833714263354,
+      "min_ms": 1.9035000004805624,
+      "max_ms": 4.612614000507165,
+      "p50_ms": 1.9182490032108035,
+      "p95_ms": 1.9402079997234978,
+      "p99_ms": 1.9576399972720537,
+      "qps": 519.6599401055959,
+      "wall_ms": 1924.3353640013083,
+      "in_flight": 1
+    },
+    "threads_2": {
+      "threads": 2,
+      "total_frames": 1000,
+      "wall_ms": 1479.9416880014178,
+      "aggregate_qps": 675.7022983455832,
+      "gil_released": true
+    },
+    "cuda_zero_copy_input": {
+      "count": 1000,
+      "mean_ms": 1.6193668420019094,
+      "sd_ms": 0.20840880867352532,
+      "min_ms": 1.5942659993015695,
+      "max_ms": 6.413099999917904,
+      "p50_ms": 1.6061900023487397,
+      "p95_ms": 1.619524999114219,
+      "p99_ms": 1.6649969984428026,
+      "qps": 617.5253031387072,
+      "wall_ms": 1619.3668420019094,
+      "in_flight": 1,
+      "cuda_provider": "torch.cuda"
+    }
+  },
+  "cpp_overhead": null,
+  "environment": {
+    "os": "linux",
+    "platform": "Linux-5.4.302-1.el8.elrepo.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "ultralytics": "8.4.239"
+  }
+}

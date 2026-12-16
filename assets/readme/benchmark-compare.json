@@ -3,24 +3,28 @@
     "ultralytics": {
       "qps": 663.9952866770353,
       "mean_ms": 1.506034786789678,
+      "sd_ms": 0.05120366788065209,
       "delta_vs_ultra": 0.0,
       "delta_vs_community": null
     },
     "tensorrt-alpha": {
       "qps": 1064.9480506626458,
       "mean_ms": 0.93901294,
+      "sd_ms": 0.01609823643526286,
       "delta_vs_ultra": 60.3848810421801,
       "delta_vs_community": null
     },
     "community": {
       "qps": 1160.4210916283726,
       "mean_ms": 0.8617561394,
+      "sd_ms": 0.0032573066638613094,
       "delta_vs_ultra": 74.76345313167813,
       "delta_vs_community": 0.0
     },
     "pro": {
       "qps": 1586.2254018510837,
       "mean_ms": 0.6304274277999999,
+      "sd_ms": 0.0008390590143587666,
       "delta_vs_ultra": 138.89106348771682,
       "delta_vs_community": 36.69394785174036
     }
@@ -30,12 +34,14 @@
       "community": {
         "qps": 1160.4210916283726,
         "mean_ms": 0.8617561394,
+        "sd_ms": 0.0032573066638613094,
         "delta_vs_ultra": 74.76345313167813,
         "delta_vs_community": 0.0
       },
       "pro": {
         "qps": 1586.2254018510837,
         "mean_ms": 0.6304274277999999,
+        "sd_ms": 0.0008390590143587666,
         "delta_vs_ultra": 138.89106348771682,
         "delta_vs_community": 36.69394785174036
       }
@@ -44,15 +50,43 @@
       "community": {
         "qps": 387.2928056204155,
         "mean_ms": 2.582025758,
+        "sd_ms": 0.06223044556989754,
         "delta_vs_ultra": -37.88807514224798,
         "delta_vs_community": 0.0
       },
       "pro": {
         "qps": 587.0555245439562,
         "mean_ms": 1.703416386,
+        "sd_ms": 0.001078825389824477,
         "delta_vs_ultra": -5.851211025231839,
         "delta_vs_community": 51.579248574869595
       }
+    }
+  },
+  "sahi_overall": {
+    "ultralytics": {
+      "images": 548,
+      "mean_ms": 44.66513525910763,
+      "fps": 22.388827307896506,
+      "speedup_vs_ultralytics": 1.0
+    },
+    "pro_py_b1_if1": {
+      "images": 548,
+      "mean_ms": 4.30277875545013,
+      "fps": 232.40795235714745,
+      "speedup_vs_ultralytics": 10.380532627324232
+    },
+    "pro_py_mb4_if2": {
+      "images": 548,
+      "mean_ms": 2.6955930036481495,
+      "fps": 370.97588495244815,
+      "speedup_vs_ultralytics": 16.569688079268246
+    },
+    "pro_cpp_mb4_if2": {
+      "images": 548,
+      "mean_ms": 2.414761644160584,
+      "fps": 414.11954774841496,
+      "speedup_vs_ultralytics": 18.496705613623437
     }
   }
 }

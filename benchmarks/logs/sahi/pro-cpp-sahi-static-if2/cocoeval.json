@@ -1,0 +1,21 @@
+{
+  "evaluator": "pycocotools.COCOeval",
+  "images": 548,
+  "predictions": 34810,
+  "manifest_sha256": "4f2265b511de6b24965aa3c3e05faf2bab77c8898c7150baa06342ad3ad484a2",
+  "predictions_sha256": "8e799b70b300693566ba19f1bb539a29b9ed32b09f7f3e9c520e71130795ca99",
+  "mask_files_sha256": {},
+  "metrics": {
+    "bbox": {
+      "AP50:95": 0.2385767835654922,
+      "AP50": 0.38803629338930923,
+      "AP75": 0.24654878448202577,
+      "AR100": 0.3136698267613676
+    }
+  },
+  "ground_truth_policy": "YOLO polygon cv2.fillPoly/rint; boxes from vertices; no crowd metadata",
+  "limits": [
+    "Small dataset only; not COCO val2017",
+    "Frozen engine score threshold and NMS truncate recall"
+  ]
+}

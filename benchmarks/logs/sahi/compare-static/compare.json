@@ -1,0 +1,14 @@
+{
+  "images": 548,
+  "iou_threshold": 0.5,
+  "total_pro": 34810,
+  "total_ref": 34375,
+  "matched": 34269,
+  "pro_only": 541,
+  "ref_only": 106,
+  "match_rate_vs_ref": 0.9969163636363636,
+  "mean_iou": 0.9823932559087802,
+  "min_iou": 0.50098040188166,
+  "mean_abs_dscore": 0.0012849673010045144,
+  "max_abs_dscore": 0.327131450176239
+}

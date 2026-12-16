@@ -1,0 +1,57 @@
+{
+  "scheme": "pro-py",
+  "backend": "trtyolo-nanobind",
+  "task": "detect",
+  "members": [
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+      "task": "detect"
+    },
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/yolo11n-seg-static-fp16.engine",
+      "task": "segment"
+    }
+  ],
+  "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+  "engine_sha256": "f5d79ea9ed6e55e4666e43d1106a0cf271bb71a7baf289852a6b41791ea2dd54",
+  "plugin": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/libcustom_plugins.so",
+  "plugin_sha256": "ef9f74ad2502c7a9f32420f27ceea4c59d42c055dbb39884b66fe3ca1e26028d",
+  "module_file": "<conda>/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_file": "<conda>/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_sha256": "90ecd0f44768e8b1e2ebc3a18f9881d9ee571004d2007e24db28bd5265f769ba",
+  "inputs": "dummy 640x640",
+  "inputs_sha256": "bae875806132f594ec536b979ab2bfd4198775eb679c4f32cbcda417c97925ca",
+  "warmup": 300,
+  "iterations": 1000,
+  "in_flight": 2,
+  "sync_each": false,
+  "mean_ms": 1.8354142559983302,
+  "qps": 544.8361298992273,
+  "dimensions": {
+    "infer_and_consume": {
+      "count": 1000,
+      "mean_ms": 1.8354142559983302,
+      "sd_ms": 0.16408293192100878,
+      "min_ms": 0.5218650003371295,
+      "max_ms": 4.604904999723658,
+      "p50_ms": 1.8297549977432936,
+      "p95_ms": 1.8637109969859011,
+      "p99_ms": 1.885063000372611,
+      "qps": 544.8361298992273,
+      "wall_ms": 1835.4142559983302,
+      "in_flight": 2
+    }
+  },
+  "cpp_overhead": null,
+  "environment": {
+    "os": "linux",
+    "platform": "Linux-5.4.302-1.el8.elrepo.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "ultralytics": "8.4.239"
+  }
+}

@@ -1,49 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
-  <title id="title">从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯</title>
-  <desc id="desc">实测四条 TensorRT 部署路径的 Detect 墙钟 QPS：Ultralytics engine、TensorRT-Alpha、社区版与专业版双帧。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="448" viewBox="0 0 1200 448" role="img" aria-labelledby="title desc">
+  <title id="title">从 Ultralytics 到专业版的 Detect 吞吐阶梯</title>
+  <desc id="desc">实测四条 TensorRT 部署路径的 Detect 墙钟 QPS：Ultralytics engine、TensorRT-Alpha、社区版 6.4 与专业版。</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
-    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
-    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="1" stop-color="#76B900"/></linearGradient>
-    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="1" stop-color="#3dd3ff"/></linearGradient>
-    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="1" stop-color="#9af0ff"/></linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d0f14"/><stop offset="100%" stop-color="#07080b"/></linearGradient>
+    <linearGradient id="specular" x1="0" y1="0" x2="1" y2="0"><stop offset="8%" stop-color="#9af0ff" stop-opacity="0"/><stop offset="50%" stop-color="#9af0ff" stop-opacity=".55"/><stop offset="92%" stop-color="#9af0ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#52555e"/><stop offset="100%" stop-color="#757985"/></linearGradient>
+    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="100%" stop-color="#76b900"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="100%" stop-color="#3dd3ff"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="100%" stop-color="#9af0ff"/></linearGradient>
     <style>
-      text{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.pulse{animation:pulse 2.4s ease-in-out infinite}
-      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif}.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.05s cubic-bezier(.22,1,.36,1) both}
+      .d1{animation-delay:.10s}.d2{animation-delay:.20s}.d3{animation-delay:.30s}.d4{animation-delay:.40s}
+      .pulse{animation:pulse 2.8s ease-in-out infinite}
+      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.35}}
+      @media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
     </style>
   </defs>
-  <rect width="1200" height="440" rx="24" fill="url(#bg)"/>
-  <circle cx="1140" cy="20" r="190" fill="#0074d9" opacity=".08"/>
-  <text x="48" y="48" fill="#f5f5f7" font-size="27" font-weight="800">YOLO11n Detect 端到端吞吐</text>
-  <text x="48" y="76" fill="#86868b" font-size="14">预处理 + 推理 + 后处理 · FP16 · batch = 1 · 640 × 640 · 越高越好</text>
+  <rect x=".5" y=".5" width="1199" height="447" rx="20" fill="url(#surface)" stroke="#ffffff" stroke-opacity=".13"/>
+  <rect x="20" y="0" width="1160" height="1.5" fill="url(#specular)"/>
 
-  <text x="48" y="140" fill="#f5f5f7" font-size="13" font-weight="650">Ultralytics（TensorRT engine）</text>
-  <rect x="300" y="118" width="640" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar" x="300" y="118" width="267.9" height="34" rx="9" fill="url(#baseline)"/>
-  <text x="557.9" y="140" text-anchor="end" fill="#fff" font-size="13" font-weight="700">664.0 qps</text>
-  <rect x="968" y="116" width="112" height="36" rx="18" fill="#86868b" fill-opacity=".16" stroke="#86868b" stroke-opacity=".4"/>
-  <text x="1024.0" y="140" text-anchor="middle" fill="#86868b" font-size="14" font-weight="800">基线</text>
-  <text x="48" y="194" fill="#f5f5f7" font-size="13" font-weight="650">TensorRT-Alpha</text>
-  <rect x="300" y="172" width="640" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d1" x="300" y="172" width="429.7" height="34" rx="9" fill="url(#alpha)"/>
-  <text x="719.7" y="194" text-anchor="end" fill="#fff" font-size="13" font-weight="700">1064.9 qps</text>
-  <rect x="968" y="170" width="112" height="36" rx="18" fill="#76B900" fill-opacity=".16" stroke="#76B900" stroke-opacity=".4"/>
-  <text x="1024.0" y="194" text-anchor="middle" fill="#76B900" font-size="14" font-weight="800">+60.4%</text>
-  <text x="48" y="248" fill="#f5f5f7" font-size="13" font-weight="650">TensorRT-YOLO 社区版</text>
-  <rect x="300" y="226" width="640" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d2" x="300" y="226" width="468.2" height="34" rx="9" fill="url(#community)"/>
-  <text x="758.2" y="248" text-anchor="end" fill="#fff" font-size="13" font-weight="700">1160.4 qps</text>
-  <rect x="968" y="224" width="112" height="36" rx="18" fill="#0074d9" fill-opacity=".16" stroke="#3dd3ff" stroke-opacity=".4"/>
-  <text x="1024.0" y="248" text-anchor="middle" fill="#3dd3ff" font-size="14" font-weight="800">+74.8%</text>
-  <text x="48" y="302" fill="#f5f5f7" font-size="13" font-weight="650">TensorRT-YOLO 专业版（双帧）</text>
-  <rect x="300" y="280" width="640" height="34" rx="9" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d3" x="300" y="280" width="640.0" height="34" rx="9" fill="url(#pro)"/>
-  <text x="930.0" y="302" text-anchor="end" fill="#fff" font-size="13" font-weight="700">1586.2 qps</text>
-  <rect x="968" y="278" width="112" height="36" rx="18" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".4"/>
-  <text x="1024.0" y="302" text-anchor="middle" fill="#9af0ff" font-size="14" font-weight="800">+138.9%</text>
+  <text class="mono" x="44" y="38" fill="#3dd3ff" font-size="11" font-weight="600" letter-spacing="1.6">01 / BENCHMARK</text>
+  <text x="44" y="64" fill="#f5f5f7" font-size="21" font-weight="700">YOLO11n Detect 端到端吞吐（越高越好）</text>
+  <text class="mono" x="44" y="86" fill="#7e818a" font-size="12">RTX 4090 (SM 2520 / Mem 10501 MHz) · CUDA 12.6 · TensorRT 10.3.0 · 5 × 1000 帧</text>
+  <rect x="726" y="29" width="9" height="9" rx="2" fill="#646770"/><text x="741" y="38" fill="#b4b6be" font-size="12" font-weight="500">基线</text>
+  <rect x="790" y="29" width="9" height="9" rx="2" fill="#76b900"/><text x="805" y="38" fill="#b4b6be" font-size="12" font-weight="500">TensorRT-Alpha</text>
+  <rect x="922" y="29" width="9" height="9" rx="2" fill="url(#community)"/><text x="937" y="38" fill="#b4b6be" font-size="12" font-weight="500">社区版 6.4</text>
+  <rect x="1032" y="29" width="9" height="9" rx="2" fill="url(#pro)"/><text x="1047" y="38" fill="#b4b6be" font-size="12" font-weight="500">专业版</text>
 
-  <line x1="48" y1="350" x2="1152" y2="350" stroke="#fff" stroke-opacity=".08"/>
-  <text x="48" y="378" fill="#86868b" font-size="12">预热 300 次 · 5 轮 × 1000 帧 · 平均 QPS（1000 / 均值 ms）· RTX 4090 锁频 · 均为 TensorRT engine</text>
-  <text x="48" y="400" fill="#5f5f64" font-size="11">Ultralytics 为官方 engine 导出 + predict，非 .pt。末档为专业版双帧；数值与下表一致。</text>
-  <circle class="pulse d3" cx="1147" cy="395" r="5" fill="#76B900"/>
+  <line x1="44" y1="106" x2="1156" y2="106" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <text x="48" y="150" fill="#f5f5f7" font-size="14" font-weight="600">Ultralytics（TRT engine）</text>
+  <text class="mono" x="48" y="169" fill="#7e818a" font-size="11.5">v8.4.239 · 1.51 ms · SD 0.051 ms</text>
+  <rect x="328" y="148.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar" x="328" y="148.0" width="241.1" height="12" rx="6" fill="url(#baseline)"/>
+  <text class="mono" x="1044" y="159.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">664.0 QPS</text>
+  <text class="mono" x="1156" y="159.0" text-anchor="end" fill="#7e818a" font-size="13.5" font-weight="700">基线</text>
+  <text x="48" y="214" fill="#f5f5f7" font-size="14" font-weight="600">TensorRT-Alpha</text>
+  <text class="mono" x="48" y="233" fill="#7e818a" font-size="11.5">v2.0 f7e92a5 · 0.94 ms · SD 0.016 ms</text>
+  <rect x="328" y="212.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d1" x="328" y="212.0" width="386.7" height="12" rx="6" fill="url(#alpha)"/>
+  <text class="mono" x="1044" y="223.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1064.9 QPS</text>
+  <text class="mono" x="1156" y="223.0" text-anchor="end" fill="#76b900" font-size="13.5" font-weight="700">+60.4%</text>
+  <text x="48" y="278" fill="#f5f5f7" font-size="14" font-weight="600">TensorRT-YOLO 社区版</text>
+  <text class="mono" x="48" y="297" fill="#7e818a" font-size="11.5">6.4 a011c1b5 · 0.86 ms · SD 0.003 ms</text>
+  <rect x="328" y="276.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d2" x="328" y="276.0" width="421.4" height="12" rx="6" fill="url(#community)"/>
+  <text class="mono" x="1044" y="287.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1160.4 QPS</text>
+  <text class="mono" x="1156" y="287.0" text-anchor="end" fill="#3dd3ff" font-size="13.5" font-weight="700">+74.8%</text>
+  <rect x="34" y="318" width="1132" height="56" rx="12" fill="#9af0ff" fill-opacity=".038" stroke="#9af0ff" stroke-opacity=".16"/>
+  <rect x="34" y="328" width="3" height="36" rx="1.5" fill="url(#pro)"/>
+  <text x="48" y="342" fill="#ffffff" font-size="14" font-weight="600">TensorRT-YOLO 专业版</text>
+  <text class="mono" x="48" y="361" fill="#7e818a" font-size="11.5">6f143c1 · 0.63 ms · SD 0.001 ms</text>
+  <rect x="328" y="340.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d3" x="328" y="340.0" width="576.0" height="12" rx="6" fill="url(#pro)"/>
+  <text class="mono" x="1044" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">1586.2 QPS</text>
+  <text class="mono" x="1156" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">+138.9%</text>
+
+  <line x1="44" y1="396" x2="1156" y2="396" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="44" y="424" fill="#7e818a" font-size="11.5">所有数值可追溯至 benchmarks/throughput-summary.json · 预处理 + TRT 推理 + 后处理（不含磁盘解码与渲染）</text>
+  <circle class="pulse d3" cx="1152" cy="420" r="4" fill="#76b900"/>
 </svg>

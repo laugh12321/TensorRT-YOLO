@@ -1,0 +1,64 @@
+{
+  "scheme": "pro-py",
+  "engine": "<workspace>/TensorRT-YOLO-Pro/.cache/export/engine/linux/pro/visdrone-yolo11n-static-fp16.engine",
+  "images": 548,
+  "slice_width": 640,
+  "slice_height": 640,
+  "overlap_w": 0.2,
+  "overlap_h": 0.2,
+  "standard_pred": false,
+  "postprocess_type": "GREEDY_NMM",
+  "match_metric": "IOS",
+  "match_threshold": 0.5,
+  "batch_size": 1,
+  "in_flight": 2,
+  "latency": {
+    "overall": {
+      "count": 548,
+      "mean_ms": 4.744174527325141,
+      "sd_ms": 1.5419187374242016,
+      "min_ms": 1.5172200000961311,
+      "max_ms": 9.356131000458845,
+      "p50_ms": 5.092125000373926,
+      "p95_ms": 6.768568000552477,
+      "p99_ms": 7.547446999524254,
+      "qps": 210.7848255244985
+    },
+    "by_resolution": {
+      "1360x765": {
+        "count": 408,
+        "mean_ms": 5.407270821033129,
+        "sd_ms": 0.747407391963171,
+        "min_ms": 4.224590000376338,
+        "max_ms": 8.357443000932108,
+        "p50_ms": 5.254232999504893,
+        "p95_ms": 6.787094998799148,
+        "p99_ms": 7.253540999954566,
+        "qps": 184.9361781751736
+      },
+      "1920x1080": {
+        "count": 19,
+        "mean_ms": 6.7426131052726355,
+        "sd_ms": 0.8143941877764713,
+        "min_ms": 6.083122001655283,
+        "max_ms": 9.356131000458845,
+        "p50_ms": 6.385718999808887,
+        "p95_ms": 7.562795999547234,
+        "p99_ms": 9.356131000458845,
+        "qps": 148.31045239982893
+      },
+      "960x540": {
+        "count": 121,
+        "mean_ms": 2.194475181756035,
+        "sd_ms": 0.4011388841057079,
+        "min_ms": 1.5172200000961311,
+        "max_ms": 3.1894669991743285,
+        "p50_ms": 2.0532369999273214,
+        "p95_ms": 2.8949690004083095,
+        "p99_ms": 3.1473779999942053,
+        "qps": 455.68981974076956
+      }
+    }
+  },
+  "predictions": "out/release-20261215/visdrone-val/pro-py-sahi-static-if2/predictions.jsonl"
+}

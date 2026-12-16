@@ -1,87 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="528" viewBox="0 0 1200 528" role="img" aria-labelledby="title desc">
   <title id="title">原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi</title>
-  <desc id="desc">在 VisDrone2019-DET-val（548 张）上实测 Ultralytics TensorRT engine + 官方 sahi 与 TensorRT-YOLO 专业版原生 SAHI 的端到端延迟对比。</desc>
+  <desc id="desc">在 VisDrone2019-DET-val 全集 548 张图上实测 Ultralytics TRT + 官方 sahi 与专业版原生 GPU SAHI 的端到端延迟与精度对比。</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
-    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b5b60"/><stop offset="1" stop-color="#86868b"/></linearGradient>
-    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="1" stop-color="#9af0ff"/></linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d0f14"/><stop offset="100%" stop-color="#07080b"/></linearGradient>
+    <linearGradient id="specular" x1="0" y1="0" x2="1" y2="0"><stop offset="8%" stop-color="#9af0ff" stop-opacity="0"/><stop offset="50%" stop-color="#9af0ff" stop-opacity=".55"/><stop offset="92%" stop-color="#9af0ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#52555e"/><stop offset="100%" stop-color="#757985"/></linearGradient>
+    <linearGradient id="alpha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a8f00"/><stop offset="100%" stop-color="#76b900"/></linearGradient>
+    <linearGradient id="community" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0074d9"/><stop offset="100%" stop-color="#3dd3ff"/></linearGradient>
+    <linearGradient id="pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12c8f5"/><stop offset="100%" stop-color="#9af0ff"/></linearGradient>
     <style>
-      text{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.0s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.10s}.d2{animation-delay:.20s}.d3{animation-delay:.30s}.d4{animation-delay:.40s}.pulse{animation:pulse 2.4s ease-in-out infinite}
-      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif}.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.05s cubic-bezier(.22,1,.36,1) both}
+      .d1{animation-delay:.10s}.d2{animation-delay:.20s}.d3{animation-delay:.30s}.d4{animation-delay:.40s}
+      .pulse{animation:pulse 2.8s ease-in-out infinite}
+      @keyframes grow{from{transform:scaleX(0)}}@keyframes pulse{50%{opacity:.35}}
+      @media(prefers-reduced-motion:reduce){.bar,.pulse{animation:none}}
     </style>
   </defs>
-  <rect width="1200" height="500" rx="24" fill="url(#bg)"/>
-  <circle cx="1140" cy="20" r="200" fill="#00b7e8" opacity=".09"/>
+  <rect x=".5" y=".5" width="1199" height="527" rx="20" fill="url(#surface)" stroke="#ffffff" stroke-opacity=".13"/>
+  <rect x="20" y="0" width="1160" height="1.5" fill="url(#specular)"/>
 
-  <text x="48" y="48" fill="#f5f5f7" font-size="27" font-weight="800">原生 SAHI 端到端延迟对比</text>
-  <text x="48" y="76" fill="#86868b" font-size="14">VisDrone2019-DET-val（548 张）· 切片 640×640 · 重叠率 0.2 · RTX 4090 · 越低越好</text>
+  <text class="mono" x="44" y="38" fill="#9af0ff" font-size="11" font-weight="600" letter-spacing="1.6">TENSORRT-YOLO PRO · NATIVE GPU SAHI</text>
+  <text x="44" y="64" fill="#f5f5f7" font-size="21" font-weight="700">原生 SAHI 端到端延迟对比（越低越好）</text>
+  <text class="mono" x="44" y="86" fill="#7e818a" font-size="12">VisDrone2019-DET-val（548 张图）· 切片 640×640 · 重叠率 0.2 · RTX 4090</text>
+  <rect x="832" y="29" width="9" height="9" rx="2" fill="#646770"/><text x="847" y="38" fill="#b4b6be" font-size="12" font-weight="500">Ultralytics TRT + 官方 sahi</text>
+  <rect x="1054" y="29" width="9" height="9" rx="2" fill="url(#pro)"/><text x="1069" y="38" fill="#b4b6be" font-size="12" font-weight="500">专业版 SAHI</text>
 
-  <!-- Legend -->
-  <rect x="692" y="34" width="12" height="12" rx="3" fill="url(#baseline)"/>
-  <text x="711" y="45" fill="#a1a1a6" font-size="12" font-weight="600">Ultralytics TRT + 官方 sahi</text>
-  <rect x="900" y="34" width="12" height="12" rx="3" fill="url(#pro)"/>
-  <text x="919" y="45" fill="#9af0ff" font-size="12" font-weight="650">专业版 SAHI（dynamic mb≤4, if=2）</text>
+  <line x1="44" y1="106" x2="1156" y2="106" stroke="#ffffff" stroke-opacity=".08"/>
 
-  <!-- Row 1: 960x540 -->
-  <text x="48" y="132" fill="#f5f5f7" font-size="14" font-weight="700">960 × 540</text>
-  <text x="48" y="150" fill="#6e6e73" font-size="11">121 张</text>
-  <rect x="260" y="114" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar" x="260" y="114" width="182.8" height="20" rx="6" fill="url(#baseline)"/>
-  <text x="453" y="129" fill="#c7c7cc" font-size="12" font-weight="650">17.89 ms · 55.9 FPS</text>
-  <rect x="260" y="140" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d1" x="260" y="140" width="15.4" height="20" rx="6" fill="url(#pro)"/>
-  <text x="286" y="155" fill="#9af0ff" font-size="12" font-weight="750">1.51 ms · 663.8 FPS</text>
-  <rect x="956" y="119" width="196" height="36" rx="18" fill="#00b7e8" fill-opacity=".14" stroke="#9af0ff" stroke-opacity=".42"/>
-  <text x="1054" y="142" text-anchor="middle" fill="#9af0ff" font-size="14" font-weight="800">提速 11.88×</text>
+  <text x="48" y="150" fill="#f5f5f7" font-size="14" font-weight="600">960 × 540</text>
+  <text class="mono" x="48" y="168" fill="#7e818a" font-size="11.5">121 张图</text>
+  <rect x="224" y="138" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar" x="224" y="138" width="159.5" height="10" rx="5" fill="url(#baseline)"/>
+  <text class="mono" x="1044" y="147.0" text-anchor="end" fill="#b4b6be" font-size="12">17.89 ms · 55.9 FPS</text>
+  <rect x="224" y="160" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d1" x="224" y="160" width="13.4" height="10" rx="5" fill="url(#pro)"/>
+  <text class="mono" x="1044" y="169.0" text-anchor="end" fill="#9af0ff" font-size="12.5" font-weight="700">1.51 ms · 663.8 FPS</text>
+  <text class="mono" x="1156" y="159.0" text-anchor="end" fill="#9af0ff" font-size="15.5" font-weight="700">11.88×</text>
+  <text x="48" y="220" fill="#f5f5f7" font-size="14" font-weight="600">1360 × 765</text>
+  <text class="mono" x="48" y="238" fill="#7e818a" font-size="11.5">408 张图</text>
+  <rect x="224" y="208" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d1" x="224" y="208" width="460.8" height="10" rx="5" fill="url(#baseline)"/>
+  <text class="mono" x="1044" y="217.0" text-anchor="end" fill="#b4b6be" font-size="12">51.68 ms · 19.4 FPS</text>
+  <rect x="224" y="230" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d2" x="224" y="230" width="26.7" height="10" rx="5" fill="url(#pro)"/>
+  <text class="mono" x="1044" y="239.0" text-anchor="end" fill="#9af0ff" font-size="12.5" font-weight="700">2.99 ms · 334.0 FPS</text>
+  <text class="mono" x="1156" y="229.0" text-anchor="end" fill="#9af0ff" font-size="15.5" font-weight="700">17.26×</text>
+  <text x="48" y="290" fill="#f5f5f7" font-size="14" font-weight="600">1920 × 1080</text>
+  <text class="mono" x="48" y="308" fill="#7e818a" font-size="11.5">19 张图</text>
+  <rect x="224" y="278" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d2" x="224" y="278" width="576.0" height="10" rx="5" fill="url(#baseline)"/>
+  <text class="mono" x="1044" y="287.0" text-anchor="end" fill="#b4b6be" font-size="12">64.60 ms · 15.5 FPS</text>
+  <rect x="224" y="300" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d3" x="224" y="300" width="34.4" height="10" rx="5" fill="url(#pro)"/>
+  <text class="mono" x="1044" y="309.0" text-anchor="end" fill="#9af0ff" font-size="12.5" font-weight="700">3.86 ms · 259.3 FPS</text>
+  <text class="mono" x="1156" y="299.0" text-anchor="end" fill="#9af0ff" font-size="15.5" font-weight="700">16.75×</text>
+  <rect x="34" y="338" width="1132" height="64" rx="12" fill="#9af0ff" fill-opacity=".038" stroke="#9af0ff" stroke-opacity=".16"/>
+  <rect x="34" y="348" width="3" height="44" rx="1.5" fill="url(#pro)"/>
+  <text x="48" y="366" fill="#9af0ff" font-size="14" font-weight="600">全集均值</text>
+  <text class="mono" x="48" y="384" fill="#7e818a" font-size="11.5">共 548 张图</text>
+  <rect x="224" y="354" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d3" x="224" y="354" width="398.3" height="10" rx="5" fill="url(#baseline)"/>
+  <text class="mono" x="1044" y="363.0" text-anchor="end" fill="#b4b6be" font-size="12">44.67 ms · 22.4 FPS</text>
+  <rect x="224" y="376" width="576" height="10" rx="5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d4" x="224" y="376" width="24.0" height="10" rx="5" fill="url(#pro)"/>
+  <text class="mono" x="1044" y="385.0" text-anchor="end" fill="#9af0ff" font-size="12.5" font-weight="700">2.70 ms · 371.0 FPS</text>
+  <text class="mono" x="1156" y="375.0" text-anchor="end" fill="#9af0ff" font-size="15.5" font-weight="700">16.57×</text>
 
-  <!-- Row 2: 1360x765 -->
-  <text x="48" y="198" fill="#f5f5f7" font-size="14" font-weight="700">1360 × 765</text>
-  <text x="48" y="216" fill="#6e6e73" font-size="11">408 张</text>
-  <rect x="260" y="180" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d1" x="260" y="180" width="528.0" height="20" rx="6" fill="url(#baseline)"/>
-  <text x="798" y="195" fill="#c7c7cc" font-size="12" font-weight="650">51.68 ms · 19.4 FPS</text>
-  <rect x="260" y="206" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d2" x="260" y="206" width="30.5" height="20" rx="6" fill="url(#pro)"/>
-  <text x="301" y="221" fill="#9af0ff" font-size="12" font-weight="750">2.99 ms · 334.0 FPS</text>
-  <rect x="956" y="185" width="196" height="36" rx="18" fill="#00b7e8" fill-opacity=".14" stroke="#9af0ff" stroke-opacity=".42"/>
-  <text x="1054" y="208" text-anchor="middle" fill="#9af0ff" font-size="14" font-weight="800">提速 17.26×</text>
+  <rect x="44" y="414" width="1112" height="48" rx="12" fill="#ffffff" fill-opacity=".02" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="183.0" y="443" text-anchor="middle" fill="#b4b6be" font-size="12.5">AP50: <tspan fill="#9af0ff" font-weight="700">0.3874</tspan> <tspan fill="#7e818a" font-weight="500">vs 0.3837</tspan></text>
+  <line x1="322.0" y1="414" x2="322.0" y2="462" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="461.0" y="443" text-anchor="middle" fill="#b4b6be" font-size="12.5">AP50:95: <tspan fill="#9af0ff" font-weight="700">0.2387</tspan> <tspan fill="#7e818a" font-weight="500">vs 0.2366</tspan></text>
+  <line x1="600.0" y1="414" x2="600.0" y2="462" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="739.0" y="443" text-anchor="middle" fill="#b4b6be" font-size="12.5">框匹配率 @0.5: <tspan fill="#76b900" font-weight="700">99.71%</tspan></text>
+  <line x1="878.0" y1="414" x2="878.0" y2="462" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="1017.0" y="443" text-anchor="middle" fill="#b4b6be" font-size="12.5">Mean IoU: <tspan fill="#76b900" font-weight="700">0.9824</tspan></text>
 
-  <!-- Row 3: 1920x1080 -->
-  <text x="48" y="264" fill="#f5f5f7" font-size="14" font-weight="700">1920 × 1080</text>
-  <text x="48" y="282" fill="#6e6e73" font-size="11">19 张</text>
-  <rect x="260" y="246" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d2" x="260" y="246" width="660.0" height="20" rx="6" fill="url(#baseline)"/>
-  <text x="910" y="261" text-anchor="end" fill="#fff" font-size="12" font-weight="700">64.60 ms · 15.5 FPS</text>
-  <rect x="260" y="272" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d3" x="260" y="272" width="39.4" height="20" rx="6" fill="url(#pro)"/>
-  <text x="310" y="287" fill="#9af0ff" font-size="12" font-weight="750">3.86 ms · 259.3 FPS</text>
-  <rect x="956" y="251" width="196" height="36" rx="18" fill="#00b7e8" fill-opacity=".16" stroke="#9af0ff" stroke-opacity=".5"/>
-  <text x="1054" y="274" text-anchor="middle" fill="#9af0ff" font-size="14" font-weight="800">提速 16.75×</text>
-
-  <!-- Row 4: Overall -->
-  <line x1="48" y1="308" x2="1152" y2="308" stroke="#fff" stroke-opacity=".07"/>
-  <text x="48" y="344" fill="#9af0ff" font-size="14" font-weight="800">全集均值</text>
-  <text x="48" y="362" fill="#86868b" font-size="11">共 548 张图</text>
-  <rect x="260" y="326" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d3" x="260" y="326" width="456.4" height="20" rx="6" fill="url(#baseline)"/>
-  <text x="727" y="341" fill="#c7c7cc" font-size="12" font-weight="650">44.67 ms · 22.4 FPS</text>
-  <rect x="260" y="352" width="660" height="20" rx="6" fill="#fff" fill-opacity=".045"/>
-  <rect class="bar d4" x="260" y="352" width="27.6" height="20" rx="6" fill="url(#pro)"/>
-  <text x="298" y="367" fill="#9af0ff" font-size="12" font-weight="800">2.70 ms · 371.0 FPS</text>
-  <rect x="956" y="331" width="196" height="36" rx="18" fill="#12c8f5" fill-opacity=".22" stroke="#9af0ff" stroke-opacity=".75"/>
-  <text x="1054" y="354" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">提速 16.57×</text>
-
-  <!-- Bottom accuracy & parity strip -->
-  <line x1="48" y1="398" x2="1152" y2="398" stroke="#fff" stroke-opacity=".08"/>
-  <rect x="48" y="414" width="256" height="32" rx="16" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>
-  <text x="176" y="435" text-anchor="middle" fill="#f5f5f7" font-size="12" font-weight="700">AP50：<tspan fill="#9af0ff">0.3874</tspan> vs 0.3837</text>
-  <rect x="318" y="414" width="276" height="32" rx="16" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>
-  <text x="456" y="435" text-anchor="middle" fill="#f5f5f7" font-size="12" font-weight="700">AP50:95：<tspan fill="#9af0ff">0.2387</tspan> vs 0.2366</text>
-  <rect x="608" y="414" width="258" height="32" rx="16" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>
-  <text x="737" y="435" text-anchor="middle" fill="#f5f5f7" font-size="12" font-weight="700">框匹配率 @0.5：<tspan fill="#76B900">99.71%</tspan></text>
-  <rect x="880" y="414" width="232" height="32" rx="16" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>
-  <text x="996" y="435" text-anchor="middle" fill="#f5f5f7" font-size="12" font-weight="700">Mean IoU：<tspan fill="#76B900">0.9824</tspan></text>
-
-  <text x="48" y="476" fill="#5f5f64" font-size="11">同权重 visdrone-yolo11n · 同 b=1 静态主口径 4.30 ms（10.38×）· C++ 原生 2.42 ms（18.50×）· RTX 4090 锁频 · TensorRT 10.3.0</text>
-  <circle class="pulse d4" cx="1147" cy="471" r="5" fill="#76B900"/>
+  <line x1="44" y1="480" x2="1156" y2="480" stroke="#ffffff" stroke-opacity=".08"/>
+  <text class="mono" x="44" y="506" fill="#7e818a" font-size="11.5">同权重 visdrone-yolo11n · 同 b=1 静态主口径 4.30 ms（10.38×）· C++ 原生 2.41 ms（18.50×）· benchmarks/sahi-summary.json</text>
+  <circle class="pulse d4" cx="1152" cy="502" r="4" fill="#76b900"/>
 </svg>
