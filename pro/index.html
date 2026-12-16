@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
-  <title data-zh="专业版，TensorRT-YOLO" data-en="Pro, TensorRT-YOLO">Pro, TensorRT-YOLO</title>
+  <title data-zh="专业版 · TensorRT-YOLO" data-en="Pro · TensorRT-YOLO">Pro · TensorRT-YOLO</title>
   <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +36.7%，Segment +51.6%，原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet." content="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" type="image/png" href="../assets/png/logo-no-background.png">
-  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+  <noscript><style>[data-reveal],[data-bar-chart]{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../">
+      <a class="brand" href="../" aria-label="TensorRT-YOLO">
         <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
       </a>
       <nav class="nav-links">
@@ -23,7 +26,7 @@
         <a href="../docs/"><span class="zh">社区文档</span><span class="en">Docs</span></a>
       </nav>
       <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" data-zh-aria="语言切换" data-en-aria="Language" aria-label="Language">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="../assets/icons.svg#globe"></use></svg>
           <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
           <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
@@ -36,116 +39,270 @@
     </div>
   </header>
 
-  <section class="page-hero">
+  <section class="page-hero is-pro-hero">
     <div class="wrap" data-reveal>
-      <h1><span class="zh">同卡更快，补齐生产级独占能力</span><span class="en">Faster on the same GPU. Built for production.</span></h1>
+      <span class="kicker is-pro">TENSORRT-YOLO PRO</span>
+      <h1>
+        <span class="zh"><span class="title-platinum">同卡更快，</span><span class="grad-pro">补齐生产级独占能力</span></span>
+        <span class="en"><span class="title-platinum">Faster on the same GPU.</span> <span class="grad-pro">Built for production.</span></span>
+      </h1>
       <p class="lede">
-        <span class="zh">面向高吞吐、大图小目标、多模型管线与离线商业部署。源码不在公开仓库，购买入口筹备中。</span>
+        <span class="zh">面向高吞吐、大图小目标、多模型管线与<span class="nw">离线商业部署</span>。源码不在公开仓库，<span class="nw">购买入口</span><span class="nw">筹备中</span>。</span>
         <span class="en">Engineered for high throughput, high-res small objects, multi-model pipelines, and offline commercial delivery. Closed source; purchasing is opening soon.</span>
       </p>
     </div>
   </section>
 
   <main class="wrap page">
-    <section class="stats">
-      <article class="stat" data-reveal>
-        <div class="num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
-        <div class="label">
-          <span class="zh">Detect 吞吐 · 1160.4 → 1586.2 QPS</span>
-          <span class="en">Detect QPS · 1160.4 → 1586.2</span>
+    <div class="hairline-grid cols-3 has-pro-top" data-reveal>
+      <article class="pro-stat-cell">
+        <div class="pro-stat-num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
+        <div class="pro-stat-label">
+          <span class="zh">Detect 吞吐 · 1160.4 → <strong>1586.2 QPS</strong></span>
+          <span class="en">Detect QPS · 1160.4 → <strong>1586.2 QPS</strong></span>
         </div>
       </article>
-      <article class="stat" data-reveal style="--reveal-delay: 70ms">
-        <div class="num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
-        <div class="label">
-          <span class="zh">Segment 吞吐 · 387.3 → 587.1 QPS</span>
-          <span class="en">Segment QPS · 387.3 → 587.1</span>
+      <article class="pro-stat-cell">
+        <div class="pro-stat-num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
+        <div class="pro-stat-label">
+          <span class="zh">Segment 吞吐 · 387.3 → <strong>587.1 QPS</strong></span>
+          <span class="en">Segment QPS · 387.3 → <strong>587.1 QPS</strong></span>
         </div>
       </article>
-      <article class="stat" data-reveal style="--reveal-delay: 140ms">
-        <div class="num" data-count="10.38" data-suffix="×">10.38×</div>
-        <div class="label">
-          <span class="zh">原生 SAHI 同 b=1（微批次 16.57×，C++ 18.50×）</span>
-          <span class="en">Native SAHI same b=1 (16.57× mb, 18.50× C++)</span>
+      <article class="pro-stat-cell">
+        <div class="pro-stat-num" data-count="10.38" data-suffix="×">10.38×</div>
+        <div class="pro-stat-label">
+          <span class="zh">原生 SAHI 同 b=1 · 微批次 <strong>16.57×</strong> / <span class="nw">C++ <strong>18.50×</strong></span></span>
+          <span class="en">Native SAHI b=1 (<strong>16.57×</strong> mb, <span class="nw"><strong>18.50×</strong> C++</span>)</span>
         </div>
       </article>
-    </section>
+    </div>
 
-    <details class="disclosure">
+    <details class="disclosure" style="margin-bottom: 40px;">
       <summary>
         <span class="zh">统一测试环境与口径说明（RTX 4090 锁频实测）</span>
         <span class="en">Unified test setup and protocol (RTX 4090 locked-clock)</span>
       </summary>
       <div class="disclosure-body">
-        <p class="note">
+        <p style="font-size: 0.85rem; color: var(--muted);">
           <span class="zh">与<a href="../#benchmark">首页四方案端到端实测</a>同机同协议：RTX 4090（锁频 SM 2520 / Mem 10501 MHz），CUDA 12.6.20，TensorRT 10.3.0，裸金属 Linux；YOLO11n FP16，batch=1，640×640，3000 帧 GPU 预热 + 每进程预热 300 帧，5 轮 × 1000 帧取均值（Ensemble 为 3 轮 × 1000 帧）。社区版仅支持同步 <code>predict()</code>；专业版支持 <code>submit</code>/<code>dequeue</code> 同步与双帧流水线。</span>
-          <span class="en">Same machine and protocol as the <a href="../#benchmark">four-scheme benchmark</a> on the home page: RTX 4090 (locked SM 2520 / Mem 10501 MHz), CUDA 12.6.20, TensorRT 10.3.0, bare-metal Linux; YOLO11n FP16, batch=1, 640×640, 3000-frame GPU pre-heat + 300 warmup frames per process, 5 rounds × 1000 frames (mean of round means; Ensemble uses 3 rounds × 1000 frames). Community only offers sync <code>predict()</code>; Pro offers sync and dual-frame <code>submit</code>/<code>dequeue</code>.</span>
+          <span class="en">Same machine and protocol as the <a href="../#benchmark">four-scheme benchmark</a> on the home page: RTX 4090 (locked SM 2520 / Mem 10501 MHz), CUDA 12.6.20, TensorRT 10.3.0, bare-metal Linux; YOLO11n FP16, batch=1, 640×640, 3000-frame GPU pre-heat + 300 warmup frames per process, 5 rounds × 1000 frames (Ensemble uses 3 rounds × 1000 frames). Community only offers sync <code>predict()</code>; Pro offers sync and dual-frame <code>submit</code>/<code>dequeue</code>.</span>
         </p>
       </div>
     </details>
 
+    <!-- PILLAR 01 -->
     <section class="pro-pillar" id="throughput">
-      <span class="pro-pillar-kicker">01 · THROUGHPUT</span>
-      <h2 class="compare-title"><span class="zh">同卡极致吞吐与双帧流水线</span><span class="en">Same-GPU Throughput &amp; Dual-Frame Pipeline</span></h2>
+      <span class="kicker is-pro">01 / THROUGHPUT</span>
+      <h2 class="title-platinum"><span class="zh">同卡极致吞吐与双帧流水线</span><span class="en">Same-GPU Throughput &amp; Dual-Frame Pipeline</span></h2>
       <p class="pro-pillar-lead">
-        <span class="zh">社区版为同步串行 <code>predict()</code>；专业版重写运行时并引入<strong>可配置双帧流水线</strong>与稳态 CUDA Graph，单帧 Detect 压至 <strong>0.6304 ms</strong>，Segment 较社区版提升 <strong>+51.6%</strong>。</span>
-        <span class="en">Community runs synchronous <code>predict()</code>; Pro rewrites the runtime with a <strong>configurable dual-frame pipeline</strong> and steady-state CUDA Graph, driving Detect to <strong>0.6304 ms</strong> and lifting Segment by <strong>+51.6%</strong>.</span>
+        <span class="zh">社区版为同步串行 <code>predict()</code>；专业版重写运行时并引入<strong>可配置双帧流水线</strong>与稳态 CUDA Graph，单帧 Detect 压至 <strong>0.6304 ms（+36.7%）</strong>，Segment 较社区版提升 <strong>+51.6%</strong>。</span>
+        <span class="en">Community runs synchronous <code>predict()</code>; Pro rewrites the runtime with a <strong>configurable dual-frame pipeline</strong> and steady-state CUDA Graph, driving Detect to <strong>0.6304 ms (+36.7%)</strong> and lifting Segment by <strong>+51.6%</strong>.</span>
       </p>
-      <figure class="chart" data-reveal>
-        <img class="zh" src="../assets/readme/performance.zh.svg" data-zh-alt="社区版与专业版 Detect、Segment 吞吐对比" data-en-alt="Community versus Professional Detect and Segment throughput" alt="社区版与专业版 Detect、Segment 吞吐对比" width="1200" height="430" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
-        <img class="en" src="../assets/readme/performance.en.svg" data-zh-alt="社区版与专业版 Detect、Segment 吞吐对比" data-en-alt="Community versus Professional Detect and Segment throughput" alt="Community versus Professional Detect and Segment throughput" width="1200" height="430" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
-      </figure>
-      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="吞吐对比表，可横向滚动" data-en-aria="Throughput comparison table, horizontally scrollable" aria-label="吞吐对比表，可横向滚动">
-        <table>
+
+      <div class="chart-surface is-pro-surface" data-bar-chart style="margin-bottom: 20px;">
+        <div class="chart-head">
+          <div>
+            <h3><span class="zh">社区版 → 专业版端到端吞吐（越高越好）</span><span class="en">Community → Pro End-to-End Throughput (Higher is Better)</span></h3>
+            <div class="chart-meta">YOLO11n · FP16 · batch = 1 · 640 × 640 · CUDA Graph</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="swatch swatch-oss"></i><span class="zh">社区版</span><span class="en">Community</span></span>
+            <span><i class="swatch swatch-pro"></i><span class="zh">专业版</span><span class="en">Pro</span></span>
+          </div>
+        </div>
+
+        <div class="pair-list">
+          <div class="pair-group">
+            <div class="bar-label">
+              <strong><span class="zh">目标检测 Detect</span><span class="en">Object Detection</span></strong>
+              <span>0.8618 → 0.6304 ms</span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 73.16%"></div></div>
+                <div class="bar-readout">1160.4 QPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
+                <div class="bar-readout">1586.2 QPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">+36.7%</div>
+          </div>
+
+          <div class="pair-group is-overall">
+            <div class="bar-label">
+              <strong><span class="zh">实例分割 Segment</span><span class="en">Instance Segmentation</span></strong>
+              <span>2.5820 → 1.7034 ms</span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 65.97%"></div></div>
+                <div class="bar-readout">387.3 QPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
+                <div class="bar-readout">587.1 QPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">+51.6%</div>
+          </div>
+        </div>
+
+        <div class="ladder-foot">
+          <span><span class="zh">专业版同步（<code>if=1</code>）与双帧流水线（<code>if=2</code>）<span class="nw">详细对照见下表</span>。</span><span class="en">See the table below for Pro sync (<code>if=1</code>) vs <span class="nw">dual-frame</span> (<code>if=2</code>) details.</span></span>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="吞吐对比表" data-en-aria="Throughput comparison table" aria-label="Throughput comparison table">
+        <table class="data-table">
           <thead>
             <tr>
               <th><span class="zh">任务</span><span class="en">Task</span></th>
               <th><span class="zh">社区版（同步）</span><span class="en">Community (sync)</span></th>
-              <th><span class="zh">专业版（同步）</span><span class="en">Pro (sync)</span></th>
-              <th><span class="zh">专业版（双帧流水线）</span><span class="en">Pro (dual-frame)</span></th>
-              <th><span class="zh">相对社区提升</span><span class="en">Gain vs OSS</span></th>
+              <th><span class="zh">专业版（同步 if=1）</span><span class="en">Pro (sync if=1)</span></th>
+              <th><span class="zh">专业版（双帧 if=2）</span><span class="en">Pro (dual-frame if=2)</span></th>
+              <th><span class="zh">同步 / 双帧相对社区</span><span class="en">Sync / Dual vs OSS</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Detect</td>
-              <td>1160.4 QPS（0.8618 ms）</td>
-              <td><strong class="accent-blue">1572.8 QPS（0.6358 ms）</strong></td>
-              <td><strong class="pro-text">1586.2 QPS（0.6304 ms）</strong></td>
-              <td><strong class="pro-text">+36.7%</strong></td>
+              <td><strong>Detect</strong></td>
+              <td>1160.4 QPS (0.8618 ms)</td>
+              <td><strong class="accent-blue">1572.8 QPS (0.6358 ms)</strong></td>
+              <td><strong class="pro-text">1586.2 QPS (0.6304 ms)</strong></td>
+              <td>+35.5% / <strong class="pro-text">+36.7%</strong></td>
             </tr>
             <tr>
-              <td>Segment</td>
-              <td>387.3 QPS（2.5820 ms）</td>
-              <td><strong class="accent-blue">586.0 QPS（1.7066 ms）</strong></td>
-              <td><strong class="pro-text">587.1 QPS（1.7034 ms）</strong></td>
-              <td><strong class="pro-text">+51.6%</strong></td>
+              <td><strong>Segment</strong></td>
+              <td>387.3 QPS (2.5820 ms)</td>
+              <td><strong class="accent-blue">586.0 QPS (1.7066 ms)</strong></td>
+              <td><strong class="pro-text">587.1 QPS (1.7034 ms)</strong></td>
+              <td>+51.3% / <strong class="pro-text">+51.6%</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
+    <!-- PILLAR 02 -->
     <section class="pro-pillar" id="sahi">
-      <span class="pro-pillar-kicker">02 · NATIVE SAHI</span>
-      <h2 class="compare-title"><span class="zh">原生 GPU 零拷贝 SAHI（大图小目标）</span><span class="en">Native GPU Zero-Copy SAHI (High-Res Small Objects)</span></h2>
+      <span class="kicker is-pro">02 / NATIVE SAHI</span>
+      <h2 class="title-platinum"><span class="zh">原生 GPU <span class="nw">零拷贝 SAHI</span><span class="nw">（大图小目标）</span></span><span class="en">Native GPU Zero-Copy SAHI (High-Res Small Objects)</span></h2>
       <p class="pro-pillar-lead">
         <span class="zh">传统方案在 CPU 逐片裁剪并串行调用推理；专业版将大图<strong>仅上传显存一次</strong>，GPU 原地完成 ROI 切片与微批次 CUDA Graph 推理，并在原生运行时内完成跨片合并（覆盖 <strong>Detect / Segment / Pose / OBB</strong>）。</span>
         <span class="en">Traditional pipelines crop tiles on CPU and infer serially; Pro uploads each frame to VRAM <strong>once</strong>, runs GPU-side ROI slicing and micro-batch CUDA Graph inference, and merges predictions natively across <strong>Detect / Segment / Pose / OBB</strong>.</span>
       </p>
-      <figure class="chart" data-reveal>
-        <img class="zh" src="../assets/readme/sahi-compare.zh.svg" data-zh-alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" data-en-alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" width="1200" height="500" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
-        <img class="en" src="../assets/readme/sahi-compare.en.svg" data-zh-alt="原生 SAHI 端到端延迟对比：专业版 vs Ultralytics + 官方 sahi" data-en-alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" alt="Native SAHI end-to-end latency: Pro vs Ultralytics + official sahi" width="1200" height="500" loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
-      </figure>
+
+      <div class="chart-surface is-pro-surface" data-bar-chart style="margin-bottom: 20px;">
+        <div class="chart-head">
+          <div>
+            <h3><span class="zh">原生 SAHI 端到端延迟对比（越低越好）</span><span class="en">Native SAHI End-to-End Latency (Lower is Better)</span></h3>
+            <div class="chart-meta">VisDrone2019-DET-val (548 images) · slice 640×640 · overlap 0.2 · RTX 4090</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="swatch swatch-base"></i>Ultralytics TRT + <span class="zh">官方 sahi</span><span class="en">official sahi</span></span>
+            <span><i class="swatch swatch-pro"></i><span class="zh">专业版 SAHI (mb≤4, if=2)</span><span class="en">Pro SAHI (mb≤4, if=2)</span></span>
+          </div>
+        </div>
+
+        <div class="pair-list">
+          <div class="pair-group">
+            <div class="bar-label">
+              <strong>960 × 540</strong>
+              <span><span class="zh">121 张图</span><span class="en">121 images</span></span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 27.69%"></div></div>
+                <div class="bar-readout">17.89 ms · 55.9 FPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 2.34%"></div></div>
+                <div class="bar-readout">1.51 ms · 663.8 FPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">11.88×</div>
+          </div>
+
+          <div class="pair-group">
+            <div class="bar-label">
+              <strong>1360 × 765</strong>
+              <span><span class="zh">408 张图</span><span class="en">408 images</span></span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 80.00%"></div></div>
+                <div class="bar-readout">51.68 ms · 19.4 FPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 4.63%"></div></div>
+                <div class="bar-readout">2.99 ms · 334.0 FPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">17.26×</div>
+          </div>
+
+          <div class="pair-group">
+            <div class="bar-label">
+              <strong>1920 × 1080</strong>
+              <span><span class="zh">19 张图</span><span class="en">19 images</span></span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 100%"></div></div>
+                <div class="bar-readout">64.60 ms · 15.5 FPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 5.98%"></div></div>
+                <div class="bar-readout">3.86 ms · 259.3 FPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">16.75×</div>
+          </div>
+
+          <div class="pair-group is-overall">
+            <div class="bar-label">
+              <strong class="pro-text"><span class="zh">全集均值</span><span class="en">Overall Mean</span></strong>
+              <span><span class="zh">共 548 张图</span><span class="en">548 images</span></span>
+            </div>
+            <div class="pair-tracks">
+              <div class="pair-line">
+                <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 69.15%"></div></div>
+                <div class="bar-readout">44.67 ms · 22.4 FPS</div>
+              </div>
+              <div class="pair-line is-pro-line">
+                <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 4.18%"></div></div>
+                <div class="bar-readout">2.70 ms · 371.0 FPS</div>
+              </div>
+            </div>
+            <div class="bar-delta is-pro">16.57×</div>
+          </div>
+        </div>
+
+        <div class="accuracy-strip">
+          <span>AP50: <strong>0.3874</strong> vs 0.3837</span>
+          <span>AP50:95: <strong>0.2387</strong> vs 0.2366</span>
+          <span class="is-match"><span class="zh">框匹配率 @0.5:</span><span class="en">Box Match @0.5:</span> <strong>99.71%</strong></span>
+          <span class="is-match">Mean IoU: <strong>0.9824</strong></span>
+        </div>
+
+        <div class="ladder-foot">
+          <span><span class="zh">同权重 visdrone-yolo11n · 同 b=1 静态主口径 <span class="nw">4.30 ms（10.38×）</span> · C++ 原生 <span class="nw">2.42 ms（18.50×）</span></span><span class="en">Same weights visdrone-yolo11n · Primary b=1: <span class="nw">4.30 ms (10.38×)</span> · Native C++: <span class="nw">2.42 ms (18.50×)</span></span></span>
+        </div>
+      </div>
+
       <p class="note">
         <span class="zh"><strong>VisDrone2019-DET-val 全集 548 张</strong>：<strong>AP50 = 0.3874–0.3880</strong>（较全图直推 0.2262 <strong>+71.6%</strong>），<strong>AP50:95 = 0.2386–0.2387</strong>，框匹配率 <strong>99.7%</strong>（mean IoU = 0.9824）。Python 同 <code>b=1</code> 主口径达 <strong>4.30 ms（232.41 FPS，10.38×）</strong>，微批次达 <strong>2.70 ms（370.98 FPS，16.57×）</strong>；C++ 原生达 <strong>4.02 ms（11.12×）</strong> / <strong>2.42 ms（414.12 FPS，18.50×）</strong>。</span>
         <span class="en"><strong>Full VisDrone2019-DET-val (548 images)</strong>: <strong>AP50 = 0.3874–0.3880</strong> (<strong>+71.6%</strong> over full-frame 0.2262), <strong>AP50:95 = 0.2386–0.2387</strong>, <strong>99.7%</strong> box match rate (mean IoU = 0.9824). Python primary (same <code>b=1</code>): <strong>4.30 ms (232.41 FPS, 10.38×)</strong>; micro-batch: <strong>2.70 ms (370.98 FPS, 16.57×)</strong>; native C++: <strong>4.02 ms (11.12×)</strong> / <strong>2.42 ms (414.12 FPS, 18.50×)</strong>.</span>
       </p>
+
       <details class="disclosure">
         <summary><span class="zh">查看 VisDrone2019-DET-val 分分辨率与 C++ 原生入口明细</span><span class="en">Per-resolution and native C++ breakdown (VisDrone2019-DET-val)</span></summary>
         <div class="disclosure-body">
-          <div class="table-wrap" tabindex="0" role="region" data-zh-aria="SAHI 对比表，可横向滚动" data-en-aria="SAHI comparison table, horizontally scrollable" aria-label="SAHI 对比表，可横向滚动">
-            <table>
+          <div class="table-wrap" tabindex="0" role="region" data-zh-aria="SAHI 对比表" data-en-aria="SAHI comparison table" aria-label="SAHI comparison table" style="margin-bottom: 12px;">
+            <table class="data-table">
               <thead>
                 <tr>
                   <th><span class="zh">方案（口径）</span><span class="en">Scheme (scope)</span></th>
@@ -159,7 +316,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="zh">Ultralytics TRT Engine + 官方 sahi</span><span class="en">Ultralytics TRT Engine + official sahi</span></td>
+                  <td><span class="zh">Ultralytics TRT + 官方 sahi</span><span class="en">Ultralytics TRT + official sahi</span></td>
                   <td>static b=1 <span class="zh">串行</span><span class="en">serial</span></td>
                   <td>17.89 ms</td>
                   <td>51.68 ms</td>
@@ -215,7 +372,7 @@
               </tbody>
             </table>
           </div>
-          <p class="note">
+          <p style="font-size: 0.8rem; color: var(--muted);">
             <span class="zh">切片参数：<code>slice=640×640, overlap=0.2, GREEDY_NMM, IOS=0.5, standard_pred=0</code>，同权重 <code>visdrone-yolo11n</code>，排除磁盘读图与渲染；<code>pycocotools.COCOeval</code> 核验与 <code>bench.py dataset evaluate</code> 小数点后 15 位完全一致。</span>
             <span class="en">Slice settings: <code>slice=640×640, overlap=0.2, GREEDY_NMM, IOS=0.5, standard_pred=0</code>, same <code>visdrone-yolo11n</code> weights, excluding disk decode and rendering; <code>pycocotools.COCOeval</code> matches <code>bench.py dataset evaluate</code> to 15 decimal places.</span>
           </p>
@@ -223,29 +380,30 @@
       </details>
     </section>
 
+    <!-- PILLAR 03 -->
     <section class="pro-pillar" id="production">
-      <span class="pro-pillar-kicker">03 · PRODUCTION PIPELINE &amp; DELIVERY</span>
-      <h2 class="compare-title"><span class="zh">生产管线与商业交付</span><span class="en">Production Pipelines &amp; Commercial Delivery</span></h2>
+      <span class="kicker is-pro">03 / PRODUCTION PIPELINE &amp; DELIVERY</span>
+      <h2 class="title-platinum"><span class="zh">生产管线与商业交付</span><span class="en">Production Pipelines &amp; Commercial Delivery</span></h2>
       <p class="pro-pillar-lead">
         <span class="zh">从单模型 demo 到多模型视频分析与离线客户交付：社区版仅覆盖单模型推理，专业版提供原生编排、DeepStream 插件与免重编切换机制。</span>
         <span class="en">Move from single-model demos to multi-model video analytics and offline customer delivery with native orchestration, DeepStream integration, and zero-recompile ABI switching.</span>
       </p>
-      <div class="pro-feature-grid" data-reveal>
-        <article class="pro-feature-card">
+      <div class="hairline-grid cols-3" style="margin-bottom: 24px;" data-reveal>
+        <article class="hairline-cell">
           <h3><span class="zh">多模型 Ensemble</span><span class="en">Multi-model Ensemble</span></h3>
-          <p><span class="zh">一次加载多个 member 并共享前处理与输入显存；社区版无此 API。</span><span class="en">Load multiple members once with shared pre-processing and input VRAM. Not available in Community.</span></p>
+          <p><span class="zh">一次加载多个 member 并共享前处理与<span class="nw">输入显存</span>；社区版无此 API。</span><span class="en">Load multiple members once with shared <span class="nw">pre-processing</span> and input VRAM. Not in Community.</span></p>
         </article>
-        <article class="pro-feature-card">
+        <article class="hairline-cell">
           <h3>DeepStream <code>gst-trtyolo</code></h3>
-          <p><span class="zh">原生 GStreamer 插件，直接支持 PGIE / SGIE / Ensemble / SAHI 视频流部署。</span><span class="en">Native GStreamer plugin supporting PGIE / SGIE / Ensemble / SAHI streaming pipelines.</span></p>
+          <p><span class="zh">原生 GStreamer 插件，直接支持 PGIE / SGIE / Ensemble / SAHI 视频流部署。</span><span class="en">Native GStreamer plugin supporting <span class="nw">PGIE / SGIE / Ensemble / SAHI</span> pipelines.</span></p>
         </article>
-        <article class="pro-feature-card">
+        <article class="hairline-cell">
           <h3><span class="zh">稳定 C ABI 与离线授权</span><span class="en">Stable C ABI &amp; Offline License</span></h3>
-          <p><span class="zh">C11/C++17 稳定 ABI，开发库与部署库仅换库与许可，业务代码免重编。</span><span class="en">Stable C11/C++17 ABI: swap dev/deploy libraries and license with zero recompile.</span></p>
+          <p><span class="zh">C11/C++17 稳定 ABI，开发库与部署库仅换库与<span class="nw">许可</span>，业务代码免重编。</span><span class="en">Stable C11/C++17 ABI: swap dev/deploy libraries and license with zero recompile.</span></p>
         </article>
       </div>
-      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="Ensemble 吞吐表，可横向滚动" data-en-aria="Ensemble throughput table, horizontally scrollable" aria-label="Ensemble 吞吐表，可横向滚动">
-        <table>
+      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="Ensemble 吞吐表" data-en-aria="Ensemble throughput table" aria-label="Ensemble throughput table">
+        <table class="data-table">
           <thead>
             <tr>
               <th><span class="zh">Ensemble 组合（3 轮 × 1000 帧）</span><span class="en">Ensemble combo (3 × 1000 frames)</span></th>
@@ -256,20 +414,20 @@
           </thead>
           <tbody>
             <tr>
-              <td>Detect ×2</td>
-              <td>N/A</td>
+              <td><strong>Detect ×2</strong></td>
+              <td><span class="mark-na">N/A</span></td>
               <td><strong class="accent-blue">1249.2 QPS</strong></td>
               <td><strong class="pro-text">1468.7 QPS</strong></td>
             </tr>
             <tr>
-              <td>Detect + Segment</td>
-              <td>N/A</td>
+              <td><strong>Detect + Segment</strong></td>
+              <td><span class="mark-na">N/A</span></td>
               <td><strong class="accent-blue">510.3 QPS</strong></td>
               <td><strong class="pro-text">544.1 QPS</strong></td>
             </tr>
             <tr>
-              <td>Segment ×2</td>
-              <td>N/A</td>
+              <td><strong>Segment ×2</strong></td>
+              <td><span class="mark-na">N/A</span></td>
               <td><strong class="accent-blue">337.7 QPS</strong></td>
               <td><strong class="pro-text">351.3 QPS</strong></td>
             </tr>
@@ -278,15 +436,16 @@
       </div>
     </section>
 
+    <!-- PILLAR 04 -->
     <section class="pro-pillar" id="python">
-      <span class="pro-pillar-kicker">04 · PYTHON CONCURRENCY</span>
-      <h2 class="compare-title"><span class="zh">Python 高并发与零拷贝（nanobind）</span><span class="en">Python High Concurrency &amp; Zero-Copy (nanobind)</span></h2>
+      <span class="kicker is-pro">04 / PYTHON CONCURRENCY</span>
+      <h2 class="title-platinum"><span class="zh">Python 高并发与<span class="nw">零拷贝（nanobind）</span></span><span class="en">Python High Concurrency &amp; Zero-Copy (nanobind)</span></h2>
       <p class="pro-pillar-lead">
         <span class="zh">社区版 <code>pybind11</code> 存在结果拷贝与 GIL 阻塞；专业版改用 <code>nanobind</code>，支持<strong>零拷贝视图</strong>、<code>__cuda_array_interface__</code> <strong>显存直入</strong>与 <strong>GIL 释放多线程真并发</strong>（隔离 Conda 环境实测）。</span>
         <span class="en">Community <code>pybind11</code> copies outputs and contends on the GIL; Pro uses <code>nanobind</code> for <strong>zero-copy views</strong>, <code>__cuda_array_interface__</code> <strong>GPU input</strong>, and <strong>GIL-released multi-thread concurrency</strong> (isolated Conda envs).</span>
       </p>
-      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="Python 绑定对比表，可横向滚动" data-en-aria="Python binding comparison table, horizontally scrollable" aria-label="Python 绑定对比表，可横向滚动">
-        <table>
+      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="Python 绑定对比表" data-en-aria="Python binding comparison table" aria-label="Python binding comparison table">
+        <table class="data-table">
           <thead>
             <tr>
               <th><span class="zh">对比维度</span><span class="en">Dimension</span></th>
@@ -298,14 +457,14 @@
           <tbody>
             <tr>
               <td><span class="zh">推理 + 结果消费（Detect）</span><span class="en">Infer + Consume (Detect)</span></td>
-              <td>1243.4 QPS（0.804 ms）</td>
-              <td><strong class="pro-text">1327.7 QPS（0.753 ms）</strong></td>
+              <td>1243.4 QPS (0.804 ms)</td>
+              <td><strong class="pro-text">1327.7 QPS (0.753 ms)</strong></td>
               <td><span class="zh">+6.8%，零拷贝视图</span><span class="en">+6.8%, zero-copy view</span></td>
             </tr>
             <tr>
               <td><span class="zh">推理 + 结果消费（Segment）</span><span class="en">Infer + Consume (Segment)</span></td>
-              <td>378.3 QPS（2.644 ms）</td>
-              <td><strong class="pro-text">519.7 QPS（1.924 ms）</strong></td>
+              <td>378.3 QPS (2.644 ms)</td>
+              <td><strong class="pro-text">519.7 QPS (1.924 ms)</strong></td>
               <td><span class="zh">+37.4%，零拷贝视图</span><span class="en">+37.4%, zero-copy view</span></td>
             </tr>
             <tr>
@@ -316,14 +475,14 @@
             </tr>
             <tr>
               <td><span class="zh">GPU 零拷贝输入（CUDA Array）</span><span class="en">GPU Zero-Copy Input (CUDA Array)</span></td>
-              <td>N/A</td>
+              <td><span class="mark-na">N/A</span></td>
               <td><strong class="pro-text">1846.4 / 617.5 QPS</strong></td>
               <td><span class="zh">跳过 H2D，均超越 C++ host 输入</span><span class="en">Skips H2D; beats C++ host input</span></td>
             </tr>
             <tr>
               <td><span class="zh">Ensemble（Detect + Segment，if=2）</span><span class="en">Ensemble (Detect + Segment, if=2)</span></td>
-              <td>N/A</td>
-              <td><strong class="pro-text">544.8 QPS（p50 1.830 ms）</strong></td>
+              <td><span class="mark-na">N/A</span></td>
+              <td><strong class="pro-text">544.8 QPS (p50 1.830 ms)</strong></td>
               <td><span class="zh">与 C++ 原生 544.1 QPS 持平</span><span class="en">On par with native C++ 544.1 QPS</span></td>
             </tr>
           </tbody>
@@ -331,14 +490,15 @@
       </div>
     </section>
 
+    <!-- DECISION MATRIX -->
     <section class="pro-pillar" id="compare">
-      <h2 class="compare-title"><span class="zh">社区版 vs 专业版：关键决策对比</span><span class="en">Community vs Pro: Key Decision Matrix</span></h2>
-      <div class="table-wrap" tabindex="0" role="region" data-zh-aria="关键决策对比表，可横向滚动" data-en-aria="Decision matrix table, horizontally scrollable" aria-label="关键决策对比表，可横向滚动">
+      <h2 class="title-platinum"><span class="zh">社区版 vs 专业版：关键决策对比</span><span class="en">Community vs Pro: Key Decision Matrix</span></h2>
+      <div class="table-wrap" style="margin-top: 20px;" tabindex="0" role="region" data-zh-aria="关键决策对比表" data-en-aria="Decision matrix table" aria-label="Decision matrix table">
         <table>
           <thead>
             <tr>
               <th><span class="zh">决策项</span><span class="en">Decision Factor</span></th>
-              <th><span class="zh">社区版 6.4</span><span class="en">Community 6.4</span></th>
+              <th><span class="zh">社区版</span><span class="en">Community</span></th>
               <th><span class="zh">专业版</span><span class="en">Pro</span></th>
             </tr>
           </thead>
@@ -351,37 +511,37 @@
             <tr>
               <td><span class="zh">多模型 Ensemble</span><span class="en">Multi-model Ensemble</span></td>
               <td><span class="zh">不支持</span><span class="en">Not supported</span></td>
-              <td><span class="pro-text"><span class="zh">单次加载共享前处理，Detect×2 达 1468.7 QPS</span><span class="en">Single load, shared pre-process, up to 1468.7 QPS</span></span></td>
+              <td><span class="pro-text"><span class="zh">单次加载共享前处理，Detect×2 达 <span class="nw">1468.7 QPS</span></span><span class="en">Single load, shared pre-process, up to 1468.7 QPS</span></span></td>
             </tr>
             <tr>
               <td><span class="zh">原生 SAHI</span><span class="en">Native SAHI</span></td>
               <td><span class="zh">不支持</span><span class="en">Not supported</span></td>
-              <td><span class="pro-text"><span class="zh">GPU ROI 切片 + 微批次，10.38×–18.50× 加速</span><span class="en">GPU ROI slicing + micro-batch, 10.38×–18.50× faster</span></span></td>
+              <td><span class="pro-text"><span class="zh">GPU ROI 切片 + 微批次，<span class="nw">10.38×–18.50× 加速</span></span><span class="en">GPU ROI slicing + micro-batch, <span class="nw">10.38×–18.50×</span> faster</span></span></td>
             </tr>
             <tr>
               <td><span class="zh">Python 绑定</span><span class="en">Python bindings</span></td>
               <td><span class="zh"><code>pybind11</code>，CPU 拷贝与 GIL 阻塞</span><span class="en"><code>pybind11</code>, host copy &amp; GIL contention</span></td>
-              <td><span class="pro-text"><span class="zh"><code>nanobind</code> 零拷贝、GPU 直入、1.85× 真并发</span><span class="en"><code>nanobind</code> zero-copy, GPU input, 1.85× concurrency</span></span></td>
+              <td><span class="pro-text"><span class="zh"><code>nanobind</code> 零拷贝、GPU 直入、<span class="nw">1.85× 真并发</span></span><span class="en"><code>nanobind</code> zero-copy, GPU input, 1.85× concurrency</span></span></td>
             </tr>
             <tr>
-              <td><span class="zh">DeepStream 集成</span><span class="en">DeepStream plugin</span></td>
+              <td><span class="zh"><span class="nw">DeepStream 集成</span></span><span class="en">DeepStream plugin</span></td>
               <td><span class="zh">不包含</span><span class="en">Not included</span></td>
               <td><span class="pro-text"><span class="zh">原生 <code>gst-trtyolo</code>（PGIE / SGIE / Ensemble / SAHI）</span><span class="en">Native <code>gst-trtyolo</code> (PGIE / SGIE / Ensemble / SAHI)</span></span></td>
             </tr>
             <tr>
               <td><span class="zh">多会话与插件</span><span class="en">Sessions &amp; plugins</span></td>
-              <td><span class="zh"><code>clone()</code> 复制实例，按任务拆插件</span><span class="en"><code>clone()</code> instances, per-task plugins</span></td>
+              <td><span class="zh"><code>clone()</code> 复制实例，按任务拆插件</span><span class="en"><code>clone()</code> instances, <span class="nw">per-task</span> plugins</span></td>
               <td><span class="pro-text"><span class="zh">同模型开轻量会话，一套插件覆盖四任务</span><span class="en">Lightweight sessions on one model, unified plugin</span></span></td>
             </tr>
             <tr>
               <td><span class="zh">ABI 与 TensorRT</span><span class="en">ABI &amp; TensorRT</span></td>
-              <td><span class="zh">单一源码构建，TensorRT ≥ 8.6.1</span><span class="en">Single source build, TensorRT ≥ 8.6.1</span></td>
-              <td><span class="pro-text"><span class="zh">稳定 C11/C++17 ABI 免重编，TensorRT ≥ 10</span><span class="en">Stable C11/C++17 ABI zero-recompile, TensorRT ≥ 10</span></span></td>
+              <td><span class="zh">单一源码构建，<span class="nw">TensorRT&nbsp;≥&nbsp;8.6.1</span></span><span class="en">Single source build, <span class="nw">TensorRT&nbsp;≥&nbsp;8.6.1</span></span></td>
+              <td><span class="pro-text"><span class="zh">稳定 C11/C++17 ABI 免重编，<span class="nw">TensorRT&nbsp;≥&nbsp;10</span></span><span class="en">Stable C11/C++17 ABI zero-recompile, <span class="nw">TensorRT&nbsp;≥&nbsp;10</span></span></span></td>
             </tr>
             <tr>
               <td><span class="zh">源码与许可</span><span class="en">Source &amp; license</span></td>
               <td><span class="zh">公开源码，GPL-3.0</span><span class="en">Public source, GPL-3.0</span></td>
-              <td><span class="pro-text"><span class="zh">闭源，商用离线授权</span><span class="en">Closed source, offline commercial license</span></span></td>
+              <td><span class="pro-text"><span class="zh">闭源，商用离线授权</span><span class="en">Closed source, offline <span class="nw">commercial license</span></span></span></td>
             </tr>
           </tbody>
         </table>
@@ -391,26 +551,23 @@
     <section class="delivery-panel" data-reveal>
       <h2><span class="zh">生产交付与授权形态</span><span class="en">Production Delivery &amp; Licensing</span></h2>
       <p>
-        <span class="zh">专业版采用闭源商用授权，专为内网与边缘设备离线交付设计。购买入口正在筹备中，开放后会同步至本页与 GitHub Release。</span>
-        <span class="en">Pro is commercially licensed (closed source) and designed for offline delivery on private servers and edge devices. Purchasing is being prepared and will be announced here and in GitHub Releases.</span>
+        <span class="zh">专业版采用闭源商用授权，专为内网与<span class="nw">边缘设备</span>离线交付设计。<br class="br-desktop">购买入口正在<span class="nw">筹备中</span>，开放后会同步至本页与 <span class="nw">GitHub Release</span>。</span>
+        <span class="en">Pro is commercially licensed (closed source) for offline delivery on private servers and edge devices. <br class="br-desktop">Purchasing is opening soon and will be announced here and in <span class="nw">GitHub Releases</span>.</span>
       </p>
-      <ul class="delivery-points">
-        <li>
-          <strong><span class="zh">闭源商用授权</span><span class="en">Closed-Source License</span></strong>
-          <span class="zh">不受 GPL-3.0 传染限制，独立签发开发证与部署证。</span>
-          <span class="en">Free of GPL-3.0 copyleft obligations, with separate dev and deploy licenses.</span>
-        </li>
-        <li>
-          <strong><span class="zh">离线部署交付</span><span class="en">Offline Deployment</span></strong>
-          <span class="zh">部署包仅含运行库与插件库，无需联网即可在客户现场稳定运行。</span>
-          <span class="en">Deploy bundle contains only runtime &amp; plugin libraries for fully offline customer sites.</span>
-        </li>
-        <li>
-          <strong><span class="zh">免重编平滑切换</span><span class="en">Zero-Recompile Swap</span></strong>
-          <span class="zh">开发与部署导出完全一致的公开 C ABI，上线仅需替换库文件与许可。</span>
-          <span class="en">Dev and deploy export the exact same public C ABI—just swap the library and license to ship.</span>
-        </li>
-      </ul>
+      <div class="hairline-grid cols-3">
+        <div class="hairline-cell">
+          <h3><span class="zh">闭源商用授权</span><span class="en">Closed-Source License</span></h3>
+          <p><span class="zh">不受 GPL-3.0 传染限制，独立签发开发证与<span class="nw">部署证</span>。</span><span class="en">Free of GPL-3.0 copyleft obligations, with separate development &amp; deployment licenses.</span></p>
+        </div>
+        <div class="hairline-cell">
+          <h3><span class="zh">离线部署交付</span><span class="en">Offline Deployment</span></h3>
+          <p><span class="zh">部署包仅含运行库与插件库，无需联网<span class="nw">即可</span>在<span class="nw">客户现场</span>稳定运行。</span><span class="en">Deploy bundle ships only runtime &amp; plugin libraries for offline customer sites.</span></p>
+        </div>
+        <div class="hairline-cell">
+          <h3><span class="zh">免重编平滑切换</span><span class="en">Zero-Recompile Swap</span></h3>
+          <p><span class="zh">开发与部署导出完全一致的公开 C ABI，<span class="nw">上线仅需</span>替换库文件与许可。</span><span class="en">Dev and deploy share one public C ABI — swap the library and license to ship.</span></p>
+        </div>
+      </div>
       <div class="actions">
         <a class="btn btn-primary" href="../docs/"><span class="zh">先用社区版跑通</span><span class="en">Start with Community</span></a>
         <a class="btn btn-ghost" href="https://github.com/laugh12321/TensorRT-YOLO/releases"><span class="zh">关注 GitHub Release</span><span class="en">Watch GitHub Releases</span></a>
@@ -421,10 +578,12 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
+        <a class="brand" href="../" aria-label="TensorRT-YOLO">
+          <img src="../assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
+        </a>
         <p>
-          <span class="zh">专为 NVIDIA，灵活易用，极致速度</span>
-          <span class="en">Easier and faster YOLO deployment. Built for NVIDIA.</span>
+          <span class="zh">灵活易用 · 极致高效<br>专为 NVIDIA 打造的 YOLO 推理部署工具</span>
+          <span class="en">Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA</span>
         </p>
       </div>
       <div class="footer-col">
@@ -447,7 +606,7 @@
         <span><span class="zh">专业版单独授权</span><span class="en">Pro licensed separately</span></span>
       </div>
     </div>
-    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0，专业版单独授权</span><span class="en">Community GPL-3.0, Pro licensed separately</span></div>
+    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0 · 专业版单独授权</span><span class="en">Community GPL-3.0 · Pro licensed separately</span></div>
   </footer>
   <script src="../assets/i18n.js"></script>
   <script src="../assets/site.js"></script>

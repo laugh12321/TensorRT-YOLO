@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
-  <title data-zh="TensorRT-YOLO：专为 NVIDIA，灵活易用，极致速度" data-en="TensorRT-YOLO: easier and faster YOLO deployment, built for NVIDIA">TensorRT-YOLO: easier and faster YOLO deployment, built for NVIDIA</title>
-  <meta name="description" data-zh="专为 NVIDIA 设备设计的 YOLO 系列推理部署工具。社区版开源，专业版闭源单独提供。" data-en="YOLO deployment toolkit built for NVIDIA. Community is open source; Pro is closed source and sold separately." content="YOLO deployment toolkit built for NVIDIA. Community is open source; Pro is closed source and sold separately.">
+  <title data-zh="TensorRT-YOLO：灵活易用 · 极致高效 · 专为 NVIDIA 打造的 YOLO 推理部署工具" data-en="TensorRT-YOLO: Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA">TensorRT-YOLO: Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA</title>
+  <meta name="description" data-zh="专为 NVIDIA GPU 打造的 YOLO 系列推理部署工具。CUDA 预处理、TensorRT Plugin 后处理与 CUDA Graph，一套接口覆盖五大任务；社区版开源，专业版面向生产级高吞吐与商业交付。" data-en="YOLO inference toolkit built for NVIDIA GPUs. CUDA preprocessing, TensorRT plugin postprocessing, and CUDA Graph under one API across five tasks; open-source Community and production-grade Pro." content="YOLO inference toolkit built for NVIDIA GPUs. CUDA preprocessing, TensorRT plugin postprocessing, and CUDA Graph under one API across five tasks; open-source Community and production-grade Pro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" type="image/png" href="assets/png/logo-no-background.png">
-  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+  <noscript><style>[data-reveal],[data-bar-chart]{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="./" aria-label="TensorRT-YOLO">
         <img src="assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
       </a>
       <nav class="nav-links">
@@ -23,7 +26,7 @@
         <a href="docs/"><span class="zh">社区文档</span><span class="en">Docs</span></a>
       </nav>
       <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" data-zh-aria="语言切换" data-en-aria="Language" aria-label="Language">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#globe"></use></svg>
           <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
           <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
@@ -37,308 +40,588 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-split">
-        <div class="hero-copy" data-reveal>
-          <h1>
-            <span class="zh">专为 <span class="accent-nvidia">NVIDIA</span><br>灵活易用，极致速度</span>
-            <span class="en">Easier. Faster.<br>Built for <span class="accent-nvidia">NVIDIA</span>.</span>
-          </h1>
-          <p class="hero-sub">
-            <span class="zh">一套 API 完成 NVIDIA 上的 YOLO 预处理、推理和后处理。</span>
-            <span class="en">One API for YOLO preprocessing, inference, and postprocessing on NVIDIA.</span>
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="docs/"><span class="zh">开始使用</span><span class="en">Get started</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="btn btn-ghost" href="pro/"><span class="zh">看专业版</span><span class="en">See Pro</span></a>
-          </div>
-          <a class="hero-evidence" href="#benchmark" data-zh-aria="查看 YOLO11n 四方案基准：社区版相对 Ultralytics +74.8%，专业版双帧 +138.9%" data-en-aria="View the four-scheme YOLO11n benchmark: Community +74.8%, Pro dual-frame +138.9% vs Ultralytics" aria-label="查看 YOLO11n 四方案基准：社区版相对 Ultralytics +74.8%，专业版双帧 +138.9%">
-            <span><strong>+74.8%</strong><span class="zh">社区版 · 1160.4 QPS</span><span class="en">Community · 1160.4 QPS</span></span>
-            <span class="is-pro-evidence"><strong>+138.9%</strong><span class="zh">专业版双帧 · 1586.2 QPS</span><span class="en">Pro dual-frame · 1586.2 QPS</span></span>
-            <span><strong>0.63 <small>ms</small></strong><span class="zh">专业版端到端延迟</span><span class="en">Pro end-to-end latency</span></span>
+    <!-- ACT 1A: FLAGSHIP HERO -->
+    <section class="hero-flagship">
+      <div class="wrap">
+        <div class="hero-eyebrow" data-reveal>
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span>NVIDIA GPU · CUDA + TensorRT · C++ / Python</span>
+        </div>
+        <h1 data-reveal style="--reveal-delay: 40ms">
+          <span class="zh"><span class="grad-cyan">灵活易用 · 极致高效</span><br><span class="title-platinum">专为 NVIDIA 打造的<br><span class="nw">YOLO 推理部署工具</span></span></span>
+          <span class="en"><span class="grad-cyan">Easier &amp; Faster</span><br><span class="title-platinum">YOLO Deployment<br>Toolkit for NVIDIA</span></span>
+        </h1>
+        <p class="hero-sub" data-reveal style="--reveal-delay: 90ms">
+          <span class="zh">将 CUDA 预处理、TensorRT 推理插件与 <span class="nw">CUDA Graph</span> 融为一体<br><span class="nw">C++ 与 Python</span> 共享同一套极简接口，一次 <code>predict()</code> 直出结构化结果</span>
+          <span class="en">CUDA preprocessing, <span class="nw">TensorRT plugin</span> postprocessing &amp; <span class="nw">CUDA Graph</span> in one core<br>One clean API across <span class="nw">C++ and Python</span> — call <code>predict()</code> once for structured results</span>
+        </p>
+        <div class="actions" data-reveal style="--reveal-delay: 130ms">
+          <a class="btn btn-primary" href="docs/">
+            <span class="zh">快速开始</span><span class="en">Get started</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg>
+          </a>
+          <a class="btn btn-ghost" href="pro/">
+            <span class="zh">探索专业版</span><span class="en">Explore Pro</span>
           </a>
         </div>
-        <div class="hero-panel" data-reveal style="--reveal-delay: 80ms">
-          <div class="code-head">
-            <span>quickstart.py</span>
-            <span class="code-head-meta">
-              <span class="zh">社区版</span><span class="en">Community</span>
-              <button type="button" class="copy-btn" data-copy=".hero-panel code" data-zh-aria="复制 Python 快速开始代码" data-en-aria="Copy the Python quickstart code" aria-label="复制 Python 快速开始代码">
-                <svg class="icon icon-copy" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#copy"></use></svg>
-                <svg class="icon icon-check" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg>
-                <span class="zh">复制</span><span class="en">Copy</span>
-              </button>
-            </span>
-          </div>
-          <pre><code class="language-python">import cv2
-from trtyolo import TRTYOLO
 
-model = TRTYOLO("yolo11n-with-plugin.engine", task="detect")
-image = cv2.imread("test_image.jpg")
-result = model.predict(image)</code></pre>
+        <div class="evidence-strip" data-reveal style="--reveal-delay: 170ms">
+          <a class="evidence-item is-oss" href="#benchmark">
+            <div class="evidence-num" data-count="74.8" data-prefix="+" data-suffix="%">+74.8%</div>
+            <div class="evidence-label">
+              <span class="zh"><strong>社区版吞吐</strong> · <span class="nw">1160.4 vs</span> <span class="nw">Ultralytics 664.0</span></span>
+              <span class="en"><strong>Community QPS</strong> · <span class="nw">1160.4 vs</span> <span class="nw">Ultralytics 664.0</span></span>
+            </div>
+          </a>
+          <a class="evidence-item is-pro" href="pro/#throughput">
+            <div class="evidence-num" data-count="138.9" data-prefix="+" data-suffix="%">+138.9%</div>
+            <div class="evidence-label">
+              <span class="zh"><strong>专业版吞吐</strong> · <span class="nw">1586.2 QPS</span> 墙钟实测</span>
+              <span class="en"><strong>Pro QPS</strong> · 1586.2 <span class="nw">wall-clock</span></span>
+            </div>
+          </a>
+          <a class="evidence-item" href="pro/#throughput">
+            <div class="evidence-num" data-count="0.63" data-suffix=" ms">0.63 ms</div>
+            <div class="evidence-label">
+              <span class="zh"><strong>单帧端到端延迟</strong> · <span class="nw">预处理 + 推理 + 后处理</span></span>
+              <span class="en"><strong>End-to-end latency</strong> · <span class="nw">Pre + Infer + Post</span></span>
+            </div>
+          </a>
+          <a class="evidence-item is-pro" href="pro/#sahi">
+            <div class="evidence-num" data-count="18.50" data-suffix="×">18.50×</div>
+            <div class="evidence-label">
+              <span class="zh"><strong>原生 GPU SAHI</strong> · <span class="nw">C++ 微批次较官方 sahi</span></span>
+              <span class="en"><strong>Native GPU SAHI</strong> · <span class="nw">C++ micro-batch vs sahi</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="chapter benchmark" id="benchmark">
+    <!-- ACT 1B: BENCHMARK DOMINANCE -->
+    <section class="section section-recess" id="benchmark">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <h2><span class="zh">同一模型，同一张卡，比较完整推理链路</span><span class="en">Same model. Same GPU. The complete inference path.</span></h2>
+          <span class="kicker is-cyan">01 / BENCHMARK</span>
+          <h2 class="title-platinum">
+            <span class="zh">同一模型，<span class="nw">同一张卡，</span><br class="br-mobile"><span class="nw">端到端吞吐阶梯</span></span>
+            <span class="en"><span class="nw">Same model.</span> <span class="nw">Same GPU.</span> <span class="nw">End-to-end</span> <span class="nw">throughput ladder.</span></span>
+          </h2>
           <p class="section-lead">
-            <span class="zh">YOLO11n Detect，FP16（16 位半精度浮点），batch=1，640×640。端到端指预处理、推理和后处理的单帧总耗时，不包含磁盘解码和结果绘制。</span>
-            <span class="en">YOLO11n Detect in FP16 (16-bit half-precision floating point), batch=1, 640×640. End to end covers preprocessing, inference, and postprocessing per frame, excluding disk decoding and rendering.</span>
+            <span class="zh">全链路对比（预处理 + <span class="nw">TensorRT engine</span> 推理 + 后处理），非 <code>.pt</code> 对比<br><span class="nw">YOLO11n Detect</span>，FP16，batch=1，640×640，<span class="nw">RTX 4090</span> 锁频<span class="nw">独立进程</span>实测</span>
+            <span class="en">All schemes run TensorRT engines (preprocess + infer + postprocess), not <code>.pt</code><br><span class="nw">YOLO11n Detect</span> · FP16 · batch=1 · 640×640 · <span class="nw">RTX 4090</span> <span class="nw">locked-clock</span></span>
           </p>
         </div>
 
-        <div class="benchmark-visual" data-reveal>
-          <img class="zh" src="assets/readme/benchmark-compare.zh.svg" data-zh-alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" data-en-alt="Detect throughput ladder from Ultralytics to Professional dual-frame" alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" width="1200" height="440" loading="lazy" decoding="async">
-          <img class="en" src="assets/readme/benchmark-compare.en.svg" data-zh-alt="从 Ultralytics 到专业版双帧的 Detect 吞吐阶梯" data-en-alt="Detect throughput ladder from Ultralytics to Professional dual-frame" alt="Detect throughput ladder from Ultralytics to Professional dual-frame" width="1200" height="440" loading="lazy" decoding="async">
-        </div>
-        <div class="benchmark-mobile-results" aria-hidden="true">
-          <article><h3>TensorRT-YOLO <span class="zh">社区版</span><span class="en">Community</span> <span>6.4 a011c1b5</span></h3><p class="mobile-result-value">0.86 <small>ms</small></p><p>1160.4 QPS <span>+74.8%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.003 ms</dd></div></dl></article>
-          <article><h3>TensorRT-YOLO <span class="zh">专业版（双帧）</span><span class="en">Professional (dual-frame)</span> <span>6f143c1</span></h3><p class="mobile-result-value">0.63 <small>ms</small></p><p>1586.2 QPS <span>+138.9%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.001 ms</dd></div></dl></article>
-          <article><h3>TensorRT-Alpha <span>v2.0 f7e92a5</span></h3><p class="mobile-result-value">0.94 <small>ms</small></p><p>1064.9 QPS <span>+60.4%</span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.016 ms</dd></div></dl></article>
-          <article><h3>Ultralytics <span class="zh">（TensorRT engine）</span><span class="en">(TensorRT engine)</span> <span>8.4.239</span></h3><p class="mobile-result-value">1.51 <small>ms</small></p><p>664.0 QPS <span><span class="zh">基线</span><span class="en">baseline</span></span></p><dl><div><dt><span class="zh">标准差</span><span class="en">SD</span></dt><dd>0.051 ms</dd></div></dl></article>
-        </div>
-        <p class="benchmark-caption">
-          <span class="zh">吞吐阶梯图：<a href="assets/readme/benchmark-compare.zh.svg">中文 SVG</a>，<a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">复现脚本与原始结果</a></span>
-          <span class="en">Throughput ladder: <a href="assets/readme/benchmark-compare.en.svg">English SVG</a>, <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks">scripts and raw results</a></span>
-        </p>
+        <div class="chart-surface is-pro-surface" data-bar-chart>
+          <div class="chart-head">
+            <div>
+              <h3><span class="zh">YOLO11n Detect 端到端吞吐（越高越好）</span><span class="en">YOLO11n Detect End-to-End Throughput (Higher is Better)</span></h3>
+              <div class="chart-meta">RTX 4090 (SM 2520 / Mem 10501 MHz) · CUDA 12.6 · TensorRT 10.3.0 · 5 × 1000 frames</div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-base"></i><span class="zh">基线</span><span class="en">Baseline</span></span>
+              <span><i class="swatch swatch-alpha"></i>TensorRT-Alpha</span>
+              <span><i class="swatch swatch-oss"></i><span class="zh">社区版</span><span class="en">Community</span></span>
+              <span><i class="swatch swatch-pro"></i><span class="zh">专业版</span><span class="en">Pro</span></span>
+            </div>
+          </div>
 
-        <div class="table-wrap benchmark-table" tabindex="0" role="region" data-zh-aria="四方案基准对比表，可横向滚动" data-en-aria="Four-scheme benchmark table, horizontally scrollable" aria-label="四方案基准对比表，可横向滚动" data-reveal>
-          <table>
-            <thead>
-              <tr>
-                <th><span class="zh">方案</span><span class="en">Scheme</span></th>
-                <th><span class="zh">版本 / commit</span><span class="en">Version / commit</span></th>
-                <th><span class="zh">平均延迟 (ms)</span><span class="en">Mean latency (ms)</span></th>
-                <th><span class="zh">平均 QPS</span><span class="en">Mean QPS</span></th>
-                <th><span class="zh">标准差 (ms)</span><span class="en">SD (ms)</span></th>
-                <th><span class="zh">相对基线 QPS</span><span class="en">QPS vs baseline</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="zh">Ultralytics（TensorRT engine）</span><span class="en">Ultralytics (TensorRT engine)</span></td>
-                <td>8.4.239</td>
-                <td>1.51</td>
-                <td>664.0</td>
-                <td>0.051</td>
-                <td><span class="zh">基线</span><span class="en">baseline</span></td>
-              </tr>
-              <tr>
-                <td>TensorRT-Alpha</td>
-                <td>v2.0 f7e92a5</td>
-                <td>0.94</td>
-                <td>1064.9</td>
-                <td>0.016</td>
-                <td>+60.4%</td>
-              </tr>
-              <tr>
-                <td><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></td>
-                <td>6.4 a011c1b5</td>
-                <td>0.86</td>
-                <td>1160.4</td>
-                <td>0.003</td>
-                <td>+74.8%</td>
-              </tr>
-              <tr>
-                <td><span class="zh">TensorRT-YOLO 专业版（双帧）</span><span class="en">TensorRT-YOLO Professional (dual-frame)</span></td>
-                <td>6f143c1</td>
-                <td>0.63</td>
-                <td>1586.2</td>
-                <td>0.001</td>
-                <td>+138.9%</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>Ultralytics (TRT engine)</strong>
+                <span>v8.4.239 · 1.51 ms · SD 0.051 ms</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 41.86%"></div></div>
+              <div class="bar-readout">664.0 QPS</div>
+              <div class="bar-delta"><span class="zh">基线</span><span class="en">Baseline</span></div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>TensorRT-Alpha</strong>
+                <span>v2.0 f7e92a5 · 0.94 ms · SD 0.016 ms</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill is-alpha" style="--bar-w: 67.14%"></div></div>
+              <div class="bar-readout">1064.9 QPS</div>
+              <div class="bar-delta is-alpha">+60.4%</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></strong>
+                <span>6.4 a011c1b5 · 0.86 ms · SD 0.003 ms</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 73.16%"></div></div>
+              <div class="bar-readout">1160.4 QPS</div>
+              <div class="bar-delta is-oss">+74.8%</div>
+            </div>
+
+            <div class="bar-row is-pro-row">
+              <div class="bar-label">
+                <strong><span class="zh">TensorRT-YOLO 专业版</span><span class="en">TensorRT-YOLO Pro</span></strong>
+                <span>6f143c1 · 0.63 ms · SD 0.001 ms</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
+              <div class="bar-readout">1586.2 QPS</div>
+              <div class="bar-delta is-pro">+138.9%</div>
+            </div>
+          </div>
+
+          <div class="ladder-foot">
+            <span><span class="zh">所有数值可追溯至 <code class="nw">benchmarks/throughput-summary.json</code>，不含磁盘解码与渲染。</span><span class="en">All metrics trace to <code class="nw">benchmarks/throughput-summary.json</code>, excluding disk decode &amp; rendering.</span></span>
+            <div class="ladder-foot-links">
+              <a href="https://github.com/laugh12321/TensorRT-YOLO/tree/main/benchmarks"><span class="zh">复现脚本与原始数据</span><span class="en">Scripts &amp; raw results</span></a>
+            </div>
+          </div>
         </div>
 
         <details class="disclosure" data-reveal>
           <summary>
-            <span class="zh">查看完整测试条件、测量协议与统计范围（RTX 4090 锁频实测）</span>
-            <span class="en">Full test setup, measurement protocol, and scope (RTX 4090 locked-clock)</span>
+            <span class="zh">查看完整数值对比表、测试条件与测量协议</span>
+            <span class="en">View full benchmark table, test setup, and measurement protocol</span>
           </summary>
           <div class="disclosure-body">
+            <div class="table-wrap benchmark-table" tabindex="0" role="region" data-zh-aria="四方案基准对比表" data-en-aria="Four-scheme benchmark table" aria-label="Four-scheme benchmark table">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="zh">方案</span><span class="en">Scheme</span></th>
+                    <th><span class="zh">版本 / commit</span><span class="en">Version / commit</span></th>
+                    <th><span class="zh">平均延迟 (ms)</span><span class="en">Mean latency (ms)</span></th>
+                    <th><span class="zh">平均 QPS</span><span class="en">Mean QPS</span></th>
+                    <th><span class="zh">标准差 (ms)</span><span class="en">SD (ms)</span></th>
+                    <th><span class="zh">相对基线 QPS</span><span class="en">vs Baseline</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="zh">Ultralytics（TensorRT engine）</span><span class="en">Ultralytics (TensorRT engine)</span></td>
+                    <td>8.4.239</td>
+                    <td>1.51</td>
+                    <td>664.0</td>
+                    <td>0.051</td>
+                    <td><span class="zh">基线</span><span class="en">Baseline</span></td>
+                  </tr>
+                  <tr>
+                    <td>TensorRT-Alpha</td>
+                    <td>v2.0 f7e92a5</td>
+                    <td>0.94</td>
+                    <td>1064.9</td>
+                    <td>0.016</td>
+                    <td>+60.4%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></td>
+                    <td>6.4 a011c1b5</td>
+                    <td>0.86</td>
+                    <td>1160.4</td>
+                    <td>0.003</td>
+                    <td class="accent-cyan">+74.8%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="zh">TensorRT-YOLO 专业版</span><span class="en">TensorRT-YOLO Pro</span></td>
+                    <td>6f143c1</td>
+                    <td>0.63</td>
+                    <td>1586.2</td>
+                    <td>0.001</td>
+                    <td class="pro-text">+138.9%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div class="benchmark-conditions">
               <article class="condition-card">
-                <h3><span class="zh">测试条件</span><span class="en">Setup</span></h3>
+                <h4><span class="zh">测试条件</span><span class="en">Setup</span></h4>
                 <p><span class="zh">RTX 4090，24564 MiB，SM 8.9（锁频 SM 2520 / Mem 10501 MHz）；CUDA 12.6.20；TensorRT 10.3.0；裸金属 Linux；YOLO11n Detect，FP16，batch 1，640×640。</span><span class="en">RTX 4090, 24564 MiB, SM 8.9 (locked SM 2520 / Mem 10501 MHz); CUDA 12.6.20; TensorRT 10.3.0; bare-metal Linux; YOLO11n Detect, FP16, batch 1, 640×640.</span></p>
               </article>
               <article class="condition-card">
-                <h3><span class="zh">测量协议</span><span class="en">Protocol</span></h3>
-                <p><span class="zh">3000 帧 GPU 预热 + 每进程预热 300 帧后，每方案测 5 轮 × 1000 帧，每轮独立进程；结果为 5 轮均值的算术平均，平均 QPS = <code>1000 / 平均延迟</code>，SD 为轮均值样本标准差。</span><span class="en">After 3000-frame GPU pre-heat and 300 warmup frames per process: 5 rounds × 1000 frames per scheme, one fresh process per round. Results are the mean of 5 round means, mean QPS = <code>1000 / mean_ms</code>, and SD is the sample standard deviation across round means.</span></p>
+                <h4><span class="zh">测量协议</span><span class="en">Protocol</span></h4>
+                <p><span class="zh">3000 帧 GPU 预热 + 每进程预热 300 帧后，每方案测 5 轮 × 1000 帧，每轮独立进程；结果为 5 轮均值的算术平均，平均 QPS = <code>1000 / 平均延迟</code>，SD 为轮均值样本标准差。</span><span class="en">After 3000-frame GPU pre-heat and 300 warmup frames per process: 5 rounds × 1000 frames per scheme, one fresh process per round. Mean QPS = <code>1000 / mean_ms</code>.</span></p>
               </article>
               <article class="condition-card">
-                <h3><span class="zh">统计范围</span><span class="en">Scope</span></h3>
-                <p><span class="zh">端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；各方均为 TensorRT engine 推理（非 PyTorch <code>.pt</code>）；社区版与专业版使用 CUDA Graph。C++ 与 Python 测量边界略有差异。</span><span class="en">End-to-end single-frame latency = preprocessing + inference + postprocessing; image decoding and rendering excluded; every scheme uses TensorRT engine inference (not PyTorch <code>.pt</code>); Community and Professional use CUDA Graph. Timing boundaries differ slightly between the C++ and Python harnesses.</span></p>
+                <h4><span class="zh">统计范围</span><span class="en">Scope</span></h4>
+                <p><span class="zh">端到端单帧延迟 = 预处理 + 推理 + 后处理；不含图片解码与结果绘制；各方均为 TensorRT engine 推理；社区版与专业版使用 CUDA Graph。</span><span class="en">End-to-end latency = preprocessing + inference + postprocessing; image decode and rendering excluded; every scheme runs TensorRT engine; Community and Pro use CUDA Graph.</span></p>
               </article>
             </div>
           </div>
         </details>
-        <p class="benchmark-note">
-          <span class="zh">所有数字均可追溯至 <code>benchmarks/throughput-summary.json</code>。结果随硬件、驱动与软件版本变化。</span>
-          <span class="en">Every number traces to <code>benchmarks/throughput-summary.json</code>. Results vary with hardware, driver, and software versions.</span>
-        </p>
-      </div>
-    </section>
 
-    <section class="chapter" id="easier">
-      <div class="wrap">
-        <div data-reveal>
-          <h2><span class="zh">一个头文件，一次 predict</span><span class="en">One header. One predict.</span></h2>
-          <p class="section-lead">
-            <span class="zh">C++ 引入 <code>trtyolo.hpp</code>，Python 一次 <code>predict</code>。同一套接口覆盖检测、分割、分类、姿态和旋转框。</span>
-            <span class="en">Include <code>trtyolo.hpp</code> in C++. Call <code>predict</code> once in Python. The same API covers detect, segment, classify, pose, and OBB.</span>
-          </p>
-        </div>
-        <div class="api-panels">
-          <article class="api-panel" data-reveal style="--reveal-delay: 70ms">
-            <div class="code-head">C++</div>
-            <pre><code class="language-cpp">#include "trtyolo.hpp"</code></pre>
-          </article>
-          <article class="api-panel" data-reveal style="--reveal-delay: 140ms">
-            <div class="code-head">Python</div>
-            <pre><code class="language-python">result = model.predict(image)</code></pre>
-          </article>
-        </div>
-        <ul class="task-pills" data-reveal>
-          <li>Detect</li>
-          <li>Segment</li>
-          <li>Classify</li>
-          <li>Pose</li>
-          <li>OBB</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="chapter" id="nvidia">
-      <div class="wrap chapter-split">
-        <div data-reveal>
-          <h2><span class="zh">为 NVIDIA 设备而生</span><span class="en">Designed for NVIDIA hardware</span></h2>
-          <p class="section-lead">
-            <span class="zh">不是通用框架的适配层。运行时、插件与图捕获都按 NVIDIA GPU 来设计，在 Linux / Windows、x64 / ARM 上同一套接口。</span>
-            <span class="en">Not a generic adapter. The runtime, plugins, and graph capture are built for NVIDIA GPUs, one API on Linux / Windows, x64 / ARM.</span>
-          </p>
-        </div>
-        <ul class="proof-list">
-          <li data-reveal style="--reveal-delay: 60ms">
-            <svg class="icon icon-lg accent-nvidia" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg>
-            <div>
-              <h3>TensorRT ≥ 8.6.1</h3>
-              <p><span class="zh">社区版硬下限。专业版要求 TensorRT ≥ 10。</span><span class="en">Community floor. Pro requires TensorRT ≥ 10.</span></p>
+        <div class="hairline-grid cols-3" style="margin-top: 24px;" data-reveal>
+          <article class="hairline-cell">
+            <div class="pillar-cell-top">
+              <span class="pillar-icon-clean"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#gpu"></use></svg></span>
+              <h3><span class="zh">CUDA Kernel 全程前处理</span><span class="en">CUDA Kernel Preprocessing</span></h3>
             </div>
-          </li>
-          <li data-reveal style="--reveal-delay: 130ms">
-            <svg class="icon icon-lg accent-nvidia" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg>
-            <div>
-              <h3>CUDA Graph</h3>
-              <p><span class="zh">把启动开销压下去，让 GPU 走稳态。</span><span class="en">Cuts launch overhead so the GPU stays in steady state.</span></p>
-            </div>
-          </li>
-          <li data-reveal style="--reveal-delay: 200ms">
-            <svg class="icon icon-lg accent-nvidia" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg>
-            <div>
-              <h3><span class="zh">专为 NVIDIA 设备</span><span class="en">NVIDIA devices only</span></h3>
-              <p><span class="zh">TensorRT Plugin 做后处理，CUDA Kernel 做前处理。</span><span class="en">TensorRT plugins for post-process, CUDA kernels for pre-process.</span></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="chapter" id="pro-performance">
-      <div class="wrap">
-        <div data-reveal>
-          <h2><span class="zh">专业版：更快，且补齐生产级独占能力</span><span class="en">Pro: faster, with production-only capabilities</span></h2>
-          <p class="section-lead">
-            <span class="zh">社区版免费够用；专业版面向高吞吐、大图小目标、多模型管线与商业离线交付，重写了核心运行时。</span>
-            <span class="en">Community is free and ready to ship; Pro rewrites the core runtime for high throughput, high-res small objects, multi-model pipelines, and offline commercial delivery.</span>
-          </p>
-        </div>
-        <div class="speed-stats speed-stats-3">
-          <a class="speed-stat" href="pro/#throughput" data-reveal style="--reveal-delay: 60ms">
-            <div class="num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
-            <div class="label">Detect，1160.4 → 1586.2 QPS</div>
-          </a>
-          <a class="speed-stat" href="pro/#throughput" data-reveal style="--reveal-delay: 120ms">
-            <div class="num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
-            <div class="label">Segment，387.3 → 587.1 QPS</div>
-          </a>
-          <a class="speed-stat is-pro-accent" href="pro/#sahi" data-reveal style="--reveal-delay: 180ms">
-            <div class="num" data-count="18.50" data-suffix="×">18.50×</div>
-            <div class="label"><span class="zh">原生 SAHI（C++ 微批次；同 b=1 达 10.38×）</span><span class="en">Native SAHI (C++ micro-batch; 10.38× same b=1)</span></div>
-          </a>
-        </div>
-        <ul class="pro-exclusive-strip" data-reveal>
-          <li><strong><span class="zh">多模型 Ensemble</span><span class="en">Multi-model Ensemble</span></strong><span class="zh">共享前处理，Detect×2 达 1468.7 QPS</span><span class="en">Shared pre-process, up to 1468.7 QPS on Detect×2</span></li>
-          <li><strong>DeepStream <code>gst-trtyolo</code></strong><span class="zh">原生支持 PGIE / SGIE / Ensemble / SAHI</span><span class="en">Native PGIE / SGIE / Ensemble / SAHI</span></li>
-          <li><strong><span class="zh">nanobind 零拷贝</span><span class="en">nanobind Zero-Copy</span></strong><span class="zh">2 线程真并发 1.85×，GPU 直入 1846.4 QPS</span><span class="en">1.85× 2-thread concurrency, 1846.4 QPS GPU input</span></li>
-          <li><strong><span class="zh">稳定 C ABI 离线交付</span><span class="en">Stable C ABI &amp; Offline</span></strong><span class="zh">开发 / 部署仅换库与许可，免重编</span><span class="en">Swap dev/deploy library &amp; license with zero recompile</span></li>
-        </ul>
-        <a class="chapter-link" href="pro/" data-reveal>
-          <span class="zh">看专业版四大核心优势与完整实测</span><span class="en">Explore Pro’s four pillars and full benchmarks</span>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-    </section>
-
-    <section class="band" id="editions">
-      <div class="wrap">
-        <div data-reveal>
-          <h2 class="section-title"><span class="zh">社区版现在就能用</span><span class="en">Community is ready now</span></h2>
-          <p class="section-lead">
-            <span class="zh">专业版闭源单独提供，购买入口尚未开放。</span>
-            <span class="en">Pro is closed source and sold separately. Purchase is not open yet.</span>
-          </p>
-        </div>
-        <div class="edition-grid">
-          <article class="edition-card" data-reveal>
-            <h3><span class="zh">社区版</span><span class="en">Community</span><span class="edition-title">，<span class="zh">开源免费</span><span class="en">Open source, free</span></span></h3>
-            <p class="lead">GPL-3.0</p>
-            <p>
-              <span class="zh">适合跑通部署、学习和二次开发。</span>
-              <span class="en">For getting deployment running, learning, and building on top.</span>
-            </p>
-            <ul>
-              <li>Detect / Segment / Classify / Pose / OBB</li>
-              <li>C++，Python，Linux，Windows</li>
-              <li>TensorRT ≥ 8.6.1</li>
-            </ul>
-            <a class="btn btn-primary" href="docs/"><span class="zh">看文档</span><span class="en">Read the docs</span></a>
+            <p><span class="zh">LetterBox、SwapRB 与归一化直接在 GPU <span class="nw">显存内完成</span>，彻底消除 CPU 图像变换瓶颈。</span><span class="en">LetterBox, SwapRB, and normalization execute directly in GPU memory, eliminating host preprocessing overhead.</span></p>
           </article>
-          <article class="edition-card pro" data-reveal style="--reveal-delay: 80ms">
-            <h3><span class="zh">专业版</span><span class="en">Pro</span><span class="edition-title">，<span class="zh">生产级吞吐与交付</span><span class="en">Production throughput &amp; delivery</span></span></h3>
-            <p class="lead"><span class="zh">闭源商用授权 · 购买入口筹备中</span><span class="en">Closed-source commercial · Purchase opening soon</span></p>
-            <p>
-              <span class="zh">面向高并发、高分辨率小目标与离线商业部署。</span>
-              <span class="en">Built for high concurrency, high-res small objects, and offline commercial deployment.</span>
-            </p>
-            <ul>
-              <li><span class="zh">Detect <strong>+36.7%</strong> / Segment <strong>+51.6%</strong>（双帧流水线）</span><span class="en">Detect <strong>+36.7%</strong> / Segment <strong>+51.6%</strong> (dual-frame pipeline)</span></li>
-              <li><span class="zh">原生 GPU SAHI：同 b=1 <strong>10.38×</strong>，C++ 微批次 <strong>18.50×</strong></span><span class="en">Native GPU SAHI: <strong>10.38×</strong> same b=1, <strong>18.50×</strong> C++ micro-batch</span></li>
-              <li><span class="zh">多模型 Ensemble + DeepStream <code>gst-trtyolo</code> 插件</span><span class="en">Multi-model Ensemble + DeepStream <code>gst-trtyolo</code> plugin</span></li>
-              <li><span class="zh">稳定 C ABI，开发 / 部署仅换库与许可免重编</span><span class="en">Stable C ABI: swap dev/deploy library &amp; license with zero recompile</span></li>
-            </ul>
-            <a class="btn btn-pro" href="pro/"><span class="zh">看专业版详情</span><span class="en">Explore Pro</span></a>
+          <article class="hairline-cell">
+            <div class="pillar-cell-top">
+              <span class="pillar-icon-clean"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#zap"></use></svg></span>
+              <h3><span class="zh">TensorRT Plugin 原生后处理</span><span class="en">TensorRT Plugin Postprocessing</span></h3>
+            </div>
+            <p><span class="zh">EfficientNMS 与任务专属插件内置于 Engine，一次执行直出检测框、掩码与<span class="nw">关键点</span>。</span><span class="en">EfficientNMS and task-specific plugins run inside the serialized TensorRT engine, returning clean boxes, masks, and keypoints.</span></p>
+          </article>
+          <article class="hairline-cell">
+            <div class="pillar-cell-top">
+              <span class="pillar-icon-clean is-nvidia"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#gauge"></use></svg></span>
+              <h3><span class="zh">CUDA Graph 稳态执行</span><span class="en">Steady-State CUDA Graph</span></h3>
+            </div>
+            <p><span class="zh">将整条推理发射开销压缩为单次图启动，让 <span class="nw">RTX 4090</span> 与 <span class="nw">Jetson</span> 边缘设备稳定跑满吞吐。</span><span class="en">Collapses kernel launch overhead into a single graph replay so RTX GPUs and <span class="nw">Jetson</span> sustain peak <span class="nw">steady-state</span> throughput.</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="install" id="start">
-      <div class="wrap">
-        <div class="install-panel" data-reveal>
-          <h2><span class="zh">从转换开始</span><span class="en">Start with conversion</span></h2>
-          <p class="lede">
-            <span class="zh">先把已导出的 ONNX 转成可推理结构，再按文档编译推理库、构建 engine。</span>
-            <span class="en">Convert an exported ONNX graph into an inference-ready structure, then follow the docs to build the runtime and the engine.</span>
+    <!-- ACT 2: SUPPORTED MODELS -->
+    <section class="section" id="models">
+      <div class="wrap" data-task-filter>
+        <div class="section-head" data-reveal>
+          <span class="kicker is-cyan">02 / MODELS</span>
+          <h2 class="title-platinum">
+            <span class="zh">全系 YOLO 家族与五大视觉任务</span>
+            <span class="en">Full YOLO lineage across five vision tasks</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">覆盖 YOLOv3 到 YOLO26 及开放词汇变体 YOLO-World、YOLOE、YOLO-Master<br>点击<span class="nw">任务标签</span>即时高亮适用架构</span>
+            <span class="en">YOLOv3 to YOLO26, plus <span class="nw">open-vocabulary</span> YOLO-World, YOLOE &amp; YOLO-Master<br>Select a task to <span class="nw">inspect coverage</span></span>
           </p>
-          <div class="install-cmd">$ pip install trtyolo-export</div>
-          <div class="actions">
-            <a class="btn btn-primary" href="docs/"><span class="zh">社区文档</span><span class="en">Docs</span></a>
-            <a class="btn btn-ghost" href="models/"><span class="zh">模型支持</span><span class="en">Models</span></a>
+        </div>
+
+        <div class="filter-rail-wrap" data-reveal>
+          <div class="filter-rail" role="group" data-zh-aria="按任务筛选模型" data-en-aria="Filter models by task" aria-label="Filter models by task">
+            <button type="button" class="filter-pill" data-filter-task="all" aria-pressed="true">
+              <span class="zh">全部</span><span class="en">All</span><span class="filter-count">14</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter-task="detect" aria-pressed="false">
+              <span>Detect</span><span class="filter-count">14</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter-task="segment" aria-pressed="false">
+              <span>Segment</span><span class="filter-count">9</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter-task="classify" aria-pressed="false">
+              <span>Classify</span><span class="filter-count">7</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter-task="pose" aria-pressed="false">
+              <span>Pose</span><span class="filter-count">4</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter-task="obb" aria-pressed="false">
+              <span>OBB</span><span class="filter-count">4</span>
+            </button>
           </div>
+        </div>
+
+        <div class="model-grid" data-reveal>
+          <article class="model-card" data-tasks="detect segment classify pose obb">
+            <div class="model-card-top"><strong>YOLO26</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+              <span class="task-chip" data-chip="pose">Pose</span>
+              <span class="task-chip" data-chip="obb">OBB</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect">
+            <div class="model-card-top"><strong>YOLO13</strong><span>iMoonLab</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify pose obb">
+            <div class="model-card-top"><strong>YOLO12</strong><span>sunsmarterjie / Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+              <span class="task-chip" data-chip="pose">Pose</span>
+              <span class="task-chip" data-chip="obb">OBB</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify pose obb">
+            <div class="model-card-top"><strong>YOLO11</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+              <span class="task-chip" data-chip="pose">Pose</span>
+              <span class="task-chip" data-chip="obb">OBB</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect">
+            <div class="model-card-top"><strong>YOLOv10</strong><span>THU-MIG / Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment">
+            <div class="model-card-top"><strong>YOLOv9</strong><span>WongKinYiu / Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify pose obb">
+            <div class="model-card-top"><strong>YOLOv8</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+              <span class="task-chip" data-chip="pose">Pose</span>
+              <span class="task-chip" data-chip="obb">OBB</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect">
+            <div class="model-card-top"><strong>YOLOv7</strong><span>WongKinYiu</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect">
+            <div class="model-card-top"><strong>YOLOv6</strong><span>meituan / Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify">
+            <div class="model-card-top"><strong>YOLOv5</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify">
+            <div class="model-card-top"><strong>YOLOv3</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect">
+            <div class="model-card-top"><strong>YOLO-World</strong><span>Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment">
+            <div class="model-card-top"><strong>YOLOE</strong><span>THU-MIG / Ultralytics</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+            </div>
+          </article>
+          <article class="model-card" data-tasks="detect segment classify">
+            <div class="model-card-top"><strong>YOLO-Master</strong><span>isLinXu</span></div>
+            <div class="model-tasks">
+              <span class="task-chip" data-chip="detect">Detect</span>
+              <span class="task-chip" data-chip="segment">Segment</span>
+              <span class="task-chip" data-chip="classify">Classify</span>
+            </div>
+          </article>
+          <a class="model-cta-tile" href="models/">
+            <div>
+              <strong><span class="zh">查看全部 21 路仓库导出矩阵</span><span class="en">Explore all 21 repository export paths</span></strong>
+              <span><span class="zh">按官方仓库与 Ultralytics 路径核对转换支持</span><span class="en">Inspect official &amp; Ultralytics conversion parity per task</span></span>
+            </div>
+            <span class="model-cta-arrow" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: QUICKSTART EXAMPLE -->
+    <section class="section section-recess" id="quickstart">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="kicker is-cyan">03 / QUICKSTART</span>
+          <h2 class="title-platinum">
+            <span class="zh">三步上线，<span class="nw">一套极简推理接口</span></span>
+            <span class="en">Three steps to production. One minimal API.</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">使用 <code>trtyolo-export</code> 转换导出模型，经 <code>trtexec</code> 生成 <span class="nw">FP16 Engine</span><br>即可通过统一 <span class="nw">C++ / Python</span> 接口直接运行</span>
+            <span class="en">Convert ONNX with <code>trtyolo-export</code>, build an FP16 engine with <code>trtexec</code><br>and deploy with the identical C++ or Python interface</span>
+          </p>
+        </div>
+
+        <div class="hairline-grid cols-3" data-reveal>
+          <div class="hairline-cell">
+            <span class="step-num">01 / EXPORT</span>
+            <h3><span class="zh">转换 ONNX 结构</span><span class="en">Convert ONNX Graph</span></h3>
+            <p><span class="zh">通过 <code>pip install trtyolo-export</code> 注入插件，<span class="nw">统一输出张量布局</span>。</span><span class="en">Install <code>trtyolo-export</code> to inject plugin ops and unify output tensor layouts.</span></p>
+          </div>
+          <div class="hairline-cell">
+            <span class="step-num">02 / BUILD</span>
+            <h3><span class="zh">构建 TensorRT Engine</span><span class="en">Build TensorRT Engine</span></h3>
+            <p><span class="zh">运行 <code>trtexec --fp16</code> 为目标 GPU <span class="nw">编译序列化引擎</span>。</span><span class="en">Run <code>trtexec --fp16</code> to compile a serialized engine tuned for your GPU.</span></p>
+          </div>
+          <div class="hairline-cell">
+            <span class="step-num">03 / PREDICT</span>
+            <h3><span class="zh">一次调用出结果</span><span class="en">Single-Call Inference</span></h3>
+            <p><span class="zh">C++ <code>trtyolo.hpp</code> 与 Python <code>predict()</code> <span class="nw">语义一致</span>，开箱即用。</span><span class="en">C++ <code>trtyolo.hpp</code> and Python <code>predict()</code> share identical semantics.</span></p>
+          </div>
+        </div>
+
+        <div class="ide-window" data-tabs data-reveal>
+          <div class="ide-bar">
+            <div class="ide-tabs" role="tablist" data-zh-aria="代码示例语言" data-en-aria="Code language" aria-label="Code language">
+              <button type="button" class="ide-tab" role="tab" data-tab="python" aria-selected="true">quickstart.py</button>
+              <button type="button" class="ide-tab" role="tab" data-tab="cpp" aria-selected="false">main.cpp</button>
+              <button type="button" class="ide-tab" role="tab" data-tab="cli" aria-selected="false">export.sh</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy="@active-tab" data-zh-aria="复制当前示例代码" data-en-aria="Copy active code snippet" aria-label="Copy active code snippet">
+              <svg class="icon icon-copy" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg>
+              <span class="zh">复制</span><span class="en">Copy</span>
+            </button>
+          </div>
+
+          <div class="ide-panel is-active" data-panel="python">
+<pre><code class="language-python">import cv2
+import supervision as sv
+from trtyolo import TRTYOLO
+
+model = TRTYOLO("yolo11n-with-plugin.engine", task="detect", swap_rb=True)
+image = cv2.imread("test_image.jpg")
+result = model.predict(image)  # returns sv.Detections directly
+
+annotated = sv.BoxAnnotator().annotate(scene=image.copy(), detections=result)</code></pre>
+          </div>
+
+          <div class="ide-panel" data-panel="cpp">
+<pre><code class="language-cpp">#include &lt;memory&gt;
+#include &lt;opencv2/opencv.hpp&gt;
+#include "trtyolo.hpp"
+
+int main() {
+    trtyolo::InferOption option;
+    option.enableSwapRB();
+
+    auto detector = std::make_unique&lt;trtyolo::DetectModel&gt;(
+        "yolo11n-with-plugin.engine", option);
+
+    cv::Mat cv_image = cv::imread("test_image.jpg");
+    trtyolo::Image input_image(cv_image.data, cv_image.cols, cv_image.rows);
+    trtyolo::DetectRes result = detector-&gt;predict(input_image);
+    return 0;
+}</code></pre>
+          </div>
+
+          <div class="ide-panel" data-panel="cli">
+<pre><code class="language-bash">yolo export model=models/yolo11n.pt format=onnx batch=1
+trtyolo-export -i models/yolo11n.onnx -o models/yolo11n-trtyolo.onnx -s
+trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plugin.engine --fp16</code></pre>
+          </div>
+
+          <div class="ide-foot">
+            <span><span class="zh">支持 Linux / Windows · x86_64 / ARM · <span class="nw">TensorRT ≥ 8.6.1</span><span class="nw">（专业版 ≥ 10）</span></span><span class="en">Linux / Windows · x86_64 / ARM · <span class="nw">TensorRT ≥ 8.6.1 (Pro ≥ 10)</span></span></span>
+            <a href="docs/"><span class="zh">阅读完整编译与推理文档 →</span><span class="en">Read full build &amp; inference docs →</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: PRO FINALE -->
+    <section class="section pro-finale" id="pro">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="kicker is-pro">TENSORRT-YOLO PRO</span>
+          <h2>
+            <span class="zh"><span class="title-platinum">同卡更快，</span><br class="br-mobile"><span class="title-platinum">为</span><span class="grad-pro nw">生产级交付</span><span class="title-platinum">彻底重写</span></span>
+            <span class="en"><span class="title-platinum">Faster on the <span class="nw">same GPU</span>.</span> <br class="br-desktop"><span class="title-platinum">Rebuilt for</span> <span class="grad-pro nw">production delivery</span><span class="title-platinum">.</span></span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">社区版开源免费，满足常规推理与二次开发<br><span class="nw">专业版</span>重写核心运行时，面向高吞吐并发、高分辨率<span class="nw">小目标</span>、多模型视频流与闭源离线商业交付</span>
+            <span class="en">Community is open source and free for standard inference<br>Pro rewrites the core runtime for extreme concurrency, <span class="nw">high-res</span> small objects, <span class="nw">multi-model</span> streams, and offline <span class="nw">commercial delivery</span></span>
+          </p>
+        </div>
+
+        <div class="hairline-grid cols-3 has-pro-top" data-reveal>
+          <a class="pro-stat-cell" href="pro/#throughput">
+            <div class="pro-stat-num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
+            <div class="pro-stat-label"><span class="zh">Detect 吞吐 · 1160.4 → <strong class="nw">1586.2 QPS</strong></span><span class="en">Detect QPS · 1160.4 → <strong class="nw">1586.2 QPS</strong></span></div>
+          </a>
+          <a class="pro-stat-cell" href="pro/#throughput">
+            <div class="pro-stat-num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
+            <div class="pro-stat-label"><span class="zh">Segment 吞吐 · 387.3 → <strong class="nw">587.1 QPS</strong></span><span class="en">Segment QPS · 387.3 → <strong class="nw">587.1 QPS</strong></span></div>
+          </a>
+          <a class="pro-stat-cell" href="pro/#sahi">
+            <div class="pro-stat-num" data-count="18.50" data-suffix="×">18.50×</div>
+            <div class="pro-stat-label"><span class="zh">原生 GPU SAHI · 同 b=1 达 <strong>10.38×</strong>，<span class="nw">C++ 微批次 <strong>18.50×</strong></span></span><span class="en">Native GPU SAHI · <span class="nw"><strong>10.38×</strong> (b=1)</span>, <span class="nw"><strong>18.50×</strong> C++ micro-batch</span></span></div>
+          </a>
+        </div>
+
+        <div class="hairline-grid cols-2" style="margin-top: 18px;" data-reveal>
+          <article class="hairline-cell">
+            <span class="bento-kicker">01 / RUNTIME &amp; PIPELINE</span>
+            <h3><span class="zh">重写运行时 + 稳态 <span class="nw">CUDA Graph</span> 与异步流水线</span><span class="en">Rebuilt Runtime, Auto <span class="nw">CUDA Graph</span> &amp; Async Pipeline</span></h3>
+            <p><span class="zh">支持 <code>submit</code> / <code>dequeue</code> 流水线与稳态 <span class="nw">CUDA Graph</span>，单帧 Detect 压至 <strong>0.6304 ms</strong>（<strong class="nw">1586.2 QPS</strong>），同一 <code>Executor</code> 可开多轻量会话<span class="nw">共享 Engine</span>。</span><span class="en">Supports <code>submit</code> / <code>dequeue</code> pipelining and steady-state <span class="nw">CUDA Graph</span>, driving Detect to <strong>0.6304 ms</strong> (<strong class="nw">1586.2 QPS</strong>) with <span class="nw">shared-engine</span> sessions.</span></p>
+          </article>
+          <article class="hairline-cell">
+            <span class="bento-kicker">02 / NATIVE GPU SAHI</span>
+            <h3><span class="zh">大图零拷贝切片推理，小目标召回暴涨</span><span class="en">Zero-Copy GPU ROI Slicing &amp; Merge</span></h3>
+            <p><span class="zh">整帧仅上传显存一次，GPU 原地切片与<span class="nw">微批次</span>推理并在运行时内完成 NMM/IOS <span class="nw">跨片合并</span>。VisDrone 全集 <strong>AP50 +71.6%</strong>，<span class="nw">框匹配率 <strong>99.71%</strong></span>。</span><span class="en">Uploads each frame once, slices on GPU with micro-batch inference, and merges predictions natively. <strong>+71.6% AP50</strong> on VisDrone with <strong>99.71%</strong> box parity.</span></p>
+          </article>
+          <article class="hairline-cell">
+            <span class="bento-kicker">03 / ENSEMBLE &amp; DEEPSTREAM</span>
+            <h3><span class="zh">多模型 Ensemble + 原生 <code>gst-trtyolo</code></span><span class="en">Multi-Model Ensemble &amp; DeepStream</span></h3>
+            <p><span class="zh">一次提交多模型共享前处理，<code>Detect×2</code> 达 <strong>1468.7 QPS</strong>；内置 DeepStream <span class="nw">元件</span>，零拷贝对接 <code>NvBufSurface</code>（PGIE/SGIE/SAHI）。</span><span class="en">Drives multiple models with shared preprocessing (<strong>1468.7 QPS</strong> on Detect×2). Built-in <code>gst-trtyolo</code> integrates zero-copy with <code>NvBufSurface</code> (PGIE/SGIE/SAHI).</span></p>
+          </article>
+          <article class="hairline-cell">
+            <span class="bento-kicker">04 / NANOBIND &amp; C ABI</span>
+            <h3><span class="zh">nanobind 零拷贝并发 &amp; 离线商用 C ABI</span><span class="en">nanobind Zero-Copy &amp; Stable C ABI</span></h3>
+            <p><span class="zh">支持 <code>__cuda_array_interface__</code> 显存直入（<strong class="nw">1846.4 QPS</strong>）与释放 GIL 2 线程 <strong>1.85×</strong> 并发；稳定 C11/C++17 ABI，开发库与离线部署库仅<span class="nw">换库免重编</span>。</span><span class="en">Supports <code>__cuda_array_interface__</code> GPU input (<strong class="nw">1846.4 QPS</strong>) and <span class="nw">GIL-free</span> <strong>1.85×</strong> <span class="nw">2-thread</span> scaling. Stable C ABI swaps dev/deploy libs without recompiling.</span></p>
+          </article>
+        </div>
+
+        <div class="edition-grid" data-reveal>
+          <article class="edition-card">
+            <div class="edition-head">
+              <h3><span class="zh">社区版</span><span class="en">Community</span></h3>
+              <span class="edition-tag">GPL-3.0 · Free</span>
+            </div>
+            <p class="edition-desc">
+              <span class="zh">适合验证流程、学术研究与开源项目集成，<span class="nw">开源免费</span>、即开即用。</span>
+              <span class="en">Open-source and ready today for prototyping, research, and <span class="nw">GPL-3.0</span> projects.</span>
+            </p>
+            <ul class="edition-list">
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">Detect / Segment / Classify / Pose / OBB 五大任务</span><span class="en">Detect / Segment / Classify / Pose / OBB</span></span></li>
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">C++ 单头文件与 pybind11 Python 接口 · TensorRT ≥ 8.6.1</span><span class="en">C++ header &amp; pybind11 Python API · TensorRT ≥ 8.6.1</span></span></li>
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">Linux / Windows · x86_64 / ARM（含 Jetson Zero Copy）</span><span class="en">Linux / Windows · x86_64 / ARM (incl. Jetson Zero Copy)</span></span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="docs/"><span class="zh">阅读社区文档</span><span class="en">Read Docs</span></a>
+              <a class="btn btn-ghost" href="https://github.com/laugh12321/TensorRT-YOLO">GitHub</a>
+            </div>
+          </article>
+
+          <article class="edition-card is-pro">
+            <div class="edition-head">
+              <h3><span class="zh">专业版 Pro</span><span class="en">Pro Edition</span></h3>
+              <span class="edition-tag"><span class="zh">闭源商用 · 筹备中</span><span class="en">Commercial · Soon</span></span>
+            </div>
+            <p class="edition-desc">
+              <span class="zh">面向商业产品与工业级高并发场景，<br class="br-desktop">购买入口筹备中，开放将同步至官网与 Release。</span>
+              <span class="en">Built for commercial deployment and extreme throughput. Purchase portal opening soon.</span>
+            </p>
+            <ul class="edition-list">
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">Detect +36.7% / Segment +51.6%（TensorRT ≥ 10）</span><span class="en">Detect +36.7% / Segment +51.6% (TensorRT ≥ 10)</span></span></li>
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">原生 GPU SAHI（10.38×–18.50×）+ <span class="nw">多模型</span> Ensemble + DeepStream</span><span class="en">Native GPU SAHI (10.38×–18.50×) + Ensemble + DeepStream</span></span></li>
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">不受 GPL 限制 · 离线许可交付 · 稳定 C ABI 免重编切换</span><span class="en">Non-GPL commercial license · offline delivery · zero-recompile C ABI</span></span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-pro" href="pro/">
+                <span class="zh">看专业版完整实测</span><span class="en">Full Pro Benchmarks</span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#arrow-right"></use></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/laugh12321/TensorRT-YOLO/releases"><span class="zh">关注 Release</span><span class="en">Watch Releases</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -346,8 +629,8 @@ result = model.predict(image)</code></pre>
     <section class="support-strip" id="support">
       <div class="wrap">
         <p>
-          <span class="zh">最好的支持方式是给仓库点个 Star。遇到问题或有建议，欢迎提交 issue。</span>
-          <span class="en">The best way to support the project is to star the repo. Questions and ideas are welcome in issues.</span>
+          <span class="zh">如果 TensorRT-YOLO 帮助到了你的项目，欢迎给仓库点个 Star 或提交 Issue 反馈。</span>
+          <span class="en">If TensorRT-YOLO helps your work, consider starring the repository or opening an issue.</span>
         </p>
         <div class="support-links">
           <a href="https://github.com/laugh12321/TensorRT-YOLO"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#github"></use></svg>Star</a>
@@ -361,10 +644,12 @@ result = model.predict(image)</code></pre>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <img src="assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
+        <a class="brand" href="./" aria-label="TensorRT-YOLO">
+          <img src="assets/svg/logo-no-background.svg" alt="TensorRT-YOLO">
+        </a>
         <p>
-          <span class="zh">专为 NVIDIA，灵活易用，极致速度</span>
-          <span class="en">Easier and faster YOLO deployment. Built for NVIDIA.</span>
+          <span class="zh">灵活易用 · 极致高效<br>专为 NVIDIA 打造的 YOLO 推理部署工具</span>
+          <span class="en">Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA</span>
         </p>
       </div>
       <div class="footer-col">
@@ -387,8 +672,9 @@ result = model.predict(image)</code></pre>
         <span><span class="zh">专业版单独授权</span><span class="en">Pro licensed separately</span></span>
       </div>
     </div>
-    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0，专业版单独授权</span><span class="en">Community GPL-3.0, Pro licensed separately</span></div>
+    <div class="wrap footer-bar"><span class="zh">社区版 GPL-3.0 · 专业版单独授权</span><span class="en">Community GPL-3.0 · Pro licensed separately</span></div>
   </footer>
+
   <script src="assets/prism.js"></script>
   <script src="assets/i18n.js"></script>
   <script src="assets/site.js"></script>
