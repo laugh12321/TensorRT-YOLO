@@ -39,7 +39,7 @@
 > [!IMPORTANT]
 >
 > **This repository is the Community Edition (GPL-3.0).** The Community inference API is frozen and will not receive a new runtime architecture.
-> **TensorRT-YOLO Pro** is released separately as a closed-source commercial edition (purchasing is opening soon); see [Community vs Professional](#community-vs-professional) or the [official Pro page](https://trtyolo.laugh12321.cn/pro/).
+> **TensorRT-YOLO Pro** is now available as a closed-source commercial edition ([Purchase on Afdian](https://afdian.com/a/laugh12321) · [International / Enterprise](mailto:laugh12321@vip.qq.com)); see [Community vs Professional](#community-vs-professional) or the [official Pro page](https://trtyolo.laugh12321.cn/pro/).
 
 <br>
 
@@ -250,7 +250,7 @@ Community Edition is free and open source for standard synchronous inference. **
 </div>
 
 <p align="center">
-  <sub>Purchasing is opening soon — full details on the <a href="https://trtyolo.laugh12321.cn/pro/"><strong>official Pro page →</strong></a> &nbsp;·&nbsp; Complete per-config tables &amp; raw logs in <a href="benchmarks/README.md"><code>benchmarks/</code></a></sub>
+  <sub>Pro is now available — <a href="https://afdian.com/a/laugh12321"><strong>Purchase on Afdian →</strong></a> &nbsp;·&nbsp; <a href="mailto:laugh12321@vip.qq.com"><strong>International / Enterprise</strong></a> &nbsp;·&nbsp; <a href="https://trtyolo.laugh12321.cn/pro/">Official Pro page</a> &nbsp;·&nbsp; <a href="benchmarks/README.md"><code>benchmarks/</code></a></sub>
 </p>
 
 <br>
@@ -265,6 +265,6 @@ Community Edition is free and open source for standard synchronous inference. **
     <a href="https://github.com/laugh12321/TensorRT-YOLO">Star</a> ·
     <a href="https://github.com/laugh12321/TensorRT-YOLO/issues">Issues</a> ·
     <a href="https://trtyolo.laugh12321.cn/">Website</a> ·
-    <a href="https://afdian.com/a/laugh12321">Sponsor</a>
+    <a href="https://afdian.com/a/laugh12321">Get Pro (Afdian)</a>
   </p>
 </div>

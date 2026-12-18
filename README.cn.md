@@ -39,7 +39,7 @@
 > [!IMPORTANT]
 >
 > **当前仓库为社区版（GPL-3.0 许可证）。** 社区版推理接口已冻结，不再引入新的运行时架构。
-> **TensorRT-YOLO 专业版**独立闭源发布，购买入口尚未开放，详见[社区版与专业版](#社区版与专业版)或[官网专业版页面](https://trtyolo.laugh12321.cn/pro/)。
+> **TensorRT-YOLO 专业版**现已正式发售（[爱发电电铺选购](https://afdian.com/a/laugh12321) · [商务/海外邮箱](mailto:laugh12321@vip.qq.com)），详见[社区版与专业版](#社区版与专业版)或[官网专业版页面](https://trtyolo.laugh12321.cn/pro/)。
 
 <br>
 
@@ -250,7 +250,7 @@ Pose / Segment / OBB 构建 engine 时需要 `custom_plugins`，完整命令见[
 </div>
 
 <p align="center">
-  <sub>专业版购买入口筹备中，完整实测与能力说明见 <a href="https://trtyolo.laugh12321.cn/pro/"><strong>官网专业版页面 →</strong></a> &nbsp;·&nbsp; 全部原始数据与明细表见 <a href="benchmarks/README.cn.md"><code>benchmarks/</code></a></sub>
+  <sub>专业版现已正式发售：<a href="https://afdian.com/a/laugh12321"><strong>前往爱发电电铺选购 →</strong></a> &nbsp;·&nbsp; <a href="https://github.com/laugh12321/TensorRT-YOLO/releases">下载 dev 开发包</a> &nbsp;·&nbsp; <a href="https://trtyolo.laugh12321.cn/pro/">官网专业版页面</a> &nbsp;·&nbsp; <a href="benchmarks/README.cn.md"><code>benchmarks/</code></a></sub>
 </p>
 
 <br>
@@ -265,6 +265,6 @@ Pose / Segment / OBB 构建 engine 时需要 `custom_plugins`，完整命令见[
     <a href="https://github.com/laugh12321/TensorRT-YOLO">Star</a> ·
     <a href="https://github.com/laugh12321/TensorRT-YOLO/issues">Issues</a> ·
     <a href="https://trtyolo.laugh12321.cn/">官方网站</a> ·
-    <a href="https://afdian.com/a/laugh12321">爱发电赞助</a>
+    <a href="https://afdian.com/a/laugh12321">爱发电电铺</a>
   </p>
 </div>
