@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
   <title data-zh="专业版 · TensorRT-YOLO" data-en="Pro · TensorRT-YOLO">Pro · TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +36.7%，Segment +51.6%，原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。购买入口尚未开放。" data-en="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet." content="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Purchase is not open yet.">
+  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +36.7%，Segment +51.6%，原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。现已正式发售。" data-en="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available." content="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
@@ -47,8 +47,8 @@
         <span class="en"><span class="title-platinum">Faster on the same GPU.</span> <span class="grad-pro">Built for production.</span></span>
       </h1>
       <p class="lede">
-        <span class="zh">面向高吞吐、大图小目标、多模型管线与<span class="nw">离线商业部署</span>。源码不在公开仓库，<span class="nw">购买入口</span><span class="nw">筹备中</span>。</span>
-        <span class="en">Engineered for high throughput, high-res small objects, multi-model pipelines, and offline commercial delivery. Closed source; purchasing is opening soon.</span>
+        <span class="zh">面向高吞吐、大图小目标、多模型管线与<span class="nw">离线商业部署</span>。现已<span class="nw">正式发售</span>，支持自助选购与企业对接。</span>
+        <span class="en">Engineered for high throughput, high-res small objects, multi-model pipelines, and offline commercial delivery. Now available.</span>
       </p>
     </div>
   </section>
@@ -551,8 +551,8 @@
     <section class="delivery-panel" data-reveal>
       <h2><span class="zh">生产交付与授权形态</span><span class="en">Production Delivery &amp; Licensing</span></h2>
       <p>
-        <span class="zh">专业版采用闭源商用授权，专为内网与<span class="nw">边缘设备</span>离线交付设计。<br class="br-desktop">购买入口正在<span class="nw">筹备中</span>，开放后会同步至本页与 <span class="nw">GitHub Release</span>。</span>
-        <span class="en">Pro is commercially licensed (closed source) for offline delivery on private servers and edge devices. <br class="br-desktop">Purchasing is opening soon and will be announced here and in <span class="nw">GitHub Releases</span>.</span>
+        <span class="zh">专业版现已正式发售，专为内网与<span class="nw">边缘设备</span>离线交付设计。<br class="br-desktop">国内可前往 <a href="https://afdian.com/a/laugh12321">爱发电电铺</a> 自助选购（<code>dev</code> 支持 ¥9.9 / 7 天体验，升级可全额抵扣）；海外与企业客户请联系 <a href="mailto:laugh12321@vip.qq.com">laugh12321@vip.qq.com</a>。</span>
+        <span class="en">Pro is now available (closed source) for offline delivery on private servers and edge devices. <br class="br-desktop">Purchase directly via <a href="https://afdian.com/a/laugh12321">Afdian Store</a> (China) or contact <a href="mailto:laugh12321@vip.qq.com">laugh12321@vip.qq.com</a> for international &amp; enterprise licensing.</span>
       </p>
       <div class="hairline-grid cols-3">
         <div class="hairline-cell">
@@ -569,8 +569,12 @@
         </div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="../docs/"><span class="zh">先用社区版跑通</span><span class="en">Start with Community</span></a>
-        <a class="btn btn-ghost" href="https://github.com/laugh12321/TensorRT-YOLO/releases"><span class="zh">关注 GitHub Release</span><span class="en">Watch GitHub Releases</span></a>
+        <a class="btn btn-pro" href="https://afdian.com/a/laugh12321">
+          <span class="zh">前往爱发电电铺选购</span><span class="en">Purchase on Afdian</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="../assets/icons.svg#arrow-right"></use></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/laugh12321/TensorRT-YOLO/releases"><span class="zh">下载 dev 开发包（Release）</span><span class="en">Download dev SDK</span></a>
+        <a class="btn btn-ghost" href="mailto:laugh12321@vip.qq.com"><span class="zh">商务与海外邮箱</span><span class="en">Email Sales</span></a>
       </div>
     </section>
   </main>
@@ -598,7 +602,7 @@
         <a href="https://github.com/laugh12321/TensorRT-YOLO">GitHub</a>
         <a href="https://github.com/laugh12321/trtyolo-export">trtyolo-export</a>
         <a href="https://github.com/laugh12321/TensorRT-YOLO/issues">Issues</a>
-        <a href="https://afdian.com/a/laugh12321"><span class="zh">赞助</span><span class="en">Sponsor</span></a>
+        <a href="https://afdian.com/a/laugh12321"><span class="zh">爱发电电铺</span><span class="en">Afdian Store</span></a>
       </div>
       <div class="footer-col">
         <h3><span class="zh">许可</span><span class="en">License</span></h3>
