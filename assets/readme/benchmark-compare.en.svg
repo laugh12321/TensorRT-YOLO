@@ -33,29 +33,29 @@
   <text x="48" y="150" fill="#f5f5f7" font-size="14" font-weight="600">Ultralytics (TRT engine)</text>
   <text class="mono" x="48" y="169" fill="#7e818a" font-size="11.5">v8.4.239 · 1.51 ms · SD 0.051 ms</text>
   <rect x="328" y="148.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar" x="328" y="148.0" width="241.1" height="12" rx="6" fill="url(#baseline)"/>
+  <rect class="bar" x="328" y="148.0" width="237.2" height="12" rx="6" fill="url(#baseline)"/>
   <text class="mono" x="1044" y="159.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">664.0 QPS</text>
   <text class="mono" x="1156" y="159.0" text-anchor="end" fill="#7e818a" font-size="13.5" font-weight="700">Baseline</text>
   <text x="48" y="214" fill="#f5f5f7" font-size="14" font-weight="600">TensorRT-Alpha</text>
-  <text class="mono" x="48" y="233" fill="#7e818a" font-size="11.5">v2.0 f7e92a5 · 0.94 ms · SD 0.016 ms</text>
+  <text class="mono" x="48" y="233" fill="#7e818a" font-size="11.5">v2.0 f7e92a5 · 0.93 ms · SD 0.029 ms</text>
   <rect x="328" y="212.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar d1" x="328" y="212.0" width="386.7" height="12" rx="6" fill="url(#alpha)"/>
-  <text class="mono" x="1044" y="223.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1064.9 QPS</text>
-  <text class="mono" x="1156" y="223.0" text-anchor="end" fill="#76b900" font-size="13.5" font-weight="700">+60.4%</text>
+  <rect class="bar d1" x="328" y="212.0" width="386.1" height="12" rx="6" fill="url(#alpha)"/>
+  <text class="mono" x="1044" y="223.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1080.8 QPS</text>
+  <text class="mono" x="1156" y="223.0" text-anchor="end" fill="#76b900" font-size="13.5" font-weight="700">+62.8%</text>
   <text x="48" y="278" fill="#f5f5f7" font-size="14" font-weight="600">TensorRT-YOLO Community</text>
-  <text class="mono" x="48" y="297" fill="#7e818a" font-size="11.5">6.4 a011c1b5 · 0.86 ms · SD 0.003 ms</text>
+  <text class="mono" x="48" y="297" fill="#7e818a" font-size="11.5">6.4 a011c1b5 · 0.85 ms · SD 0.003 ms</text>
   <rect x="328" y="276.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar d2" x="328" y="276.0" width="421.4" height="12" rx="6" fill="url(#community)"/>
-  <text class="mono" x="1044" y="287.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1160.4 QPS</text>
-  <text class="mono" x="1156" y="287.0" text-anchor="end" fill="#3dd3ff" font-size="13.5" font-weight="700">+74.8%</text>
+  <rect class="bar d2" x="328" y="276.0" width="418.1" height="12" rx="6" fill="url(#community)"/>
+  <text class="mono" x="1044" y="287.0" text-anchor="end" fill="#f5f5f7" font-size="13.5" font-weight="700">1170.1 QPS</text>
+  <text class="mono" x="1156" y="287.0" text-anchor="end" fill="#3dd3ff" font-size="13.5" font-weight="700">+76.2%</text>
   <rect x="34" y="318" width="1132" height="56" rx="12" fill="#9af0ff" fill-opacity=".038" stroke="#9af0ff" stroke-opacity=".16"/>
   <rect x="34" y="328" width="3" height="36" rx="1.5" fill="url(#pro)"/>
   <text x="48" y="342" fill="#ffffff" font-size="14" font-weight="600">TensorRT-YOLO Pro</text>
-  <text class="mono" x="48" y="361" fill="#7e818a" font-size="11.5">6f143c1 · 0.63 ms · SD 0.001 ms</text>
+  <text class="mono" x="48" y="361" fill="#7e818a" font-size="11.5">4cd8b75 · 0.62 ms · SD 0.001 ms</text>
   <rect x="328" y="340.0" width="576" height="12" rx="6" fill="#ffffff" fill-opacity=".05"/>
   <rect class="bar d3" x="328" y="340.0" width="576.0" height="12" rx="6" fill="url(#pro)"/>
-  <text class="mono" x="1044" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">1586.2 QPS</text>
-  <text class="mono" x="1156" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">+138.9%</text>
+  <text class="mono" x="1044" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">1612.1 QPS</text>
+  <text class="mono" x="1156" y="351.0" text-anchor="end" fill="#9af0ff" font-size="13.5" font-weight="700">+142.8%</text>
 
   <line x1="44" y1="396" x2="1156" y2="396" stroke="#ffffff" stroke-opacity=".08"/>
   <text class="mono" x="44" y="424" fill="#7e818a" font-size="11.5">All metrics trace to benchmarks/throughput-summary.json · Preprocess + TRT Engine + Postprocess (excl. disk decode &amp; render)</text>

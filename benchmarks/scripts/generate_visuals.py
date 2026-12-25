@@ -33,7 +33,7 @@ VERSIONS = {
     "ultralytics": "v8.4.239",
     "tensorrt-alpha": "v2.0 f7e92a5",
     "community": "6.4 a011c1b5",
-    "pro": "6f143c1",
+    "pro": "4cd8b75",
 }
 
 LABELS = {
@@ -314,10 +314,10 @@ def render_upgrade(data: dict, lang: str) -> str:
     t = TEXT[lang]
     height = 360
     track_x = 278
-    track_w = 602
+    track_w = 592
     bar_h = 11
     bar_gap = 12
-    readout_x = 1034
+    readout_x = 1024
     delta_x = 1156
 
     if lang == "zh":
@@ -574,6 +574,7 @@ def main() -> int:
 
     snapshot = {
         "ladder_detect": {k: throughput["detect"][k] for k in LADDER},
+        "ladder_segment": {k: throughput["segment"][k] for k in LADDER},
         "upgrade": {task: {k: throughput[task][k] for k in UPGRADE} for task in TASKS},
         "sahi_overall": {
             "ultralytics": sahi["schemes"]["ultralytics-sahi"]["overall"],

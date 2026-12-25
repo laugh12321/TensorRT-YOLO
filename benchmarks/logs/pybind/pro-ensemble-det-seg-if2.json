@@ -1,0 +1,57 @@
+{
+  "scheme": "pro-py",
+  "backend": "trtyolo-nanobind",
+  "task": "detect",
+  "members": [
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+      "task": "detect"
+    },
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/yolo11n-seg-static-fp16.engine",
+      "task": "segment"
+    }
+  ],
+  "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+  "engine_sha256": "f5d79ea9ed6e55e4666e43d1106a0cf271bb71a7baf289852a6b41791ea2dd54",
+  "plugin": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/libcustom_plugins.so",
+  "plugin_sha256": "2d9d030ec6e36fbc46fd0e64f82e75c41cb31d33c66c5614ccfb7236570eb88d",
+  "module_file": "<conda>/yolo_train/anaconda3/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_file": "<conda>/yolo_train/anaconda3/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_sha256": "68bcd1ee12ac9798746216449ba6a598e7ebc317945c7f05040983ace667ccdb",
+  "inputs": "dummy 640x640",
+  "inputs_sha256": "bae875806132f594ec536b979ab2bfd4198775eb679c4f32cbcda417c97925ca",
+  "warmup": 300,
+  "iterations": 1000,
+  "in_flight": 2,
+  "sync_each": false,
+  "mean_ms": 0.7885677260346711,
+  "qps": 1268.1218961731042,
+  "dimensions": {
+    "infer_and_consume": {
+      "count": 1000,
+      "mean_ms": 0.7885677260346711,
+      "sd_ms": 0.12991197878849076,
+      "min_ms": 0.38909795694053173,
+      "max_ms": 4.785583005286753,
+      "p50_ms": 0.7836170261725783,
+      "p95_ms": 0.803914968855679,
+      "p99_ms": 0.8155300747603178,
+      "qps": 1268.1218961731042,
+      "wall_ms": 788.5677260346711,
+      "in_flight": 2
+    }
+  },
+  "cpp_overhead": null,
+  "environment": {
+    "os": "linux",
+    "platform": "Linux-5.4.302-1.el8.elrepo.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "ultralytics": "8.4.239"
+  }
+}

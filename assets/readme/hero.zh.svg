@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" role="img" aria-labelledby="title desc">
   <title id="title">TensorRT-YOLO：灵活易用 · 极致高效 · 专为 NVIDIA 打造的 YOLO 推理部署工具</title>
-  <desc id="desc">旗舰概览与四项核心基准指标：社区版吞吐 +74.8%、专业版吞吐 +138.9%、单帧端到端延迟 0.63 ms、原生 GPU SAHI 18.50 倍提速。</desc>
+  <desc id="desc">旗舰概览与四项核心基准指标：社区版 Detect 吞吐 +76.2%、专业版 Detect 吞吐 +142.8%（1612.1 QPS · 0.62 ms）、专业版 Segment 吞吐 +125.6%（1406.9 QPS）、原生 GPU SAHI 18.50 倍提速。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#070a10"/>
@@ -73,19 +73,19 @@
   <line x1="900" y1="322" x2="900" y2="455" stroke="#ffffff" stroke-opacity=".08"/>
 
   <!-- Metric 1 -->
-  <text x="36" y="376" fill="#3dd3ff" font-size="34" font-weight="700" letter-spacing="-1.0">+74.8%</text>
-  <text x="36" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">社区版吞吐</text>
-  <text class="mono" x="36" y="426" fill="#7e818a" font-size="12">1160.4 vs Ultralytics 664.0</text>
+  <text x="36" y="376" fill="#3dd3ff" font-size="34" font-weight="700" letter-spacing="-1.0">+76.2%</text>
+  <text x="36" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">社区版 Detect 吞吐</text>
+  <text class="mono" x="36" y="426" fill="#7e818a" font-size="12">1170.1 vs Ultralytics 664.0</text>
 
   <!-- Metric 2 -->
-  <text x="336" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+138.9%</text>
-  <text x="336" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">专业版吞吐</text>
-  <text class="mono" x="336" y="426" fill="#7e818a" font-size="12">1586.2 QPS 墙钟实测</text>
+  <text x="336" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+142.8%</text>
+  <text x="336" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">专业版 Detect 吞吐</text>
+  <text class="mono" x="336" y="426" fill="#7e818a" font-size="12">1612.1 QPS · 0.62 ms 墙钟实测</text>
 
   <!-- Metric 3 -->
-  <text x="636" y="376" fill="#ffffff" font-size="34" font-weight="700" letter-spacing="-1.0">0.63 ms</text>
-  <text x="636" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">单帧端到端延迟</text>
-  <text class="mono" x="636" y="426" fill="#7e818a" font-size="12">预处理 + 推理 + 后处理</text>
+  <text x="636" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+125.6%</text>
+  <text x="636" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">专业版 Segment 吞吐</text>
+  <text class="mono" x="636" y="426" fill="#7e818a" font-size="12">1406.9 vs Ultralytics 623.5</text>
 
   <!-- Metric 4 -->
   <text x="936" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">18.50×</text>

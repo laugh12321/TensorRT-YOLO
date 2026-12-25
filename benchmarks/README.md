@@ -16,7 +16,7 @@ Every number in the root README traces to `throughput-summary.json`,
 | Ultralytics | Official `YOLO(...).export(format="engine")` + `YOLO(engine).predict()` Python pipeline |
 | TensorRT-Alpha | `IModel` C++ API (`yolov11` detector), original ONNX without embedded NMS |
 | TensorRT-YOLO Community | Community 6.4 (`a011c1b5`) C++ `predict()` benchmark |
-| TensorRT-YOLO Pro | Professional (`6f143c1`), synchronous (`in-flight 1`) and dual-frame (`in-flight 2`) with CUDA Graph |
+| TensorRT-YOLO Pro | Professional (`4cd8b75`), synchronous (`in-flight 1`) and dual-frame (`in-flight 2`) with CUDA Graph (`EfficientMask_TRT` v1 for Segment) |
 
 The throughput run uses YOLO11n Detect and Segment, FP16, static batch 1,
 640×640, with a dummy BGR input filled with 114. Accuracy gates run on COCO128,
@@ -30,15 +30,15 @@ split (548 images, 38,759 GT boxes).
 | GPU | NVIDIA GeForce RTX 4090 (24564 MiB), SM 8.9 |
 | Clock | Locked `SM 2520 MHz` / `Mem 10501 MHz` (verified via per-round `*-gpu-{before,after}.csv`) |
 | OS | Bare-metal Linux |
-| CUDA Runtime / Driver | 12.6 / 12.8 |
+| CUDA Runtime / Driver | 12.6 / 570.86.15 |
 | TensorRT | 10.3.0 |
 | Ultralytics | 8.4.239 |
 | TensorRT-Alpha | v2.0, commit `f7e92a5` |
 | TensorRT-YOLO Community | 6.4, commit `a011c1b5` |
-| TensorRT-YOLO Pro | commit `6f143c1` |
+| TensorRT-YOLO Pro | commit `4cd8b75` (`trtyolo-export` `23f094d`) |
 
 The run was executed on bare-metal Linux in the separate TensorRT-YOLO-Pro
-project (`release-4090-20261215`). This directory retains the sanitized
+project (`20261224-chunk3-clean`). This directory retains the sanitized
 per-round logs (host path prefixes normalized to `<workspace>`), per-round GPU
 telemetry CSVs, and structured JSON summaries, without engine binaries or large
 per-frame prediction dumps.
@@ -141,25 +141,25 @@ python benchmarks/scripts/generate_visuals.py
 | Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | QPS vs baseline |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Ultralytics (TensorRT engine) | 8.4.239 | 1.506 | 0.051 | 1.451 | 1.561 | 664.0 | baseline |
-| TensorRT-Alpha | v2.0 f7e92a5 | 0.939 | 0.016 | 0.923 | 0.964 | 1064.9 | +60.4% |
-| TensorRT-YOLO Community | 6.4 a011c1b5 | 0.862 | 0.003 | 0.860 | 0.868 | 1160.4 | +74.8% |
-| TensorRT-YOLO Pro (sync) | 6f143c1 | 0.636 | <0.001 | 0.636 | 0.636 | 1572.8 | +136.9% |
-| TensorRT-YOLO Pro (dual-frame) | 6f143c1 | 0.630 | 0.001 | 0.629 | 0.631 | 1586.2 | +138.9% |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.925 | 0.029 | 0.900 | 0.959 | 1080.8 | +62.8% |
+| TensorRT-YOLO Community | 6.4 a011c1b5 | 0.855 | 0.003 | 0.851 | 0.859 | 1170.1 | +76.2% |
+| TensorRT-YOLO Pro (sync) | 4cd8b75 | 0.622 | 0.001 | 0.621 | 0.624 | 1606.5 | +141.9% |
+| TensorRT-YOLO Pro (dual-frame) | 4cd8b75 | 0.620 | 0.001 | 0.620 | 0.622 | 1612.1 | +142.8% |
 
 ### Segment (YOLO11n-seg, FP16, static batch 1, 640×640)
 
 | Scheme | Version / commit | Mean (ms) | SD (ms) | Min (ms) | Max (ms) | Mean QPS | QPS vs baseline |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Ultralytics (TensorRT engine) | 8.4.239 | 1.604 | 0.061 | 1.519 | 1.667 | 623.5 | baseline |
-| TensorRT-YOLO Community | 6.4 a011c1b5 | 2.582 | 0.062 | 2.503 | 2.640 | 387.3 | -37.9% |
-| TensorRT-YOLO Pro (sync) | 6f143c1 | 1.707 | 0.002 | 1.705 | 1.709 | 586.0 | -6.0% |
-| TensorRT-YOLO Pro (dual-frame) | 6f143c1 | 1.703 | 0.001 | 1.703 | 1.705 | 587.1 | -5.9% |
-| TensorRT-Alpha | v2.0 f7e92a5 | 1.015 | 0.109 | 0.933 | 1.200 | 984.8 | +57.9% |
+| TensorRT-YOLO Community | 6.4 a011c1b5 | 2.614 | 0.002 | 2.611 | 2.617 | 382.5 | -38.7% |
+| TensorRT-YOLO Pro (sync) | 4cd8b75 | 0.713 | 0.001 | 0.712 | 0.714 | 1402.0 | +124.8% |
+| TensorRT-YOLO Pro (dual-frame) | 4cd8b75 | 0.711 | 0.001 | 0.710 | 0.712 | 1406.9 | +125.6% |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.911 | 0.012 | 0.901 | 0.930 | 1097.8 | +76.1% |
 
 Mean latency is the arithmetic mean of the 5 round means; SD, min, and max are
 computed across those round means; `Mean QPS = 1000 / Mean (ms)`. Compared with
-Community 6.4, Pro dual-frame delivers **+36.7%** QPS on Detect and **+51.6%**
-QPS on Segment. Raw per-round records: `logs/detect/` and `logs/segment/`.
+Community 6.4, Pro dual-frame delivers **+37.8%** QPS on Detect and **+267.8%
+(3.68×)** QPS on Segment. Raw per-round records: `logs/detect/` and `logs/segment/`.
 <!-- BENCH-RESULTS:END -->
 
 See `throughput-summary.json` for full per-round numbers.
@@ -185,8 +185,8 @@ Full metrics are recorded in `accuracy-summary.json`.
 |---|---:|---:|---:|---:|
 | Ultralytics | 0.5496 | 0.4278 | 0.4784 | 0.3332 |
 | TensorRT-Alpha | 0.5500 | 0.4268 | 0.4770 | 0.3331 |
-| TensorRT-YOLO Community | 0.5437 | 0.4225 | 0.3357 | 0.1381 |
-| TensorRT-YOLO Pro (C++ / Python) | 0.5431 | 0.4191 | 0.4770 | 0.3220 |
+| TensorRT-YOLO Community | 0.5437 | 0.4225 | 0.3358 | 0.1381 |
+| TensorRT-YOLO Pro (C++ / Python) | 0.5431 | 0.4191 | 0.4785 | 0.3245 |
 
 ## Native SAHI Results (VisDrone2019-DET-val)
 
@@ -221,9 +221,9 @@ Ensemble API. Full per-round records: `ensemble-summary.json` and `logs/ensemble
 
 | Combo | Pro sync (`if=1`) Mean (ms) | Pro sync (`if=1`) QPS | Pro dual-frame (`if=2`) Mean (ms) | Pro dual-frame (`if=2`) QPS |
 |---|---:|---:|---:|---:|
-| **Detect ×2** | 0.8004 | 1249.4 | 0.6807 | **1469.0** |
-| **Detect + Segment** | 1.9596 | 510.3 | 1.8383 | **544.0** |
-| **Segment ×2** | 2.9619 | 337.6 | 2.8477 | **351.2** |
+| **Detect ×2** | 0.7910 | 1264.2 | 0.6759 | **1479.5** |
+| **Detect + Segment** | 0.9011 | 1109.8 | 0.7842 | **1275.2** |
+| **Segment ×2** | 0.9628 | 1038.6 | 0.8182 | **1222.2** |
 
 ## Python Bindings (`pybind11` vs `nanobind`)
 
@@ -234,13 +234,14 @@ Measured in isolated Conda environments (Python 3.10.22, NumPy 2.2.6, PyTorch
 
 | Dimension | Community (`pybind11`) | Pro (`nanobind`) | Comparison |
 |---|---:|---:|---|
-| Infer + Consume (Detect) | 1243.4 QPS (0.804 ms) | **1327.7 QPS (0.753 ms)** | +6.8%, zero-copy view |
-| Infer + Consume (Segment) | 378.3 QPS (2.644 ms) | **519.7 QPS (1.924 ms)** | +37.4%, zero-copy view |
-| 2-Thread Concurrency (Detect) | 1230.3 QPS (GIL held) | **2270.8 QPS (GIL released)** | **1.85×** |
-| 2-Thread Concurrency (Segment) | 377.9 QPS (GIL held) | **675.7 QPS (GIL released)** | **1.79×** |
-| GPU Zero-Copy Input (Detect) | N/A | **1846.4 QPS (0.542 ms)** | `__cuda_array_interface__` (skips H2D) |
-| GPU Zero-Copy Input (Segment) | N/A | **617.5 QPS (1.619 ms)** | `__cuda_array_interface__` (skips H2D) |
-| Ensemble (Detect + Segment, `if=2`) | N/A | **544.8 QPS (p50 1.830 ms)** | On par with C++ 544.0 QPS |
+| Infer + Consume (Detect) | 1132.3 QPS (0.883 ms) | **1353.5 QPS (0.739 ms)** | +19.5%, zero-copy view |
+| Infer + Consume (Segment) | 374.5 QPS (2.670 ms) | **1203.0 QPS (0.831 ms)** | **3.21×**, zero-copy view |
+| 2-Thread Concurrency (Detect) | 1163.1 QPS (GIL held) | **2308.8 QPS (GIL released)** | **1.99×** |
+| 2-Thread Concurrency (Segment) | 379.6 QPS (GIL held) | **2003.0 QPS (GIL released)** | **5.28×** |
+| GPU Zero-Copy Input (Detect) | N/A | **1888.2 QPS (0.530 ms)** | `__cuda_array_interface__` (skips H2D) |
+| GPU Zero-Copy Input (Segment) | N/A | **1612.8 QPS (0.620 ms)** | `__cuda_array_interface__` (skips H2D) |
+| Async `in-flight=2` (Detect / Segment) | N/A | **1601.4 / 1402.3 QPS** | **99.18% / 99.03%** retention vs C++ |
+| Ensemble (Detect + Segment, `if=2`) | N/A | **1268.1 QPS (p50 0.784 ms)** | On par with native C++ 1275.2 QPS |
 
 ## Caveats
 

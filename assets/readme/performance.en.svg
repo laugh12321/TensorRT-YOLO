@@ -29,24 +29,24 @@
   <line x1="44" y1="106" x2="1156" y2="106" stroke="#ffffff" stroke-opacity=".08"/>
 
   <text x="48" y="159" fill="#f5f5f7" font-size="15" font-weight="600">Object Detection</text>
-  <text class="mono" x="48" y="179" fill="#7e818a" font-size="12">0.8618 → 0.6304 ms</text>
-  <rect x="278" y="148" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar" x="278" y="148" width="440.4" height="11" rx="5.5" fill="url(#community)"/>
-  <text class="mono" x="1034" y="157.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">1160.4 QPS</text>
-  <rect x="278" y="171" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar d1" x="278" y="171" width="602.0" height="11" rx="5.5" fill="url(#pro)"/>
-  <text class="mono" x="1034" y="180.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">1586.2 QPS</text>
-  <text class="mono" x="1156" y="171.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+36.7%</text>
+  <text class="mono" x="48" y="179" fill="#7e818a" font-size="12">0.8546 → 0.6203 ms</text>
+  <rect x="278" y="148" width="592" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar" x="278" y="148" width="429.7" height="11" rx="5.5" fill="url(#community)"/>
+  <text class="mono" x="1024" y="157.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">1170.1 QPS</text>
+  <rect x="278" y="171" width="592" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d1" x="278" y="171" width="592.0" height="11" rx="5.5" fill="url(#pro)"/>
+  <text class="mono" x="1024" y="180.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">1612.1 QPS</text>
+  <text class="mono" x="1156" y="171.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+37.8%</text>
   <line x1="44" y1="213" x2="1156" y2="213" stroke="#ffffff" stroke-opacity=".06"/>
   <text x="48" y="255" fill="#f5f5f7" font-size="15" font-weight="600">Instance Segmentation</text>
-  <text class="mono" x="48" y="275" fill="#7e818a" font-size="12">2.5820 → 1.7034 ms</text>
-  <rect x="278" y="244" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar d2" x="278" y="244" width="397.2" height="11" rx="5.5" fill="url(#community)"/>
-  <text class="mono" x="1034" y="253.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">387.3 QPS</text>
-  <rect x="278" y="267" width="602" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
-  <rect class="bar d3" x="278" y="267" width="602.0" height="11" rx="5.5" fill="url(#pro)"/>
-  <text class="mono" x="1034" y="276.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">587.1 QPS</text>
-  <text class="mono" x="1156" y="267.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+51.6%</text>
+  <text class="mono" x="48" y="275" fill="#7e818a" font-size="12">2.6143 → 0.7108 ms</text>
+  <rect x="278" y="244" width="592" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d2" x="278" y="244" width="161.0" height="11" rx="5.5" fill="url(#community)"/>
+  <text class="mono" x="1024" y="253.5" text-anchor="end" fill="#b4b6be" font-size="12.5" font-weight="600">382.5 QPS</text>
+  <rect x="278" y="267" width="592" height="11" rx="5.5" fill="#ffffff" fill-opacity=".05"/>
+  <rect class="bar d3" x="278" y="267" width="592.0" height="11" rx="5.5" fill="url(#pro)"/>
+  <text class="mono" x="1024" y="276.5" text-anchor="end" fill="#9af0ff" font-size="13" font-weight="700">1406.9 QPS</text>
+  <text class="mono" x="1156" y="267.0" text-anchor="end" fill="#9af0ff" font-size="17" font-weight="700">+267.8%</text>
 
   <line x1="44" y1="308" x2="1156" y2="308" stroke="#ffffff" stroke-opacity=".08"/>
   <text class="mono" x="44" y="336" fill="#7e818a" font-size="11.5">Warmup 300 · 5 × 1000 frames · Mean QPS = 1000 / mean ms · benchmarks/throughput-summary.json</text>

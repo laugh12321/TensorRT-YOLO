@@ -99,14 +99,14 @@ End-to-end single-frame latency (preprocessing + inference + postprocessing, exc
 | Scheme | Version / commit | Mean latency (ms) | Mean QPS | SD (ms) | vs Baseline |
 |---|---|---:|---:|---:|---:|
 | Ultralytics (TensorRT engine) | 8.4.239 | 1.51 | 664.0 | 0.051 | Baseline |
-| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
-| **TensorRT-YOLO Community** | 6.4 a011c1b5 | **0.86** | **1160.4** | **0.003** | **+74.8%** |
-| **TensorRT-YOLO Pro** | 6f143c1 | **0.63** | **1586.2** | **0.001** | **+138.9%** |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.93 | 1080.8 | 0.029 | +62.8% |
+| **TensorRT-YOLO Community** | 6.4 a011c1b5 | **0.85** | **1170.1** | **0.003** | **+76.2%** |
+| **TensorRT-YOLO Pro** | 4cd8b75 | **0.62** | **1612.1** | **0.001** | **+142.8%** |
 
 </div>
 
 - **Protocol**: 3000-frame GPU pre-heat + 300 warmup frames per process, 5 rounds × 1000 frames per scheme (fresh process per round, 10 s cool-down); `Mean QPS = 1000 / mean_ms`.
-- **Traceability**: [`benchmarks/throughput-summary.json`](benchmarks/throughput-summary.json) (Segment throughput, COCO128 accuracy gates, VisDrone SAHI, Ensemble, and Python binding benchmarks are archived in [`benchmarks/`](benchmarks/README.md)).
+- **Traceability**: [`benchmarks/throughput-summary.json`](benchmarks/throughput-summary.json) (Segment throughput, COCO128 / COCO128-seg accuracy gates, VisDrone SAHI, Ensemble, and Python binding benchmarks are archived in [`benchmarks/`](benchmarks/README.md)).
 
 </details>
 <!-- BENCHMARK:END -->
@@ -238,10 +238,10 @@ Community Edition is free and open source for standard synchronous inference. **
 | Capability | Community | Professional |
 |---|---|---|
 | **Execution model** | Synchronous `predict()` | Async pipelined `submit` / `dequeue` + automatic CUDA Graph |
-| **Throughput** | Detect `1160.4 QPS` · Segment `387.3 QPS` | Detect **`1586.2 QPS` (+36.7%)** · Segment **`587.1 QPS` (+51.6%)** |
-| **Multi-model Ensemble** | — | Single load, shared preprocessing (`Detect ×2` up to **`1469.0 QPS`**) |
+| **Throughput** | Detect `1170.1 QPS` · Segment `382.5 QPS` | Detect **`1612.1 QPS` (+37.8%)** · Segment **`1406.9 QPS` (+267.8% / 3.68×)** |
+| **Multi-model Ensemble** | — | Single load, shared preprocessing (`Detect ×2` up to **`1479.5 QPS`**, `Detect + Segment` **`1275.2 QPS`**) |
 | **Native GPU SAHI** | — | Single-upload GPU slicing &amp; merge (**`10.38× – 18.50×`** faster) |
-| **Python bindings** | `pybind11` (host copy, GIL held) | `nanobind` zero-copy views, GPU input **`1846.4 QPS`**, 2-thread **`1.85×`** |
+| **Python bindings** | `pybind11` (host copy, GIL held) | `nanobind` zero-copy views, GPU input **`1888.2 / 1612.8 QPS`**, 2-thread **`1.99× / 5.28×`** |
 | **DeepStream plugin** | — | Native `gst-trtyolo` (`NvBufSurface`, PGIE / SGIE / Ensemble / SAHI) |
 | **Sessions &amp; plugins** | `clone()` instances, per-task plugins | Lightweight sessions on one model, unified plugin across 4 tasks |
 | **ABI &amp; TensorRT** | Single source build · TensorRT ≥ 8.6.1 | Stable C11/C++17 ABI zero-recompile swap · TensorRT ≥ 10 |

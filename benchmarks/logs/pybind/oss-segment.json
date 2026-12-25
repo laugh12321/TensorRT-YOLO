@@ -1,0 +1,70 @@
+{
+  "scheme": "oss-py",
+  "backend": "trtyolo-pybind11",
+  "task": "segment",
+  "members": [
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/oss/yolo11n-seg-static-fp16.engine",
+      "task": "segment"
+    }
+  ],
+  "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/oss/yolo11n-seg-static-fp16.engine",
+  "engine_sha256": "f17410d857a5043c487d86a869c4e31ac26bdfe61873a3ddabd464f683ae14a2",
+  "plugin": "",
+  "plugin_sha256": "",
+  "module_file": "<conda>/yolo_train/anaconda3/envs/trtyolo-oss/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_file": "<conda>/yolo_train/anaconda3/envs/trtyolo-oss/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_sha256": "67de0c18c518d2d4fba79e264babac0c2ca0a4b6d22d702e607bcc16665e9cee",
+  "inputs": "dummy 640x640",
+  "inputs_sha256": "bae875806132f594ec536b979ab2bfd4198775eb679c4f32cbcda417c97925ca",
+  "warmup": 300,
+  "iterations": 1000,
+  "in_flight": 1,
+  "sync_each": false,
+  "mean_ms": 2.670293324976228,
+  "qps": 374.49069383001296,
+  "dimensions": {
+    "infer_only": {
+      "count": 1000,
+      "mean_ms": 2.6134657899383456,
+      "sd_ms": 0.02271975069812969,
+      "min_ms": 2.597335958853364,
+      "max_ms": 3.117589047178626,
+      "p50_ms": 2.6090899482369423,
+      "p95_ms": 2.6334349531680346,
+      "p99_ms": 2.6485829148441553,
+      "qps": 382.6336674656036,
+      "wall_ms": 2613.4657899383456
+    },
+    "infer_and_consume": {
+      "count": 1000,
+      "mean_ms": 2.670293324976228,
+      "sd_ms": 0.09996959913942824,
+      "min_ms": 2.6424890384078026,
+      "max_ms": 5.028021987527609,
+      "p50_ms": 2.662045997567475,
+      "p95_ms": 2.688260981813073,
+      "p99_ms": 2.7055219979956746,
+      "qps": 374.49069383001296,
+      "wall_ms": 2670.293324976228
+    },
+    "threads_2": {
+      "threads": 2,
+      "total_frames": 1000,
+      "wall_ms": 2634.487781091593,
+      "aggregate_qps": 379.5804281869368,
+      "gil_released": false
+    },
+    "cuda_zero_copy_input": {
+      "status": "N/A",
+      "reason": "OSS Python binding does not expose CUDA device array input"
+    }
+  },
+  "cpp_overhead": null,
+  "environment": {
+    "os": "linux",
+    "platform": "Linux-5.4.302-1.el8.elrepo.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.22",
+    "numpy": "2.2.6"
+  }
+}

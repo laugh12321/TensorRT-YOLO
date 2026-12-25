@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" role="img" aria-labelledby="title desc">
   <title id="title">TensorRT-YOLO: Easier &amp; Faster YOLO Deployment Toolkit for NVIDIA</title>
-  <desc id="desc">Flagship overview with four key benchmark metrics: +74.8% Community QPS, +138.9% Pro QPS, 0.63 ms end-to-end latency, and 18.50x Native GPU SAHI speedup.</desc>
+  <desc id="desc">Flagship overview with four key benchmark metrics: +76.2% Community Detect QPS, +142.8% Pro Detect QPS (1612.1 QPS, 0.62 ms), +125.6% Pro Segment QPS (1406.9 vs Ultralytics 623.5), and 18.50x Native GPU SAHI speedup.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#070a10"/>
@@ -73,19 +73,19 @@
   <line x1="900" y1="322" x2="900" y2="455" stroke="#ffffff" stroke-opacity=".08"/>
 
   <!-- Metric 1 -->
-  <text x="36" y="376" fill="#3dd3ff" font-size="34" font-weight="700" letter-spacing="-1.0">+74.8%</text>
-  <text x="36" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">Community QPS</text>
-  <text class="mono" x="36" y="426" fill="#7e818a" font-size="12">1160.4 vs Ultralytics 664.0</text>
+  <text x="36" y="376" fill="#3dd3ff" font-size="34" font-weight="700" letter-spacing="-1.0">+76.2%</text>
+  <text x="36" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">Community Detect QPS</text>
+  <text class="mono" x="36" y="426" fill="#7e818a" font-size="12">1170.1 vs Ultralytics 664.0</text>
 
   <!-- Metric 2 -->
-  <text x="336" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+138.9%</text>
-  <text x="336" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">Pro QPS</text>
-  <text class="mono" x="336" y="426" fill="#7e818a" font-size="12">1586.2 QPS wall-clock</text>
+  <text x="336" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+142.8%</text>
+  <text x="336" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">Pro Detect QPS</text>
+  <text class="mono" x="336" y="426" fill="#7e818a" font-size="12">1612.1 QPS · 0.62 ms wall-clock</text>
 
   <!-- Metric 3 -->
-  <text x="636" y="376" fill="#ffffff" font-size="34" font-weight="700" letter-spacing="-1.0">0.63 ms</text>
-  <text x="636" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">End-to-end latency</text>
-  <text class="mono" x="636" y="426" fill="#7e818a" font-size="12">Pre + TRT Engine + Post</text>
+  <text x="636" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">+125.6%</text>
+  <text x="636" y="405" fill="#d4d6de" font-size="13.5" font-weight="600">Pro Segment QPS</text>
+  <text class="mono" x="636" y="426" fill="#7e818a" font-size="12">1406.9 vs Ultralytics 623.5</text>
 
   <!-- Metric 4 -->
   <text x="936" y="376" fill="#9af0ff" font-size="34" font-weight="700" letter-spacing="-1.0">18.50×</text>

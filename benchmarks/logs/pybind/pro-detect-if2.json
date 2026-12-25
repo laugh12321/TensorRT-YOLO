@@ -1,0 +1,64 @@
+{
+  "scheme": "pro-py",
+  "backend": "trtyolo-nanobind",
+  "task": "detect",
+  "members": [
+    {
+      "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+      "task": "detect"
+    }
+  ],
+  "engine": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/yolo11n-static-fp16.engine",
+  "engine_sha256": "f5d79ea9ed6e55e4666e43d1106a0cf271bb71a7baf289852a6b41791ea2dd54",
+  "plugin": "<workspace>/TensorRT-YOLO-Pro-candidate/.cache/export/engine/linux/pro/libcustom_plugins.so",
+  "plugin_sha256": "2d9d030ec6e36fbc46fd0e64f82e75c41cb31d33c66c5614ccfb7236570eb88d",
+  "module_file": "<conda>/yolo_train/anaconda3/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_file": "<conda>/yolo_train/anaconda3/envs/trtyolo/lib/python3.10/site-packages/trtyolo/__init__.py",
+  "binding_sha256": "68bcd1ee12ac9798746216449ba6a598e7ebc317945c7f05040983ace667ccdb",
+  "inputs": "dummy 640x640",
+  "inputs_sha256": "bae875806132f594ec536b979ab2bfd4198775eb679c4f32cbcda417c97925ca",
+  "warmup": 300,
+  "iterations": 1000,
+  "in_flight": 2,
+  "sync_each": false,
+  "mean_ms": 0.624448565999046,
+  "qps": 1601.4129176517763,
+  "dimensions": {
+    "infer_and_consume": {
+      "count": 1000,
+      "mean_ms": 0.624448565999046,
+      "sd_ms": 0.04690347746786192,
+      "min_ms": 0.36999594885855913,
+      "max_ms": 1.9323780434206128,
+      "p50_ms": 0.6232239538803697,
+      "p95_ms": 0.6311429897323251,
+      "p99_ms": 0.6362820276990533,
+      "qps": 1601.4129176517763,
+      "wall_ms": 624.448565999046,
+      "in_flight": 2
+    }
+  },
+  "cpp_overhead": {
+    "cpp_json": "<workspace>/TensorRT-YOLO-Pro-candidate/benchmark/out/20261224-chunk3-clean/pro-ab/cand_det_if2_r1.json",
+    "cpp_mean_ms": 0.619309491,
+    "cpp_qps": 1614.70156,
+    "primary_dimension": "infer_and_consume",
+    "py_qps_retention_pct": 99.17702176814497,
+    "binding_overhead_ms": 0.005139074999045978,
+    "infer_and_consume": {
+      "py_qps_retention_pct": 99.17702176814497,
+      "binding_overhead_ms": 0.005139074999045978
+    }
+  },
+  "environment": {
+    "os": "linux",
+    "platform": "Linux-5.4.302-1.el8.elrepo.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "ultralytics": "8.4.239"
+  }
+}

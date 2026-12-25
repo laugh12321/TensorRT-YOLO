@@ -99,14 +99,14 @@
 | 方案 | 版本 / commit | 平均延迟 (ms) | 平均 QPS | 标准差 (ms) | 相对基线 |
 |---|---|---:|---:|---:|---:|
 | Ultralytics（TensorRT engine） | 8.4.239 | 1.51 | 664.0 | 0.051 | 基线 |
-| TensorRT-Alpha | v2.0 f7e92a5 | 0.94 | 1064.9 | 0.016 | +60.4% |
-| **TensorRT-YOLO 社区版** | 6.4 a011c1b5 | **0.86** | **1160.4** | **0.003** | **+74.8%** |
-| **TensorRT-YOLO 专业版** | 6f143c1 | **0.63** | **1586.2** | **0.001** | **+138.9%** |
+| TensorRT-Alpha | v2.0 f7e92a5 | 0.93 | 1080.8 | 0.029 | +62.8% |
+| **TensorRT-YOLO 社区版** | 6.4 a011c1b5 | **0.85** | **1170.1** | **0.003** | **+76.2%** |
+| **TensorRT-YOLO 专业版** | 4cd8b75 | **0.62** | **1612.1** | **0.001** | **+142.8%** |
 
 </div>
 
 - **测量协议**：3000 帧 GPU 预热 + 每进程预热 300 帧，每方案 5 轮 × 1000 帧（独立进程，轮间休眠 10 s）；`平均 QPS = 1000 / 平均延迟`。
-- **数据溯源**：[`benchmarks/throughput-summary.json`](benchmarks/throughput-summary.json)（Segment 吞吐、COCO128 精度门禁、VisDrone SAHI、Ensemble 与 Python 绑定实测均归档于 [`benchmarks/`](benchmarks/README.cn.md)）。
+- **数据溯源**：[`benchmarks/throughput-summary.json`](benchmarks/throughput-summary.json)（Segment 吞吐、COCO128 / COCO128-seg 精度门禁、VisDrone SAHI、Ensemble 与 Python 绑定实测均归档于 [`benchmarks/`](benchmarks/README.cn.md)）。
 
 </details>
 <!-- BENCHMARK:END -->
@@ -238,10 +238,10 @@ Pose / Segment / OBB 构建 engine 时需要 `custom_plugins`，完整命令见[
 | 能力维度 | 社区版 | 专业版 |
 |---|---|---|
 | **执行模型** | 同步 `predict()` | 异步流水线 `submit` / `dequeue` + 自动稳态 CUDA Graph |
-| **单卡吞吐** | Detect `1160.4 QPS` · Segment `387.3 QPS` | Detect **`1586.2 QPS`（+36.7%）** · Segment **`587.1 QPS`（+51.6%）** |
-| **多模型 Ensemble** | — | 单次加载共享前处理，`Detect ×2` 达 **`1469.0 QPS`** |
+| **单卡吞吐** | Detect `1170.1 QPS` · Segment `382.5 QPS` | Detect **`1612.1 QPS`（+37.8%）** · Segment **`1406.9 QPS`（+267.8% / 3.68×）** |
+| **多模型 Ensemble** | — | 单次加载共享前处理，`Detect ×2` 达 **`1479.5 QPS`**，`Detect + Segment` 达 **`1275.2 QPS`** |
 | **原生 GPU SAHI** | — | 单次上传 GPU 切片与合并，**`10.38× – 18.50×`** 提速 |
-| **Python 绑定** | `pybind11`（主机拷贝、持有 GIL） | `nanobind` 零拷贝视图、显存直入 **`1846.4 QPS`**、2 线程 **`1.85×`** |
+| **Python 绑定** | `pybind11`（主机拷贝、持有 GIL） | `nanobind` 零拷贝视图、显存直入 **`1888.2 / 1612.8 QPS`**、2 线程 **`1.99× / 5.28×`** |
 | **DeepStream 插件** | — | 原生 `gst-trtyolo`（`NvBufSurface`，PGIE / SGIE / Ensemble / SAHI） |
 | **多会话与插件** | `clone()` 复制实例，按任务拆插件 | 同模型开轻量会话，一套插件覆盖四任务 |
 | **ABI 与 TensorRT** | 单一源码构建 · TensorRT ≥ 8.6.1 | 稳定 C11/C++17 ABI 免重编切换 · TensorRT ≥ 10 |
