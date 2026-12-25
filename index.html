@@ -67,24 +67,24 @@
 
         <div class="evidence-strip" data-reveal style="--reveal-delay: 170ms">
           <a class="evidence-item is-oss" href="#benchmark">
-            <div class="evidence-num" data-count="74.8" data-prefix="+" data-suffix="%">+74.8%</div>
+            <div class="evidence-num" data-count="76.2" data-prefix="+" data-suffix="%">+76.2%</div>
             <div class="evidence-label">
-              <span class="zh"><strong>社区版吞吐</strong> · <span class="nw">1160.4 vs</span> <span class="nw">Ultralytics 664.0</span></span>
-              <span class="en"><strong>Community QPS</strong> · <span class="nw">1160.4 vs</span> <span class="nw">Ultralytics 664.0</span></span>
+              <span class="zh"><strong>社区版 Detect 吞吐</strong> · <span class="nw">1170.1 vs</span> <span class="nw">Ultralytics 664.0</span></span>
+              <span class="en"><strong>Community Detect QPS</strong> · <span class="nw">1170.1 vs</span> <span class="nw">Ultralytics 664.0</span></span>
             </div>
           </a>
           <a class="evidence-item is-pro" href="pro/#throughput">
-            <div class="evidence-num" data-count="138.9" data-prefix="+" data-suffix="%">+138.9%</div>
+            <div class="evidence-num" data-count="142.8" data-prefix="+" data-suffix="%">+142.8%</div>
             <div class="evidence-label">
-              <span class="zh"><strong>专业版吞吐</strong> · <span class="nw">1586.2 QPS</span> 墙钟实测</span>
-              <span class="en"><strong>Pro QPS</strong> · 1586.2 <span class="nw">wall-clock</span></span>
+              <span class="zh"><strong>专业版 Detect 吞吐</strong> · <span class="nw">1612.1 QPS · 0.62 ms</span> 墙钟实测</span>
+              <span class="en"><strong>Pro Detect QPS</strong> · 1612.1 QPS · 0.62 ms <span class="nw">wall-clock</span></span>
             </div>
           </a>
-          <a class="evidence-item" href="pro/#throughput">
-            <div class="evidence-num" data-count="0.63" data-suffix=" ms">0.63 ms</div>
+          <a class="evidence-item is-pro" href="pro/#throughput">
+            <div class="evidence-num" data-count="125.6" data-prefix="+" data-suffix="%">+125.6%</div>
             <div class="evidence-label">
-              <span class="zh"><strong>单帧端到端延迟</strong> · <span class="nw">预处理 + 推理 + 后处理</span></span>
-              <span class="en"><strong>End-to-end latency</strong> · <span class="nw">Pre + Infer + Post</span></span>
+              <span class="zh"><strong>专业版 Segment 吞吐</strong> · <span class="nw">1406.9 vs</span> <span class="nw">Ultralytics 623.5</span></span>
+              <span class="en"><strong>Pro Segment QPS</strong> · <span class="nw">1406.9 vs</span> <span class="nw">Ultralytics 623.5</span></span>
             </div>
           </a>
           <a class="evidence-item is-pro" href="pro/#sahi">
@@ -133,7 +133,7 @@
                 <strong>Ultralytics (TRT engine)</strong>
                 <span>v8.4.239 · 1.51 ms · SD 0.051 ms</span>
               </div>
-              <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 41.86%"></div></div>
+              <div class="bar-track"><div class="bar-fill is-base" style="--bar-w: 41.19%"></div></div>
               <div class="bar-readout">664.0 QPS</div>
               <div class="bar-delta"><span class="zh">基线</span><span class="en">Baseline</span></div>
             </div>
@@ -141,31 +141,31 @@
             <div class="bar-row">
               <div class="bar-label">
                 <strong>TensorRT-Alpha</strong>
-                <span>v2.0 f7e92a5 · 0.94 ms · SD 0.016 ms</span>
+                <span>v2.0 f7e92a5 · 0.93 ms · SD 0.029 ms</span>
               </div>
-              <div class="bar-track"><div class="bar-fill is-alpha" style="--bar-w: 67.14%"></div></div>
-              <div class="bar-readout">1064.9 QPS</div>
-              <div class="bar-delta is-alpha">+60.4%</div>
+              <div class="bar-track"><div class="bar-fill is-alpha" style="--bar-w: 67.04%"></div></div>
+              <div class="bar-readout">1080.8 QPS</div>
+              <div class="bar-delta is-alpha">+62.8%</div>
             </div>
 
             <div class="bar-row">
               <div class="bar-label">
                 <strong><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></strong>
-                <span>6.4 a011c1b5 · 0.86 ms · SD 0.003 ms</span>
+                <span>6.4 a011c1b5 · 0.85 ms · SD 0.003 ms</span>
               </div>
-              <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 73.16%"></div></div>
-              <div class="bar-readout">1160.4 QPS</div>
-              <div class="bar-delta is-oss">+74.8%</div>
+              <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 72.58%"></div></div>
+              <div class="bar-readout">1170.1 QPS</div>
+              <div class="bar-delta is-oss">+76.2%</div>
             </div>
 
             <div class="bar-row is-pro-row">
               <div class="bar-label">
                 <strong><span class="zh">TensorRT-YOLO 专业版</span><span class="en">TensorRT-YOLO Pro</span></strong>
-                <span>6f143c1 · 0.63 ms · SD 0.001 ms</span>
+                <span>4cd8b75 · 0.62 ms · SD 0.001 ms</span>
               </div>
               <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
-              <div class="bar-readout">1586.2 QPS</div>
-              <div class="bar-delta is-pro">+138.9%</div>
+              <div class="bar-readout">1612.1 QPS</div>
+              <div class="bar-delta is-pro">+142.8%</div>
             </div>
           </div>
 
@@ -207,26 +207,26 @@
                   <tr>
                     <td>TensorRT-Alpha</td>
                     <td>v2.0 f7e92a5</td>
-                    <td>0.94</td>
-                    <td>1064.9</td>
-                    <td>0.016</td>
-                    <td>+60.4%</td>
+                    <td>0.93</td>
+                    <td>1080.8</td>
+                    <td>0.029</td>
+                    <td>+62.8%</td>
                   </tr>
                   <tr>
                     <td><span class="zh">TensorRT-YOLO 社区版</span><span class="en">TensorRT-YOLO Community</span></td>
                     <td>6.4 a011c1b5</td>
-                    <td>0.86</td>
-                    <td>1160.4</td>
+                    <td>0.85</td>
+                    <td>1170.1</td>
                     <td>0.003</td>
-                    <td class="accent-cyan">+74.8%</td>
+                    <td class="accent-cyan">+76.2%</td>
                   </tr>
                   <tr>
                     <td><span class="zh">TensorRT-YOLO 专业版</span><span class="en">TensorRT-YOLO Pro</span></td>
-                    <td>6f143c1</td>
-                    <td>0.63</td>
-                    <td>1586.2</td>
+                    <td>4cd8b75</td>
+                    <td>0.62</td>
+                    <td>1612.1</td>
                     <td>0.001</td>
-                    <td class="pro-text">+138.9%</td>
+                    <td class="pro-text">+142.8%</td>
                   </tr>
                 </tbody>
               </table>
@@ -543,12 +543,12 @@ trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plug
 
         <div class="hairline-grid cols-3 has-pro-top" data-reveal>
           <a class="pro-stat-cell" href="pro/#throughput">
-            <div class="pro-stat-num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
-            <div class="pro-stat-label"><span class="zh">Detect 吞吐 · 1160.4 → <strong class="nw">1586.2 QPS</strong></span><span class="en">Detect QPS · 1160.4 → <strong class="nw">1586.2 QPS</strong></span></div>
+            <div class="pro-stat-num" data-count="37.8" data-prefix="+" data-suffix="%">+37.8%</div>
+            <div class="pro-stat-label"><span class="zh">Detect 吞吐 · 1170.1 → <strong class="nw">1612.1 QPS</strong></span><span class="en">Detect QPS · 1170.1 → <strong class="nw">1612.1 QPS</strong></span></div>
           </a>
           <a class="pro-stat-cell" href="pro/#throughput">
-            <div class="pro-stat-num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
-            <div class="pro-stat-label"><span class="zh">Segment 吞吐 · 387.3 → <strong class="nw">587.1 QPS</strong></span><span class="en">Segment QPS · 387.3 → <strong class="nw">587.1 QPS</strong></span></div>
+            <div class="pro-stat-num" data-count="267.8" data-prefix="+" data-suffix="%">+267.8%</div>
+            <div class="pro-stat-label"><span class="zh">Segment 吞吐 · 382.5 → <strong class="nw">1406.9 QPS</strong></span><span class="en">Segment QPS · 382.5 → <strong class="nw">1406.9 QPS</strong></span></div>
           </a>
           <a class="pro-stat-cell" href="pro/#sahi">
             <div class="pro-stat-num" data-count="18.50" data-suffix="×">18.50×</div>
@@ -560,7 +560,7 @@ trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plug
           <article class="hairline-cell">
             <span class="bento-kicker">01 / RUNTIME &amp; PIPELINE</span>
             <h3><span class="zh">重写运行时 + 稳态 <span class="nw">CUDA Graph</span> 与异步流水线</span><span class="en">Rebuilt Runtime, Auto <span class="nw">CUDA Graph</span> &amp; Async Pipeline</span></h3>
-            <p><span class="zh">支持 <code>submit</code> / <code>dequeue</code> 流水线与稳态 <span class="nw">CUDA Graph</span>，单帧 Detect 压至 <strong>0.6304 ms</strong>（<strong class="nw">1586.2 QPS</strong>），同一 <code>Executor</code> 可开多轻量会话<span class="nw">共享 Engine</span>。</span><span class="en">Supports <code>submit</code> / <code>dequeue</code> pipelining and steady-state <span class="nw">CUDA Graph</span>, driving Detect to <strong>0.6304 ms</strong> (<strong class="nw">1586.2 QPS</strong>) with <span class="nw">shared-engine</span> sessions.</span></p>
+            <p><span class="zh">支持 <code>submit</code> / <code>dequeue</code> 流水线与稳态 <span class="nw">CUDA Graph</span>，单帧 Detect 压至 <strong>0.6203 ms</strong>（<strong class="nw">1612.1 QPS</strong>），同一 <code>Executor</code> 可开多轻量会话<span class="nw">共享 Engine</span>。</span><span class="en">Supports <code>submit</code> / <code>dequeue</code> pipelining and steady-state <span class="nw">CUDA Graph</span>, driving Detect to <strong>0.6203 ms</strong> (<strong class="nw">1612.1 QPS</strong>) with <span class="nw">shared-engine</span> sessions.</span></p>
           </article>
           <article class="hairline-cell">
             <span class="bento-kicker">02 / NATIVE GPU SAHI</span>
@@ -570,12 +570,12 @@ trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plug
           <article class="hairline-cell">
             <span class="bento-kicker">03 / ENSEMBLE &amp; DEEPSTREAM</span>
             <h3><span class="zh">多模型 Ensemble + 原生 <code>gst-trtyolo</code></span><span class="en">Multi-Model Ensemble &amp; DeepStream</span></h3>
-            <p><span class="zh">一次提交多模型共享前处理，<code>Detect×2</code> 达 <strong>1468.7 QPS</strong>；内置 DeepStream <span class="nw">元件</span>，零拷贝对接 <code>NvBufSurface</code>（PGIE/SGIE/SAHI）。</span><span class="en">Drives multiple models with shared preprocessing (<strong>1468.7 QPS</strong> on Detect×2). Built-in <code>gst-trtyolo</code> integrates zero-copy with <code>NvBufSurface</code> (PGIE/SGIE/SAHI).</span></p>
+            <p><span class="zh">一次提交多模型共享前处理，<code>Detect×2</code> 达 <strong>1479.5 QPS</strong>；内置 DeepStream <span class="nw">元件</span>，零拷贝对接 <code>NvBufSurface</code>（PGIE/SGIE/SAHI）。</span><span class="en">Drives multiple models with shared preprocessing (<strong>1479.5 QPS</strong> on Detect×2). Built-in <code>gst-trtyolo</code> integrates zero-copy with <code>NvBufSurface</code> (PGIE/SGIE/SAHI).</span></p>
           </article>
           <article class="hairline-cell">
             <span class="bento-kicker">04 / NANOBIND &amp; C ABI</span>
             <h3><span class="zh">nanobind 零拷贝并发 &amp; 离线商用 C ABI</span><span class="en">nanobind Zero-Copy &amp; Stable C ABI</span></h3>
-            <p><span class="zh">支持 <code>__cuda_array_interface__</code> 显存直入（<strong class="nw">1846.4 QPS</strong>）与释放 GIL 2 线程 <strong>1.85×</strong> 并发；稳定 C11/C++17 ABI，开发库与离线部署库仅<span class="nw">换库免重编</span>。</span><span class="en">Supports <code>__cuda_array_interface__</code> GPU input (<strong class="nw">1846.4 QPS</strong>) and <span class="nw">GIL-free</span> <strong>1.85×</strong> <span class="nw">2-thread</span> scaling. Stable C ABI swaps dev/deploy libs without recompiling.</span></p>
+            <p><span class="zh">支持 <code>__cuda_array_interface__</code> 显存直入（<strong class="nw">1888.2 QPS</strong>）与释放 GIL 2 线程 <strong>1.99×</strong> 并发；稳定 C11/C++17 ABI，开发库与离线部署库仅<span class="nw">换库免重编</span>。</span><span class="en">Supports <code>__cuda_array_interface__</code> GPU input (<strong class="nw">1888.2 QPS</strong>) and <span class="nw">GIL-free</span> <strong>1.99×</strong> <span class="nw">2-thread</span> scaling. Stable C ABI swaps dev/deploy libs without recompiling.</span></p>
           </article>
         </div>
 
@@ -610,7 +610,7 @@ trtexec --onnx=models/yolo11n-trtyolo.onnx --saveEngine=models/yolo11n-with-plug
               <span class="en">Built for commercial deployment and extreme throughput. Now available with dev &amp; permanent offline node licenses.</span>
             </p>
             <ul class="edition-list">
-              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">Detect +36.7% / Segment +51.6%（TensorRT ≥ 10）</span><span class="en">Detect +36.7% / Segment +51.6% (TensorRT ≥ 10)</span></span></li>
+              <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">Detect +37.8% / Segment +267.8%（TensorRT ≥ 10）</span><span class="en">Detect +37.8% / Segment +267.8% (TensorRT ≥ 10)</span></span></li>
               <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">原生 GPU SAHI（10.38×–18.50×）+ <span class="nw">多模型</span> Ensemble + DeepStream</span><span class="en">Native GPU SAHI (10.38×–18.50×) + Ensemble + DeepStream</span></span></li>
               <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons.svg#check"></use></svg><span><span class="zh">不受 GPL 限制 · 离线许可交付 · 稳定 C ABI 免重编切换</span><span class="en">Non-GPL commercial license · offline delivery · zero-recompile C ABI</span></span></li>
             </ul>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var saved=localStorage.getItem("trtyolo-lang");var lang=saved==="en"||saved==="zh"?saved:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.lang=lang==="en"?"en":"zh-CN";}catch(e){}})();</script>
   <title data-zh="专业版 · TensorRT-YOLO" data-en="Pro · TensorRT-YOLO">Pro · TensorRT-YOLO</title>
-  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +36.7%，Segment +51.6%，原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。现已正式发售。" data-en="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available." content="TensorRT-YOLO Pro delivers +36.7% Detect throughput, +51.6% Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available.">
+  <meta name="description" data-zh="TensorRT-YOLO 专业版相对社区版 Detect 吞吐 +37.8%，Segment +267.8%（3.68×），原生 GPU 零拷贝 SAHI 同 b=1 较官方 sahi 提速 10.38×（动态微批次达 16.57×，C++ 达 18.50×），支持双帧流水线、多模型 Ensemble 与 DeepStream 插件。现已正式发售。" data-en="TensorRT-YOLO Pro delivers +37.8% Detect throughput, +267.8% (3.68×) Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available." content="TensorRT-YOLO Pro delivers +37.8% Detect throughput, +267.8% (3.68×) Segment throughput, and 10.38× faster native GPU zero-copy SAHI at same b=1 (up to 16.57× with micro-batching, 18.50× in C++) vs official sahi, with dual-frame pipeline, multi-model Ensemble, and DeepStream plugin. Now available.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
@@ -56,17 +56,17 @@
   <main class="wrap page">
     <div class="hairline-grid cols-3 has-pro-top" data-reveal>
       <article class="pro-stat-cell">
-        <div class="pro-stat-num" data-count="36.7" data-prefix="+" data-suffix="%">+36.7%</div>
+        <div class="pro-stat-num" data-count="37.8" data-prefix="+" data-suffix="%">+37.8%</div>
         <div class="pro-stat-label">
-          <span class="zh">Detect 吞吐 · 1160.4 → <strong>1586.2 QPS</strong></span>
-          <span class="en">Detect QPS · 1160.4 → <strong>1586.2 QPS</strong></span>
+          <span class="zh">Detect 吞吐 · 1170.1 → <strong>1612.1 QPS</strong></span>
+          <span class="en">Detect QPS · 1170.1 → <strong>1612.1 QPS</strong></span>
         </div>
       </article>
       <article class="pro-stat-cell">
-        <div class="pro-stat-num" data-count="51.6" data-prefix="+" data-suffix="%">+51.6%</div>
+        <div class="pro-stat-num" data-count="267.8" data-prefix="+" data-suffix="%">+267.8%</div>
         <div class="pro-stat-label">
-          <span class="zh">Segment 吞吐 · 387.3 → <strong>587.1 QPS</strong></span>
-          <span class="en">Segment QPS · 387.3 → <strong>587.1 QPS</strong></span>
+          <span class="zh">Segment 吞吐 · 382.5 → <strong>1406.9 QPS</strong></span>
+          <span class="en">Segment QPS · 382.5 → <strong>1406.9 QPS</strong></span>
         </div>
       </article>
       <article class="pro-stat-cell">
@@ -96,8 +96,8 @@
       <span class="kicker is-pro">01 / THROUGHPUT</span>
       <h2 class="title-platinum"><span class="zh">同卡极致吞吐与双帧流水线</span><span class="en">Same-GPU Throughput &amp; Dual-Frame Pipeline</span></h2>
       <p class="pro-pillar-lead">
-        <span class="zh">社区版为同步串行 <code>predict()</code>；专业版重写运行时并引入<strong>可配置双帧流水线</strong>与稳态 CUDA Graph，单帧 Detect 压至 <strong>0.6304 ms（+36.7%）</strong>，Segment 较社区版提升 <strong>+51.6%</strong>。</span>
-        <span class="en">Community runs synchronous <code>predict()</code>; Pro rewrites the runtime with a <strong>configurable dual-frame pipeline</strong> and steady-state CUDA Graph, driving Detect to <strong>0.6304 ms (+36.7%)</strong> and lifting Segment by <strong>+51.6%</strong>.</span>
+        <span class="zh">社区版为同步串行 <code>predict()</code>；专业版重写运行时并引入<strong>可配置双帧流水线</strong>、稳态 CUDA Graph 与 <code>EfficientMask_TRT</code> 融合插件，单帧 Detect 压至 <strong>0.6203 ms（+37.8%）</strong>，Segment 较社区版提升 <strong>+267.8%（3.68×）</strong>。</span>
+        <span class="en">Community runs synchronous <code>predict()</code>; Pro rewrites the runtime with a <strong>configurable dual-frame pipeline</strong>, steady-state CUDA Graph, and fused <code>EfficientMask_TRT</code> plugin, driving Detect to <strong>0.6203 ms (+37.8%)</strong> and lifting Segment by <strong>+267.8% (3.68×)</strong>.</span>
       </p>
 
       <div class="chart-surface is-pro-surface" data-bar-chart style="margin-bottom: 20px;">
@@ -116,37 +116,37 @@
           <div class="pair-group">
             <div class="bar-label">
               <strong><span class="zh">目标检测 Detect</span><span class="en">Object Detection</span></strong>
-              <span>0.8618 → 0.6304 ms</span>
+              <span>0.8546 → 0.6203 ms</span>
             </div>
             <div class="pair-tracks">
               <div class="pair-line">
-                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 73.16%"></div></div>
-                <div class="bar-readout">1160.4 QPS</div>
+                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 72.58%"></div></div>
+                <div class="bar-readout">1170.1 QPS</div>
               </div>
               <div class="pair-line is-pro-line">
                 <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
-                <div class="bar-readout">1586.2 QPS</div>
+                <div class="bar-readout">1612.1 QPS</div>
               </div>
             </div>
-            <div class="bar-delta is-pro">+36.7%</div>
+            <div class="bar-delta is-pro">+37.8%</div>
           </div>
 
           <div class="pair-group is-overall">
             <div class="bar-label">
               <strong><span class="zh">实例分割 Segment</span><span class="en">Instance Segmentation</span></strong>
-              <span>2.5820 → 1.7034 ms</span>
+              <span>2.6143 → 0.7108 ms</span>
             </div>
             <div class="pair-tracks">
               <div class="pair-line">
-                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 65.97%"></div></div>
-                <div class="bar-readout">387.3 QPS</div>
+                <div class="bar-track"><div class="bar-fill is-oss" style="--bar-w: 27.19%"></div></div>
+                <div class="bar-readout">382.5 QPS</div>
               </div>
               <div class="pair-line is-pro-line">
                 <div class="bar-track"><div class="bar-fill is-pro" style="--bar-w: 100%"></div></div>
-                <div class="bar-readout">587.1 QPS</div>
+                <div class="bar-readout">1406.9 QPS</div>
               </div>
             </div>
-            <div class="bar-delta is-pro">+51.6%</div>
+            <div class="bar-delta is-pro">+267.8%</div>
           </div>
         </div>
 
@@ -169,17 +169,17 @@
           <tbody>
             <tr>
               <td><strong>Detect</strong></td>
-              <td>1160.4 QPS (0.8618 ms)</td>
-              <td><strong class="accent-blue">1572.8 QPS (0.6358 ms)</strong></td>
-              <td><strong class="pro-text">1586.2 QPS (0.6304 ms)</strong></td>
-              <td>+35.5% / <strong class="pro-text">+36.7%</strong></td>
+              <td>1170.1 QPS (0.8546 ms)</td>
+              <td><strong class="accent-blue">1606.5 QPS (0.6225 ms)</strong></td>
+              <td><strong class="pro-text">1612.1 QPS (0.6203 ms)</strong></td>
+              <td>+37.3% / <strong class="pro-text">+37.8%</strong></td>
             </tr>
             <tr>
               <td><strong>Segment</strong></td>
-              <td>387.3 QPS (2.5820 ms)</td>
-              <td><strong class="accent-blue">586.0 QPS (1.7066 ms)</strong></td>
-              <td><strong class="pro-text">587.1 QPS (1.7034 ms)</strong></td>
-              <td>+51.3% / <strong class="pro-text">+51.6%</strong></td>
+              <td>382.5 QPS (2.6143 ms)</td>
+              <td><strong class="accent-blue">1402.0 QPS (0.7133 ms)</strong></td>
+              <td><strong class="pro-text">1406.9 QPS (0.7108 ms)</strong></td>
+              <td>+266.5% / <strong class="pro-text">+267.8%</strong></td>
             </tr>
           </tbody>
         </table>
@@ -416,20 +416,20 @@
             <tr>
               <td><strong>Detect ×2</strong></td>
               <td><span class="mark-na">N/A</span></td>
-              <td><strong class="accent-blue">1249.2 QPS</strong></td>
-              <td><strong class="pro-text">1468.7 QPS</strong></td>
+              <td><strong class="accent-blue">1264.2 QPS</strong></td>
+              <td><strong class="pro-text">1479.5 QPS</strong></td>
             </tr>
             <tr>
               <td><strong>Detect + Segment</strong></td>
               <td><span class="mark-na">N/A</span></td>
-              <td><strong class="accent-blue">510.3 QPS</strong></td>
-              <td><strong class="pro-text">544.1 QPS</strong></td>
+              <td><strong class="accent-blue">1109.8 QPS</strong></td>
+              <td><strong class="pro-text">1275.2 QPS</strong></td>
             </tr>
             <tr>
               <td><strong>Segment ×2</strong></td>
               <td><span class="mark-na">N/A</span></td>
-              <td><strong class="accent-blue">337.7 QPS</strong></td>
-              <td><strong class="pro-text">351.3 QPS</strong></td>
+              <td><strong class="accent-blue">1038.6 QPS</strong></td>
+              <td><strong class="pro-text">1222.2 QPS</strong></td>
             </tr>
           </tbody>
         </table>
@@ -457,33 +457,39 @@
           <tbody>
             <tr>
               <td><span class="zh">推理 + 结果消费（Detect）</span><span class="en">Infer + Consume (Detect)</span></td>
-              <td>1243.4 QPS (0.804 ms)</td>
-              <td><strong class="pro-text">1327.7 QPS (0.753 ms)</strong></td>
-              <td><span class="zh">+6.8%，零拷贝视图</span><span class="en">+6.8%, zero-copy view</span></td>
+              <td>1132.3 QPS (0.883 ms)</td>
+              <td><strong class="pro-text">1353.5 QPS (0.739 ms)</strong></td>
+              <td><span class="zh">+19.5%，零拷贝视图</span><span class="en">+19.5%, zero-copy view</span></td>
             </tr>
             <tr>
               <td><span class="zh">推理 + 结果消费（Segment）</span><span class="en">Infer + Consume (Segment)</span></td>
-              <td>378.3 QPS (2.644 ms)</td>
-              <td><strong class="pro-text">519.7 QPS (1.924 ms)</strong></td>
-              <td><span class="zh">+37.4%，零拷贝视图</span><span class="en">+37.4%, zero-copy view</span></td>
+              <td>374.5 QPS (2.670 ms)</td>
+              <td><strong class="pro-text">1203.0 QPS (0.831 ms)</strong></td>
+              <td><span class="zh"><strong>3.21×</strong>，零拷贝视图</span><span class="en"><strong>3.21×</strong>, zero-copy view</span></td>
             </tr>
             <tr>
               <td><span class="zh">2 线程并发（Detect / Segment）</span><span class="en">2-Thread Concurrency (Det / Seg)</span></td>
-              <td>1230.3 / 377.9 QPS</td>
-              <td><strong class="pro-text">2270.9 / 675.7 QPS</strong></td>
-              <td><span class="zh"><strong>1.85× / 1.79×</strong>（释放 GIL）</span><span class="en"><strong>1.85× / 1.79×</strong> (GIL released)</span></td>
+              <td>1163.1 / 379.6 QPS</td>
+              <td><strong class="pro-text">2308.8 / 2003.0 QPS</strong></td>
+              <td><span class="zh"><strong>1.99× / 5.28×</strong>（释放 GIL）</span><span class="en"><strong>1.99× / 5.28×</strong> (GIL released)</span></td>
             </tr>
             <tr>
               <td><span class="zh">GPU 零拷贝输入（CUDA Array）</span><span class="en">GPU Zero-Copy Input (CUDA Array)</span></td>
               <td><span class="mark-na">N/A</span></td>
-              <td><strong class="pro-text">1846.4 / 617.5 QPS</strong></td>
+              <td><strong class="pro-text">1888.2 / 1612.8 QPS</strong></td>
               <td><span class="zh">跳过 H2D，均超越 C++ host 输入</span><span class="en">Skips H2D; beats C++ host input</span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">异步流水 <code>in-flight=2</code>（Det / Seg）</span><span class="en">Async <code>in-flight=2</code> (Det / Seg)</span></td>
+              <td><span class="mark-na">N/A</span></td>
+              <td><strong class="pro-text">1601.4 / 1402.3 QPS</strong></td>
+              <td><span class="zh">相对 C++ 保留率 <strong>99.18% / 99.03%</strong></span><span class="en"><strong>99.18% / 99.03%</strong> retention vs C++</span></td>
             </tr>
             <tr>
               <td><span class="zh">Ensemble（Detect + Segment，if=2）</span><span class="en">Ensemble (Detect + Segment, if=2)</span></td>
               <td><span class="mark-na">N/A</span></td>
-              <td><strong class="pro-text">544.8 QPS (p50 1.830 ms)</strong></td>
-              <td><span class="zh">与 C++ 原生 544.1 QPS 持平</span><span class="en">On par with native C++ 544.1 QPS</span></td>
+              <td><strong class="pro-text">1268.1 QPS (p50 0.784 ms)</strong></td>
+              <td><span class="zh">与 C++ 原生 1275.2 QPS 持平</span><span class="en">On par with native C++ 1275.2 QPS</span></td>
             </tr>
           </tbody>
         </table>
@@ -511,7 +517,7 @@
             <tr>
               <td><span class="zh">多模型 Ensemble</span><span class="en">Multi-model Ensemble</span></td>
               <td><span class="zh">不支持</span><span class="en">Not supported</span></td>
-              <td><span class="pro-text"><span class="zh">单次加载共享前处理，Detect×2 达 <span class="nw">1468.7 QPS</span></span><span class="en">Single load, shared pre-process, up to 1468.7 QPS</span></span></td>
+              <td><span class="pro-text"><span class="zh">单次加载共享前处理，Detect×2 达 <span class="nw">1479.5 QPS</span></span><span class="en">Single load, shared pre-process, up to 1479.5 QPS</span></span></td>
             </tr>
             <tr>
               <td><span class="zh">原生 SAHI</span><span class="en">Native SAHI</span></td>
@@ -521,7 +527,7 @@
             <tr>
               <td><span class="zh">Python 绑定</span><span class="en">Python bindings</span></td>
               <td><span class="zh"><code>pybind11</code>，CPU 拷贝与 GIL 阻塞</span><span class="en"><code>pybind11</code>, host copy &amp; GIL contention</span></td>
-              <td><span class="pro-text"><span class="zh"><code>nanobind</code> 零拷贝、GPU 直入、<span class="nw">1.85× 真并发</span></span><span class="en"><code>nanobind</code> zero-copy, GPU input, 1.85× concurrency</span></span></td>
+              <td><span class="pro-text"><span class="zh"><code>nanobind</code> 零拷贝、GPU 直入、<span class="nw">1.99× / 5.28× 真并发</span></span><span class="en"><code>nanobind</code> zero-copy, GPU input, 1.99× / 5.28× concurrency</span></span></td>
             </tr>
             <tr>
               <td><span class="zh"><span class="nw">DeepStream 集成</span></span><span class="en">DeepStream plugin</span></td>
